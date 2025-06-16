@@ -334,9 +334,9 @@ module.exports = {
         },
         // Theme 13 colors
         ".theme-13": {
-          "--color-theme-1": toRGB("#5e548e"),
-          "--color-theme-2": toRGB("#231942"),
-          "--color-primary": toRGB("#5e548e"),
+          "--color-theme-1": toRGB("#ea580c"),
+          "--color-theme-2": toRGB("#1e40af"),
+          "--color-primary": toRGB("#ea580c"),
           "--color-secondary": toRGB(colors.slate["200"]),
           "--color-success": toRGB(colors.teal["600"]),
           "--color-info": toRGB(colors.cyan["600"]),
@@ -346,9 +346,9 @@ module.exports = {
           "--color-light": toRGB(colors.slate["100"]),
           "--color-dark": toRGB(colors.slate["800"]),
           "&.dark": {
-            "--color-theme-1": toRGB("#5e548e"),
+            "--color-theme-1": toRGB("#ea580c"),
             "--color-theme-2": toRGB("#231942"),
-            "--color-primary": toRGB("#5e548e"),
+            "--color-primary": toRGB("#ea580c"),
           },
         },
         // Theme 14 colors

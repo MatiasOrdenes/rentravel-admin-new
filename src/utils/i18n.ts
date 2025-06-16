@@ -1,6 +1,7 @@
 import i18next from 'i18next';
 import {initReactI18next} from 'react-i18next'
 
+import common from "@/locales/common.json"
 import default_es from "@/locales/es/default.json"
 import default_en from "@/locales/es/default.json"
 
@@ -14,10 +15,12 @@ i18next.use(initReactI18next).init({
     debug: false,
     resources : {
         en : {
+            common :  common,
             default : default_en,
             authentication : authentication_en,
         },
         es : {
+            common : common,
             default : default_es,
             authentication : authentication_es,
         }

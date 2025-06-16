@@ -1,11 +1,14 @@
-import {createContext, ReactNode, useContext, useState} from "react";
+import {createContext, ReactNode, useContext, useEffect, useState} from "react";
 import AppToast from "@/components/AppToast";
+import {useLocation} from "react-router-dom";
 
 const AppContext = createContext<AppContextProps>({
     showToast : () => {}
 });
 
 const AppProvider = ({ children } : {children : ReactNode}) => {
+    const { search } = useLocation();
+
     const [toastData, setToastData] = useState<AppToast>({
         type: "none",
         title: "",
@@ -19,6 +22,8 @@ const AppProvider = ({ children } : {children : ReactNode}) => {
             description : description,
         })
     }
+
+
 
     return  (
         <AppContext.Provider value={{ showToast }}>

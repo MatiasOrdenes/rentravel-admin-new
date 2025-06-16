@@ -8,13 +8,16 @@ import "./assets/css/app.css";
 import "./utils/i18n"
 import {AuthProvider} from "@/contexts/AuthContext";
 import {AppProvider} from "@/contexts/AppContext";
+import {ThemeProvider} from "@/contexts/ThemeContext";
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
     <BrowserRouter>
         <Provider store={store}>
             <AuthProvider>
                 <AppProvider>
-                    <Router />
+                    <ThemeProvider>
+                        <Router />
+                    </ThemeProvider>
                 </AppProvider>
             </AuthProvider>
         </Provider>

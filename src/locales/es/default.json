@@ -1,3 +1,5 @@
 {
-  
+  "use-mode-dark" : "Usar modo: Oscuro",
+  "use-mode-light" : "Usar modo: Claro",
+  "logout" : "Cerrar Sesion"
 }

@@ -17,12 +17,18 @@ export interface SideMenuState {
 
 const initialState: SideMenuState = {
   menu: [
-    "DASHBOARDS",
-    {
-      icon: "GaugeCircle",
-      pathname: "/",
-      title: "Home",
-    },
+      "DASHBOARDS",
+      {
+        icon: "GaugeCircle",
+        pathname: "/",
+        title: "Home",
+      },
+      "ADMINISTRATION",
+      {
+        icon: "UserCog",
+        title: "Users",
+        pathname : "/administration/users"
+      }
   ],
 };
 

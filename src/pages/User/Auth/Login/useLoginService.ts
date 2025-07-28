@@ -42,12 +42,12 @@ export const useLoginService = () => {
     });
 
     const handleLogin = async (credentials : UserCredentials) => {
-        await login(credentials).then(() => {
+        await login(credentials).then((response) => {
             clearErrorAlert();
             showToast({
                 type : "success",
                 title : t("login-successfully")
-            })
+            });
         }).catch(err => {
             showToast({
                 type : "error",

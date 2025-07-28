@@ -18,9 +18,12 @@ export const loginAPI = async (credentials : UserCredentials) => {
     }
 }
 
-export const logoutAPI = async () => {
+class CommonResponse {
+}
+
+export const logoutAPI = async (refreshToken :string) => {
     try {
-        const response = await api.post<CommonResponse>("/logout")
+        const response = await api.post<CommonResponse>("/logout", {refreshToken})
         return response.data;
     } catch (err) {
         return Promise.reject(err);

@@ -1,7 +1,5 @@
 import axios, {AxiosRequestConfig} from 'axios'
 
-
-
 const axiosOptions : AxiosRequestConfig = {
     headers : {
         'Accept': 'application/json',
@@ -46,7 +44,16 @@ api.interceptors.response.use(
     async (error) => {
         const refreshToken = localStorage.getItem('refreshToken');
         const originalRequest = error.config;
-        if (error?.response?.status === 401 && !originalRequest._retry) {
+
+        // Solo intentar refresh si hay un refresh token válido y no es una petición de login
+        if (error?.response?.status === 401 &&
+            !originalRequest._retry &&
+            refreshToken &&
+            refreshToken !== '' &&
+            refreshToken !== 'null' &&
+            refreshToken !== 'undefined' &&
+            !originalRequest.url?.includes('/login')) {
+
             if (!isRefreshing) {
                 originalRequest._retry = true;
                 isRefreshing = true;
@@ -61,14 +68,21 @@ api.interceptors.response.use(
 
                     const response = await refreshAxios.post('/refresh-token')
                     const newAccessToken = response.data.access_token;
-                    localStorage.setItem('accessToken', JSON.stringify(newAccessToken));
+                    localStorage.setItem('accessToken', newAccessToken);
 
                     api.defaults.headers.common['Authorization'] = `Bearer ${newAccessToken}`
                     processQueue(null, newAccessToken);
-                    return api(originalRequest, newAccessToken);
-                } catch (error) {
-                    processQueue(error, null);
-                    return Promise.reject(error);
+                    return api(originalRequest);
+                } catch (refreshError) {
+                    // Si falla el refresh, limpiar tokens y redirigir al login
+                    localStorage.removeItem('accessToken');
+                    localStorage.removeItem('refreshToken');
+                    processQueue(refreshError, null);
+
+                    // Opcional: redirigir al login
+                    // window.location.href = '/login';
+
+                    return Promise.reject(refreshError);
                 } finally {
                     isRefreshing = false;
                 }

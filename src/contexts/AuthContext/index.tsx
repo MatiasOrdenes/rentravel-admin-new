@@ -62,14 +62,13 @@ const AuthProvider = ({children} : {children : ReactNode}) => {
   const login =  async (credentials : UserCredentials) => {
       try {
           const data = await loginAPI(credentials);
-          localStorage.setItem('accessToken', data.access_token)
-          localStorage.setItem('refreshToken', data.refresh_token)
-          const userData  = await fetchUserData();
+          localStorage.setItem('accessToken', data.accessToken)
+          localStorage.setItem('refreshToken', data.refreshToken)
           setAuthState({
               isAuthenticated: true,
-              user: userData,
-              accessToken : data.access_token,
-              refreshToken : data.refresh_token,
+              user: data.user,
+              accessToken : data.accessToken,
+              refreshToken : data.refreshToken,
               loading: false
           })
       } catch (err) {
@@ -79,7 +78,7 @@ const AuthProvider = ({children} : {children : ReactNode}) => {
 
   const logout = async () => {
 
-      await logoutAPI().then(() => {
+      await logoutAPI(localStorage.getItem('refreshToken') ?? '').then(() => {
           localStorage.removeItem('accessToken');
           localStorage.removeItem('refreshToken');
           setAuthState({

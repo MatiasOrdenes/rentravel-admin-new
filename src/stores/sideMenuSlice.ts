@@ -19,15 +19,14 @@ const initialState: SideMenuState = {
   menu: [
       "DASHBOARDS",
       {
-        icon: "GaugeCircle",
+        icon: "CircleGauge",
         pathname: "/",
         title: "Home",
       },
-      "ADMINISTRATION",
       {
-        icon: "UserCog",
-        title: "Users",
-        pathname : "/administration/users"
+        icon: "Cog",
+        title: "Administration",
+        pathname : "/administration"
       }
   ],
 };

@@ -6,7 +6,7 @@ import {useState} from "react";
 
 type TopBarProps = {
     setActiveMobileMenu: (val: boolean) => void;
-    requestFullscreen : () => {}
+    requestFullscreen : () => void
 };
 
 function Main({

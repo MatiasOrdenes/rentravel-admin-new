@@ -11,7 +11,11 @@ import {AppProvider} from "@/contexts/AppContext";
 import {ThemeProvider} from "@/contexts/ThemeContext";
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
-    <BrowserRouter>
+    <BrowserRouter
+        future={{
+            v7_relativeSplatPath: true,
+        }}
+    >
         <Provider store={store}>
             <AuthProvider>
                 <AppProvider>

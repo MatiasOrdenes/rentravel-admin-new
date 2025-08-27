@@ -1,0 +1,9 @@
+{
+  "datatable" : {
+    "options" : {
+      "columns-selector-button" : "Select Columns",
+      "search-placeholder" : "Search..."
+    }
+  }
+
+}

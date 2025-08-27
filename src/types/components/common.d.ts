@@ -1,3 +1,5 @@
+import {DataTableAction, DataTableColumn} from "@/components/DataTable/useDataTableService";
+
 const { icons } = lucideIcons;
 
 export type PageTitle = {
@@ -14,6 +16,27 @@ export type BasicPage = {
     children? : PageContent;
 }
 
-export type CrudProps = {
+export type CrudProps<T extends Record<string, any>> = {
     title : string;
+    columns : DataTableColumn<T>[],
+    actions: DataTableAction<T>[];
+    endpoint : string;
+    onRowSelect?: (selectedRows: T[]) => void;
+    onRowClick?: (row: T) => void;
+    onSort?: (column: keyof T, order: "asc" | "desc") => void;
+}
+
+type CrudServiceOptions<T extends Record<string, any>> = {
+    endpoint: string;
+    onRowSelect?: (selectedRows: T[]) => void;
+    onRowClick?: (row: T) => void;
+    onSort?: (column: keyof T, order: "asc" | "desc") => void;
+}
+
+type PaginatedData<T extends Record<string, any>> = {
+    items : T[];
+    total : number;
+    page : number;
+    perPage : number;
+    totalPages : number;
 }

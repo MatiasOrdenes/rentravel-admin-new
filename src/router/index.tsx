@@ -9,7 +9,15 @@ import Layout from "@/themes";
 import ProtectedRoute from "@/router/ProtectedRoute";
 import UnauthenticatedRoute from "@/router/UnauthenticatedRoute";
 
+import Administration from "@/pages/Administration";
 import UserCrud from "@/pages/Administration/User"
+import BrandCrud from "@/pages/Administration/Brand"
+import CountryCrud from "@/pages/Administration/Country"
+import RegionCrud from "@/pages/Administration/Region"
+import CityCrud from "@/pages/Administration/City"
+import DocumentRequirementCrud from "@/pages/Administration/DocumentRequirement"
+import VehicleTypeCrud from "@/pages/Administration/VehicleType"
+
 
 function Router() {
   const routes = [
@@ -25,14 +33,38 @@ function Router() {
             },
             {
               path : "/administration",
-              children : [
-                {
-                  path : "/administration/users",
-                  element : <UserCrud />
-                }
-              ]
+              element : <Administration />,
+            },
+            {
+              path : "/administration/users",
+              element : <UserCrud />
+            },
+            {
+              path : "/administration/brands",
+              element : <BrandCrud />
+            },
+            {
+              path : "/administration/countries",
+              element : <CountryCrud />
+            },
+            {
+              path : "/administration/countries/:countryId/regions",
+              element : <RegionCrud />
+            },
+            {
+              path : "/administration/regions/:regionId/cities",
+              element : <CityCrud />
+            },
+            {
+              path : "/administration/document-requirements",
+              element : <DocumentRequirementCrud />
+            },
+            {
+              path : "/administration/vehicle-type",
+              element : <VehicleTypeCrud />
             }
-            ]
+
+          ]
         }
       ],
     },

@@ -1,0 +1,27 @@
+{
+  "datatable" : {
+    "options-list" : "Opciones",
+    "options" : {
+      "columns-selector-button" : "Seleccionar columnas",
+      "search-placeholder" : "Buscar..."
+    },
+    "column-selector" : {
+      "title" : "Seleccionar columnas"
+    },
+    "empty-table" : "No hay datos para mostrar.",
+    "loading-data" : "Cargando registros...",
+    "pagination" : {
+      "per-page-selector" : "Resultados por pagina",
+      "showing" : "Mostrando",
+      "to": "a",
+      "of" : "de",
+      "results" : "resultados.",
+      "page" : "Pagina",
+      "first" : "Primera",
+      "previous" : "Anterior",
+      "next" : "Siguiente",
+      "last" : "Ultima"
+    }
+  }
+
+}

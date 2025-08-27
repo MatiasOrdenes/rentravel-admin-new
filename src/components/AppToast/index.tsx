@@ -15,16 +15,16 @@ function AppToast ({toastData, setToastData}: AppToastProps) {
     const IconForToast = ({type}: {type : ToastType}) => {
         switch (type) {
             case "error" : {
-                return <Lucide icon="XCircle" className="text-danger" />
+                return <Lucide icon="CircleX" className="text-danger" />
             }
             case "success" : {
-                return <Lucide icon="CheckCircle2" className="text-success" />
+                return <Lucide icon="CircleCheck" className="text-success" />
             }
             case "info" : {
                 return <Lucide icon="Info" className="text-primary" />
             }
             case "warning" : {
-                return <Lucide icon="AlertOctagon" className="text-amber-400" />
+                return <Lucide icon="OctagonAlert" className="text-amber-400" />
             }
             default : {
                 return <Lucide icon="Shapes" className="text-primary" />

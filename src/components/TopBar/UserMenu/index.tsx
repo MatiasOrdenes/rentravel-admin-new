@@ -4,7 +4,7 @@ import {useAuth} from "@/contexts/AuthContext";
 import {useTheme} from "@/contexts/ThemeContext"
 import {useTranslation} from "react-i18next";
 type UserMenuProps = {
-    requestFullscreen : () => {}
+    requestFullscreen : () => void
 }
 
 function Main({requestFullscreen}: UserMenuProps) {

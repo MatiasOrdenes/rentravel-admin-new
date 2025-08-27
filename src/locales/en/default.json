@@ -1,5 +1,6 @@
 {
   "use-mode-dark" : "Use mode: Dark",
   "use-mode-light" : "Use mode: Light",
-  "logout" : "Logout"
+  "logout" : "Logout",
+  "options" : "Options"
 }

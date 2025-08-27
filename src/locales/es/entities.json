@@ -1,0 +1,154 @@
+{
+  "entities": {
+    "admin" : {
+      "title" : "Administracion",
+      "description" : "Aqui puedes encontrar todos los elementos administrables"
+    },
+    "user" : "Usuarios",
+    "brand" : "Marcas de vehiculo",
+    "country" : "Paises",
+    "region" : "Region",
+    "city" : "Ciudades",
+    "document-requirement" : "Documentos Solicitables",
+    "vehicle-type" : "Tipos de vehiculo"
+  },
+  "user" : {
+    "columns" : {
+      "id" : "#",
+      "firstName" : "Nombre",
+      "lastName" : "Apellido",
+      "email" : "Correo",
+      "status" : "Estado",
+      "createdAt" : "Creado el",
+      "updatedAt" : "Modificado el"
+    },
+    "labels" : {
+      "active" : "Activo",
+      "inactive" : "Inactivo"
+    },
+    "actions" : {
+      "edit" : "Editar",
+      "delete" : "Eliminar",
+      "deactivate" : "Desactivar",
+      "activate" : "Activar"
+    }
+  },
+  "brand" : {
+    "columns" : {
+      "id" : "#",
+      "name" : "Nombre",
+      "description" : "Descripcion",
+      "status" : "Estado",
+      "createdAt" : "Creado el",
+      "updatedAt" : "Modificado el"
+    },
+    "labels" : {
+      "active" : "Activo",
+      "inactive" : "Inactive"
+    },
+    "actions" : {
+      "edit" : "Editar",
+      "delete" : "Eliminar",
+      "deactivate" : "Desactivar",
+      "activate" : "Activar"
+    }
+  },
+  "country" : {
+    "columns" : {
+      "id" : "#",
+      "name" : "Nombre",
+      "phonePrefix" : "Prefijo Tel.",
+      "status" : "Estado",
+      "createdAt" : "Creado el",
+      "updatedAt" : "Modificado el"
+    },
+    "labels" : {
+      "active" : "Activo",
+      "inactive" : "Inactive"
+    },
+    "actions" : {
+      "regions" : "Regiones",
+      "edit" : "Editar",
+      "delete" : "Eliminar",
+      "deactivate" : "Desactivar",
+      "activate" : "Activar"
+    }
+  },
+  "region" : {
+    "columns" : {
+      "id" : "#",
+      "name" : "Nombre",
+      "shortName" : "Codigo",
+      "status" : "Estado",
+      "country" : "Pais",
+      "createdAt" : "Creado el",
+      "updatedAt" : "Modificado el"
+    },
+    "labels" : {
+      "active" : "Activo",
+      "inactive" : "Inactive"
+    },
+    "actions" : {
+      "cities" : "Ciudades",
+      "edit" : "Editar",
+      "delete" : "Eliminar",
+      "deactivate" : "Desactivar",
+      "activate" : "Activar"
+    }
+  },
+  "city" : {
+    "columns" : {
+      "id" : "#",
+      "name" : "Nombre",
+      "status" : "Estado",
+      "region" : "Region",
+      "createdAt" : "Creado el",
+      "updatedAt" : "Modificado el"
+    },
+    "labels" : {
+      "active" : "Activo",
+      "inactive" : "Inactive"
+    },
+    "actions" : {
+      "edit" : "Editar",
+      "delete" : "Eliminar",
+      "deactivate" : "Desactivar",
+      "activate" : "Activar"
+    }
+  },
+  "document-requirement" : {
+    "columns" : {
+      "id" : "#",
+      "name" : "Nombre",
+      "active" : "Estado",
+      "required" : "Requerido",
+      "applicableTo" : "Aplicable a",
+      "createdAt" : "Creado el",
+      "updatedAt" : "Modificado el"
+    },
+    "labels" : {
+      "active" : "Activo",
+      "inactive" : "Inactivo",
+      "requiredTrue" : "Si",
+      "requiredFalse" : "No"
+    },
+    "actions" : {
+      "edit" : "Editar",
+      "delete" : "Eliminar",
+      "deactivate" : "Desactivar",
+      "activate" : "Activar"
+    }
+  },
+  "vehicle-type" : {
+    "columns" : {
+      "id" : "#",
+      "name" : "Nombre",
+      "createdAt" : "Creado el",
+      "updatedAt" : "Modificado el"
+    },
+    "actions" : {
+      "edit" : "Editar",
+      "delete" : "Eliminar"
+    }
+  }
+}

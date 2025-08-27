@@ -97,7 +97,7 @@ function Main(props: MainProps) {
                                 <Menu>
                                   <Menu.Button className="w-5 h-5 text-slate-500">
                                     <Lucide
-                                      icon="MoreVertical"
+                                      icon="EllipsisVertical"
                                       className="w-4 h-4"
                                     />
                                   </Menu.Button>

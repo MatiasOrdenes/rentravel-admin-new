@@ -1087,7 +1087,7 @@ function Main() {
                       <>
                         <div>
                           <Lucide
-                            icon="AlertCircle"
+                            icon="CircleAlert"
                             className="stroke-[1.3] w-4 h-4 mr-3 md:mr-2"
                           />
                         </div>

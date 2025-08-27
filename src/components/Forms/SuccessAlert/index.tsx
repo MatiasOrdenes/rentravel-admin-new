@@ -18,7 +18,7 @@ function Main({data} : SuccessAlertProps) {
                         <>
                             <div className="">
                                 <Lucide
-                                    icon="CheckCircle"
+                                    icon="CircleCheck"
                                     className="stroke-[0.8] w-7 h-7 mr-2 fill-success/10"
                                 />
                             </div>

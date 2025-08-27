@@ -1,0 +1,23 @@
+{
+  "user" : {
+    "columns" : {
+      "id" : "#",
+      "firstName" : "Name",
+      "lastName" : "Last Name",
+      "email" : "Email",
+      "status" : "Status",
+      "createdAt" : "Created at",
+      "updatedAt" : "Updated at"
+    },
+    "labels" : {
+      "active" : "Active",
+      "inactive" : "Inactive"
+    },
+    "actions" : {
+      "edit" : "Edit",
+      "delete" : "Delete",
+      "deactivate" : "Deactivate",
+      "activate" : "Activate"
+    }
+  }
+}

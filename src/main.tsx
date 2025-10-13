@@ -9,6 +9,7 @@ import "./utils/i18n"
 import {AuthProvider} from "@/contexts/AuthContext";
 import {AppProvider} from "@/contexts/AppContext";
 import {ThemeProvider} from "@/contexts/ThemeContext";
+import {EventBusProvider} from "@/contexts/EventBusContext";
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
     <BrowserRouter
@@ -18,11 +19,13 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
     >
         <Provider store={store}>
             <AuthProvider>
-                <AppProvider>
-                    <ThemeProvider>
-                        <Router />
-                    </ThemeProvider>
-                </AppProvider>
+                <EventBusProvider>
+                    <AppProvider>
+                        <ThemeProvider>
+                            <Router />
+                        </ThemeProvider>
+                    </AppProvider>
+                </EventBusProvider>
             </AuthProvider>
         </Provider>
         <ScrollToTop />

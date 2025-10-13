@@ -3,16 +3,16 @@ import {CrudProps} from "@/types/components/common";
 import DataTable from "@/components/DataTable";
 import {useCrudService} from "@/components/Crud/useCrudService";
 import { useTranslation } from "react-i18next";
-
-
-
+import {cloneElement, ReactElement} from "react";
+import SlideOverForm from "@/components/Crud/SlideOverForm";
 
 function Main<T extends Record<string, any>,>(
     {
-        title,
+        entity,
         columns,
         endpoint,
         actions,
+        dataTableActions,
         onRowSelect,
         onRowClick,
         onSort,
@@ -20,7 +20,6 @@ function Main<T extends Record<string, any>,>(
 ) {
     const {
         isLoading,
-        setIsLoading,
         search,
         setSearch,
         pagination,
@@ -28,22 +27,31 @@ function Main<T extends Record<string, any>,>(
         handleRowSelect,
         handleRowClick,
         handleSort,
+        showForm,
+        editingItem,
+        formMode,
+        isSubmitting,
+        closeSlideOver,
+        events, // Nuevos eventos disponibles
     } = useCrudService<T>({
+        entity : entity,
         endpoint : endpoint,
         onRowSelect : onRowSelect,
         onRowClick : onRowClick,
         onSort : onSort,
     })
     const {t} = useTranslation("entities");
+
     return (
         <>
-            <BasicPage title={{title: t(`entities.${title}`), icon : "Cog"}}>
+            <BasicPage title={{title: t(`entities.${entity}`), icon : "Cog"}}>
                 <div className="flex flex-col w-full h-full py-3">
                     <DataTable
                         data={data.items}
                         loading={isLoading}
                         columns={columns}
                         actions={actions}
+                        dataTableActions={dataTableActions}
                         selectable={false}
                         onRowSelect={handleRowSelect}
                         onRowClick={handleRowClick}
@@ -58,7 +66,6 @@ function Main<T extends Record<string, any>,>(
                         setSearch={setSearch}
                         pagination={pagination}
                     />
-
                 </div>
             </BasicPage>
         </>

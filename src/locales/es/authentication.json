@@ -1,10 +1,12 @@
 {
   "already-have-account": "Ya tienes una cuenta?",
-  "app-description": "Esquema base para apps",
-  "app-name": "Tripontis",
-  "app-sub-title": "Sitio de template",
+  "app-description": "Sitio de administracion",
+  "app-name": "Rentravel",
+  "app-sub-title": "Crea tu camino, comparte el viaje",
   "back-to-login": "Volver al inicio",
   "email": "Correo electronico",
+  "name" : "Nombre",
+  "confirmPassword" : "Confirmar contraseña",
   "first-name": "Nombre",
   "forgot-password": "Olvido su contraseña?",
   "last-name": "Apellido",
@@ -28,5 +30,10 @@
   "password-required": "La contraseña es requerida",
   "email-sent" : "Correo enviado",
   "forgot-password-email-sent" : "Se ha enviado un correo con instrucciones para que resetee su contraseña.",
-  "password-reset-successful" : "Se ha cambiado la contraseña correctamente."
+  "password-reset-successful" : "Se ha cambiado la contraseña correctamente.",
+  "first-name-required" : "El nombre es requerido",
+  "last-name-required" : "El Apellido es requerido",
+  "confirm-password-required" : "Confirme su constraseña",
+  "registered" : "Registrado",
+  "registration-success-message" : "Te has registrado en Rentravel, muy pronto abriremos el portal de administracion para que puedas manejar todo tu contendido"
 }

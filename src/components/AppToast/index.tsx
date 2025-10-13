@@ -1,6 +1,7 @@
 import {useEffect, useRef} from "react";
 import Notification, {NotificationElement} from "@/components/Base/Notification";
 import Lucide from "@/components/Base/Lucide";
+import type {AppToast, ToastType} from "@/types/contexts/app-context";
 
 type AppToastProps = {
     toastData : AppToast;

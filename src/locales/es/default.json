@@ -2,5 +2,9 @@
   "use-mode-dark" : "Usar modo: Oscuro",
   "use-mode-light" : "Usar modo: Claro",
   "logout" : "Cerrar Sesion",
-  "options" : "Opciones"
+  "options" : "Opciones",
+  "create" : "Crear",
+  "edit" : "Modificar",
+  "cancel" : "Cerrar",
+  "save" : "Guardar"
 }

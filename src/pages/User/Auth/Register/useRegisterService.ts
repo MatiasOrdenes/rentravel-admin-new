@@ -1,0 +1,116 @@
+import {useTranslation} from "react-i18next";
+import {useAuth} from "@/contexts/AuthContext";
+import {useApp} from "@/contexts/AppContext";
+import * as yup from "yup";
+import {yupResolver} from "@hookform/resolvers/yup";
+import { useForm } from "react-hook-form";
+import {useState} from "react";
+import {useErrorAlert} from "@/components/Forms/ErrorAlert/useErrorAlert";
+import {registerAPI} from "@/services/Auth/userAPI";
+
+export const useRegisterService = () => {
+    const {t} = useTranslation("authentication");
+    const {showToast} = useApp();
+
+    const {
+        errorAlert,
+        clearErrorAlert,
+        showErrorAlert
+    } = useErrorAlert();
+
+    const [loading, setLoading] = useState<boolean>(false);
+
+    const schema = yup
+        .object({
+            firstName: yup.string().required("first-name-required"),
+            lastName: yup.string().required("last-name-required"),
+            email: yup.string().required("email-required").email("email-valid"),
+                password: yup
+                    .string()
+                    .required("password-required")
+                    .min(8, "password must be longer than or equal to 8 characters")
+                    .matches(/(?=.*[a-z])/, "La contraseña debe contener al menos una minúscula")
+                    .matches(/(?=.*[A-Z])/, "La contraseña debe contener al menos una mayúscula")
+                    .matches(/(?=.*\d)/, "La contraseña debe contener al menos un número"),
+            confirmPassword: yup
+                .string()
+                .required("confirm-password-required")
+                .test('passwords-match', 'passwords-must-match', function(value) {
+                    return this.parent.password === value;
+                }),
+
+        })
+        .required();
+
+    const {
+        register,
+        trigger,
+        formState: { errors },
+    } = useForm({
+        mode: "onChange",
+        resolver: yupResolver(schema),
+        defaultValues: {
+            firstName : '',
+            lastName : '',
+            email: '',
+            password: '',
+            confirmPassword: '',
+        }
+    });
+
+    const handleRegister = async (userData : RegisterUser) => {
+        await registerAPI(userData).then((response) => {
+            clearErrorAlert();
+            showToast({
+                type : "success",
+                title : t("register-successfully")
+            });
+        }).catch(err => {
+            showToast({
+                type : "error",
+                title : t("complete-form")
+            })
+            setLoading(false);
+            showErrorAlert(t(err.response.data.message));
+        })
+    }
+
+    const onSubmit = async (event : React.ChangeEvent<HTMLFormElement>, type : UserType) => {
+        event.preventDefault();
+        const result = await trigger();
+
+        if (! loading) {
+            setLoading(true);
+            if (!result) {
+                showToast({
+                    type: "error",
+                    title : t('complete-form')
+                })
+                setLoading(false);
+            } else {
+                const userData : RegisterUser ={
+                    firstName : event.target.firstName.value,
+                    lastName : event.target.lastName.value,
+                    email : event.target.email.value,
+                    password : event.target.password.value,
+                    type : type,
+                }
+                await handleRegister(userData).then(() => {
+                    setLoading(false)
+                    window.location.href = "/registered";
+                });
+            }
+        }
+    }
+
+
+    return {
+        t,
+        onSubmit,
+        errorAlert,
+        handleRegister,
+        register,
+        errors,
+        loading
+    };
+}

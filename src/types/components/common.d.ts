@@ -1,4 +1,5 @@
-import {DataTableAction, DataTableColumn} from "@/components/DataTable/useDataTableService";
+import {DataTableAction, DataTableColumn, DataTableGlobalAction} from "@/components/DataTable/useDataTableService";
+import {ReactNode} from "react";
 
 const { icons } = lucideIcons;
 
@@ -17,9 +18,10 @@ export type BasicPage = {
 }
 
 export type CrudProps<T extends Record<string, any>> = {
-    title : string;
+    entity: string;
     columns : DataTableColumn<T>[],
-    actions: DataTableAction<T>[];
+    actions: DataTableGlobalAction<T>[];
+    dataTableActions: DataTableAction<T>[];
     endpoint : string;
     onRowSelect?: (selectedRows: T[]) => void;
     onRowClick?: (row: T) => void;
@@ -27,6 +29,7 @@ export type CrudProps<T extends Record<string, any>> = {
 }
 
 type CrudServiceOptions<T extends Record<string, any>> = {
+    entity : string;
     endpoint: string;
     onRowSelect?: (selectedRows: T[]) => void;
     onRowClick?: (row: T) => void;
@@ -39,4 +42,15 @@ type PaginatedData<T extends Record<string, any>> = {
     page : number;
     perPage : number;
     totalPages : number;
+}
+
+export type EventListener<T extends Record<string, any>> = (event : string, entity : T) => void
+
+export type BooleanState = (state: boolean) => void;
+export type ToastType = 'success' | 'error' | 'info' | 'warning' | 'none';
+
+export type ConfirmModal = {
+    question : string,
+    description : string,
+    onConfirm: () => void
 }

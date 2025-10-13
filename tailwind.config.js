@@ -73,9 +73,9 @@ module.exports = {
       addBase({
         // Default colors
         ":root": {
-          "--color-theme-1": toRGB("#d97706"),  /* Naranjo Quemado (Amber 600 de Tailwind) */
-          "--color-theme-2": toRGB("#585481"),  /* Morado Desaturado */
-          "--color-primary": toRGB("#d97706"),  /* Naranjo Quemado como primario */
+          "--color-theme-1": toRGB("#fe540a"),  /* Naranjo Quemado (Amber 600 de Tailwind) */
+          "--color-theme-2": toRGB("#000000"),  /* Morado Desaturado */
+          "--color-primary": toRGB("#fe540a"),  /* Naranjo Quemado como primario */
           "--color-secondary": toRGB(colors.slate["200"]),
           "--color-success": toRGB(colors.teal["600"]),
           "--color-info": toRGB(colors.cyan["600"]),
@@ -85,9 +85,9 @@ module.exports = {
           "--color-light": toRGB(colors.slate["100"]),
           "--color-dark": toRGB(colors.slate["800"]),
           "&.dark": {
-            "--color-theme-1": toRGB("#f59e0b"),  /* Naranjo más brillante para contraste (Amber 500) */
-            "--color-theme-2": toRGB("#7c3aed"),  /* Morado más claro y sutil */
-            "--color-primary": toRGB("#f59e0b"),
+            "--color-theme-1": toRGB("#fe540a"),  /* Naranjo más brillante para contraste (Amber 500) */
+            "--color-theme-2": toRGB("#000000"),  /* Morado más claro y sutil */
+            "--color-primary": toRGB("#fe540a"),
           },
         },
         // Default dark-mode colors

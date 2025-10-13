@@ -9,11 +9,13 @@ import ColumnSelector from "@/components/DataTable/partials/ColumnSelector";
 import ColumnHeader from "@/components/DataTable/partials/ColumnHeader";
 import DataTableOptions from "@/components/DataTable/partials/DataTableOptions";
 import Pagination from "@/components/DataTable/partials/DataTablePagination";
+import dataTableOptions from "@/components/DataTable/partials/DataTableOptions";
 
 function DataTable<T extends Record<string, any>, >({
     data = [],
     columns = [],
     actions = [],
+    dataTableActions = [],
     loading = false,
     striped = false,
     bordered = true,
@@ -53,7 +55,7 @@ function DataTable<T extends Record<string, any>, >({
     const getColSpan = () => {
         return columns.length +
             (selectable ? 1 : 0) +
-            (showActions && actions.length > 0 ? 1 : 0)
+            (showActions && dataTableActions.length > 0 ? 1 : 0)
     }
 
     return (
@@ -63,6 +65,7 @@ function DataTable<T extends Record<string, any>, >({
                 setShowColumnSelector={setColumnSelector}
                 search={search}
                 setSearch={setSearch}
+                actions={actions}
             />
             <div className={clsx("overflow-x-auto", className)}>
                 <Table bordered={bordered} hover={hover} striped={striped}>
@@ -84,7 +87,7 @@ function DataTable<T extends Record<string, any>, >({
                                                                    sorting={sorting}
                                                                    sortConfig={sortConfig} />
                             )}
-                            {showActions && actions.length > 0 && (
+                            {showActions && dataTableActions.length > 0 && (
                                 <Table.Th className="whitespace-nowrap w-12">
                                     <Lucide icon="EllipsisVertical" className="w-4 h-4" />
                                 </Table.Th>
@@ -148,7 +151,7 @@ function DataTable<T extends Record<string, any>, >({
                                             ))}
                                             {showActions && actions.length > 0 && (
                                                 <Table.Td>
-                                                    <DropdownActions actions={actions} row={row} index={index} title={t('options-list')}/>
+                                                    <DropdownActions actions={dataTableActions} row={row} index={index} title={t('options-list')}/>
                                                 </Table.Td>
                                             )}
                                         </Table.Tr>

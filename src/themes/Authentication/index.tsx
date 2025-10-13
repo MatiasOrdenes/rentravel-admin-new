@@ -1,9 +1,7 @@
 import {Outlet} from 'react-router-dom';
 import clsx from "clsx";
 import {useTranslation} from "react-i18next";
-import logo from "@/assets/images/logo/logo.svg"
-import text from "@/assets/images/logo/text.svg"
-import ThemeSwitcher from "@/components/ThemeSwitcher";
+import logo from "@/assets/images/logo/logo-rentravel.svg"
 
 function Main() {
     const {t} = useTranslation("authentication");
@@ -17,11 +15,10 @@ function Main() {
                         "before:content-[''] before:absolute before:inset-0 before:-mb-3.5 before:bg-white/40 before:rounded-2xl before:mx-5",
                     ])}
                 >
-                    <div className="relative z-10 flex flex-col justify-center w-full h-full py-2 lg:py-32">
+                    <div className="relative z-10 flex flex-col justify-center w-full h-full py-2 lg:py-12">
                         <div
                             className="rounded-[0.8rem]  flex flex-col items-center justify-center lg:items-start">
-                                <img alt={"logo"} src={logo} className="w-[40%] text-primary"/>
-                                <img alt={"text"} src={text} className="w-[40%] text-primary mt-1"/>
+                                <img alt={"logo"} src={logo} className="w-[60%] text-primary"/>
                         </div>
                         <div className="mt-10">
                             <Outlet/>
@@ -51,8 +48,12 @@ function Main() {
                             className="leading-[1.4] text-[2.6rem] xl:text-5xl font-medium xl:leading-[1.2] text-white">
                             {t('app-name')} <br/> {t('app-sub-title')}
                         </div>
-                        <div className="mt-5 text-base leading-relaxed xl:text-lg text-white/70">
-                            {t('app-description')}
+                        <div className="mt-5 text-base leading-relaxed xl:text-lg text-white/70 text-justify">
+                            <p>¡Tu Vehículo Recreativo puede ser una fuente de ingresos extras!</p>
+                            <p className={"my-4"}>Ofrece tu vehículo de forma 100% segura a través de RENTRAVEL.  Arrienda tu vehículo recreativo a conductores verificados.</p>
+                            <p>Convierte tu Vehículo Recreativo en una fuente de ingresos extras con RENTRAVEL. Ofrece tu vehículo de forma segura y confiable a conductores verificados, y maximiza su potencial sin preocupaciones. ¡Tu vehículo se arrienda de manera fácil, segura y rentable!</p>
+
+                            <p className={"font-medium mt-2 display-4"}>Crea tu cuenta para tener acceso anticipado a nuestra experiencia. Te enviaremos un correo cuando lancemos el servicio completo.</p>
                         </div>
                     </div>
                 </div>

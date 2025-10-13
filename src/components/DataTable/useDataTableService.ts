@@ -22,6 +22,15 @@ export interface DataTableAction<T extends Record<string, any>> {
     className?: string;
 }
 
+export interface DataTableGlobalAction<T extends Record<string, any>> {
+    label: string;
+    icon?: keyof typeof icons;
+    onClick: ()=> void | ((row: T, index: number) => void);
+    variant?: DataTableVariants;
+    disabled?: boolean;
+    className?: string;
+}
+
 export type DataTablePagination = {
     enabled: boolean;
     perPage:number
@@ -35,7 +44,8 @@ export type DataTablePagination = {
 export interface DataTableProps<T extends Record<string, any>> {
     data: T[];
     columns: DataTableColumn<T>[];
-    actions?: DataTableAction<T>[];
+    actions?: DataTableGlobalAction<T>[];
+    dataTableActions?: DataTableAction<T>[];
     loading?: boolean;
     striped?: boolean;
     bordered?: boolean;

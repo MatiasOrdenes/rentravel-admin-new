@@ -1,100 +1,109 @@
-import type {DataTableAction, DataTableColumn} from "@/components/DataTable/useDataTableService";
+import type {DataTableAction, DataTableColumn, DataTableGlobalAction} from "@/components/DataTable/useDataTableService";
 import type  {User} from "@/types/entities";
 import {useTranslation} from "react-i18next";
 import LabelRender from "@/components/DataTable/components/LabelRender";
 import {DateRender} from "@/components/DataTable/components/DateRender";
 import {EntityNames} from "@/utils/entities";
+import {useCrudActions} from "@/components/Crud/useCrudActions";
 
 export const useUserCrudService = () => {
-    const {t} = useTranslation("entities", {"keyPrefix" : EntityNames.USER});
+    const {t: tEntities} = useTranslation(["entities"], {"keyPrefix" : EntityNames.USER});
+    const {t} = useTranslation("common")
+
+    const {
+        handleCreate,
+        handleEdit,
+        handleDelete,
+        handleToggleStatus
+    } = useCrudActions<User>({
+        entityName: 'user',
+        apiEndpoint: '/users'
+    });
 
     const columns : DataTableColumn<User>[] = [
         {
             key: "id",
-            label: t("columns.id"),
+            label: tEntities("columns.id"),
             width: "12",
             visible: true,
             sortable: true
         },
         {
             key: "firstName",
-            label: t("columns.firstName"),
+            label: tEntities("columns.firstName"),
             visible: true,
             sortable: true
         },
         {
             key: "lastName",
-            label: t("columns.lastName"),
+            label: tEntities("columns.lastName"),
             visible: true,
             sortable: true
         },
         {
             key: "email",
-            label: t("columns.email"),
+            label: tEntities("columns.email"),
             visible: true,
             sortable: true
         },
         {
             key: "createdAt",
-            label: t("columns.createdAt"),
+            label: tEntities("columns.createdAt"),
             visible: false,
             sortable: true,
             render : (value : string) => (<DateRender value={value}/>)
         },
         {
             key: "updatedAt",
-            label: t("columns.updatedAt"),
+            label: tEntities("columns.updatedAt"),
             visible: false,
             sortable: true,
             render : (value : string) => (<DateRender value={value}/>)
         },
         {
             key: "isActive",
-            label: t("columns.status"),
+            label: tEntities("columns.status"),
             visible: true,
             render: (value: string) => (
                 <LabelRender
                     value={value}
                     cases={[
-                        {value : true, label : t('labels.active'), color : "success"},
-                        {value : false, label : t('labels.inactive'), color : "danger"}
+                        {value : true, label : tEntities('labels.active'), color : "success"},
+                        {value : false, label : tEntities('labels.inactive'), color : "danger"}
                     ]}
                 />
             )
         }
     ];
-    const actions: DataTableAction<User>[] = [
+
+    const actions: DataTableGlobalAction<User>[] = [
+        {
+            label: t("actions.create"),
+            icon: "Plus",
+            onClick: () => handleCreate()
+        },
+    ]
+
+    const tableActions: DataTableAction<User>[] = [
         // Acción de editar (siempre disponible)
         {
             label: t("actions.edit"),
             icon: "Pencil",
-            onClick: (user: User) => {
-                console.log("Editando usuario:", user);
-            },
+            onClick: (user: User) => handleEdit(user)
         },
 
         // Acción activar/desactivar según el estado
         {
             label: (user: User) => user.isActive ? t("actions.deactivate") : t("actions.activate"),
             icon: (user: User) => user.isActive ? "UserRoundX" : "UserCheck",
-            onClick: (user: User) => {
-                if (user.isActive) {
-                    console.log("Desactivando usuario:", user);
-                    // lógica de desactivación
-                } else {
-                    console.log("Activando usuario:", user);
-                    // lógica de activación
-                }
-            },
+            onClick: (user: User) => handleToggleStatus(user, 'isActive')
         },
 
         // Acción eliminar, condicionado a solo si está inactivo
         {
             label: t("actions.delete"),
             icon: "Trash2",
-            onClick: (user: User) => {
-                console.log("Eliminando usuario:", user);
-            },
+            onClick: (user: User) => handleDelete(user),
             disabled: (user: User) => user.isActive, // Solo disponible si está inactivo
         },
     ];
@@ -104,6 +113,7 @@ export const useUserCrudService = () => {
     return {
         columns,
         endpoint,
-        actions
+        actions,
+        tableActions
     };
 };

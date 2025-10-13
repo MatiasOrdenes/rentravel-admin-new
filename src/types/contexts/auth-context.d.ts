@@ -30,6 +30,15 @@ type UserCredentials = {
     password : string;
     rememberMe?: boolean;
 }
+type UserType = "associate" | "client" | null;
+
+type RegisterUser = {
+    firstName : string;
+    lastName : string;
+    password: string;
+    email : string;
+    type : UserType;
+}
 
 type LoginResponse = {
     accessToken : string,

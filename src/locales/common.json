@@ -1,5 +1,17 @@
 {
   "app-name" : "Rentravel",
   "options" : "Opciones",
-  "search" : "Buscar"
+  "search" : "Buscar",
+  "actions" : {
+    "edit" : "Modificar",
+    "delete" : "Eliminar",
+    "activate" : "Activar",
+    "deactivate" : "Desactivar",
+    "create" : "Crear"
+  },
+  "active" : "activado",
+  "inactive": "desactivado",
+  "confirm-button" : "Si, confirmar",
+  "delete-question" : "Eliminar Registro?",
+  "delete-description" : "Realmente desea eliminar el registro, esta accion podria ser permanente"
 }

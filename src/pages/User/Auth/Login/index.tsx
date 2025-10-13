@@ -83,7 +83,7 @@ function Main() {
                                 {t('remember-me')}
                             </label>
                         </div>
-                        <a href="/forgot-password">{t('forgot-password')}</a>
+                        <a href="/register">{t('register')}</a>
                     </div>
                     <div className="mt-5 text-center xl:mt-8 xl:text-left">
                         <SubmitButton loading={loading} text={t('login')} />

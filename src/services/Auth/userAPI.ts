@@ -18,6 +18,16 @@ export const loginAPI = async (credentials : UserCredentials) => {
     }
 }
 
+export const registerAPI = async (data : RegisterUser) => {
+    try {
+        const response = await api.post<User>("/register", data)
+        return response.data;
+    } catch (err) {
+        return Promise.reject(err);
+    }
+}
+
+
 class CommonResponse {
 }
 

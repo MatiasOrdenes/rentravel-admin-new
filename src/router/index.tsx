@@ -19,10 +19,15 @@ import RegionCrud from "@/pages/Administration/Region"
 import CityCrud from "@/pages/Administration/City"
 import DocumentRequirementCrud from "@/pages/Administration/DocumentRequirement"
 import VehicleTypeCrud from "@/pages/Administration/VehicleType"
-
+import LandingPage from "@/pages/Landing"
 
 function Router() {
+
   const routes = [
+    {
+      element: <LandingPage />,
+      path : "/"
+    },
     {
       element : <ProtectedRoute />,
       children : [
@@ -30,7 +35,7 @@ function Router() {
           element: <Layout />,
           children: [
             {
-              path: "/",
+              path: "/admin",
               element: <Home />,
             },
             {
@@ -98,6 +103,7 @@ function Router() {
             },
           ]
         },
+
       ]
     }
 

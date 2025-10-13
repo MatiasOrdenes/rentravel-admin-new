@@ -6,7 +6,7 @@ const UnauthenticatedRoute = () => {
     const { isAuthenticated, loading } = useAuth();
     return (
         !loading ?
-            !isAuthenticated ? <Outlet /> : <Navigate to="/" replace /> :
+            !isAuthenticated ? <Outlet /> : <Navigate to="/admin" replace /> :
             <Loading />
     );
 };

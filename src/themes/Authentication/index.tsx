@@ -2,7 +2,7 @@ import {Outlet} from 'react-router-dom';
 import clsx from "clsx";
 import {useTranslation} from "react-i18next";
 import logo from "@/assets/images/logo/logo-rentravel.svg"
-
+// test branch
 function Main() {
     const {t} = useTranslation("authentication");
     return (

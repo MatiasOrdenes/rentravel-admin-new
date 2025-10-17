@@ -20,6 +20,7 @@ import CityCrud from "@/pages/Administration/City"
 import DocumentRequirementCrud from "@/pages/Administration/DocumentRequirement"
 import VehicleTypeCrud from "@/pages/Administration/VehicleType"
 import LandingPage from "@/pages/Landing"
+import path from "path";
 
 function Router() {
 
@@ -29,55 +30,60 @@ function Router() {
       path : "/"
     },
     {
-      element : <ProtectedRoute />,
-      children : [
+      path : "admin",
+      children:[
         {
-          element: <Layout />,
-          children: [
+          element : <ProtectedRoute />,
+          children:[
             {
-              path: "/admin",
-              element: <Home />,
+              element: <Layout />,
+               children: [
+              {
+                path: "admin",
+                children: [
+                  {
+                path: "",
+                element: <Home />,
             },
             {
-              path : "/administration",
+              path : "panel",
               element : <Administration />,
             },
             {
-              path : "/administration/users",
+              path : "users",
               element : <UserCrud />
             },
             {
-              path : "/administration/brands",
+              path : "brands",
               element : <BrandCrud />
             },
             {
-              path : "/administration/countries",
+              path : "countries",
               element : <CountryCrud />
             },
             {
-              path : "/administration/countries/:countryId/regions",
+              path : "countries/:countryId/regions",
               element : <RegionCrud />
             },
             {
-              path : "/administration/regions/:regionId/cities",
+              path : "regions/:regionId/cities",
               element : <CityCrud />
             },
             {
-              path : "/administration/document-requirements",
+              path : "document-requirements",
               element : <DocumentRequirementCrud />
             },
             {
-              path : "/administration/vehicle-type",
+              path : "vehicle-type",
               element : <VehicleTypeCrud />
             }
-
+              ]
+            }
           ]
-        }
-      ],
-    },
-    {
-      element : <UnauthenticatedRoute />,
-      children : [
+        },
+        {
+          element: <UnauthenticatedRoute/>,
+          children : [
         {
           element: <External />,
           children : [
@@ -106,7 +112,7 @@ function Router() {
 
       ]
     }
-
+   
   ];
 
   return useRoutes(routes);

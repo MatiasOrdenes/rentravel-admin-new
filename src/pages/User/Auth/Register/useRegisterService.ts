@@ -1,5 +1,4 @@
 import {useTranslation} from "react-i18next";
-import {useAuth} from "@/contexts/AuthContext";
 import {useApp} from "@/contexts/AppContext";
 import * as yup from "yup";
 import {yupResolver} from "@hookform/resolvers/yup";
@@ -59,7 +58,7 @@ export const useRegisterService = () => {
     });
 
     const handleRegister = async (userData : RegisterUser) => {
-        await registerAPI(userData).then((response) => {
+        await registerAPI(userData).then((_response) => {
             clearErrorAlert();
             showToast({
                 type : "success",
@@ -97,7 +96,7 @@ export const useRegisterService = () => {
                 }
                 await handleRegister(userData).then(() => {
                     setLoading(false)
-                    window.location.href = "/registered";
+                    window.location.href = "/admin/registered";
                 });
             }
         }

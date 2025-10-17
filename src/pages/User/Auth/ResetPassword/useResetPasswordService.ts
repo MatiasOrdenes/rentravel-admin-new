@@ -107,7 +107,7 @@ export const useResetPasswordService = () => {
     });
 
     const handleNavigate = () => {
-        navigate("/login", {replace : true});
+        navigate("/admin/login", {replace : true});
     }
 
     return {

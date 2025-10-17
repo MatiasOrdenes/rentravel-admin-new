@@ -29,84 +29,87 @@ function Router() {
       path : "/"
     },
     {
-      element : <ProtectedRoute />,
-      children : [
+      path: "admin",
+      children: [
         {
-          element: <Layout />,
+          element: <ProtectedRoute/>,
           children: [
             {
-              path: "/admin",
-              element: <Home />,
-            },
-            {
-              path : "/administration",
-              element : <Administration />,
-            },
-            {
-              path : "/administration/users",
-              element : <UserCrud />
-            },
-            {
-              path : "/administration/brands",
-              element : <BrandCrud />
-            },
-            {
-              path : "/administration/countries",
-              element : <CountryCrud />
-            },
-            {
-              path : "/administration/countries/:countryId/regions",
-              element : <RegionCrud />
-            },
-            {
-              path : "/administration/regions/:regionId/cities",
-              element : <CityCrud />
-            },
-            {
-              path : "/administration/document-requirements",
-              element : <DocumentRequirementCrud />
-            },
-            {
-              path : "/administration/vehicle-type",
-              element : <VehicleTypeCrud />
+              element: <Layout/>,
+              children: [
+                {
+                  path: "",
+                  element: <Home/>,
+                },
+                {
+                  path: "panel",
+                  element: <Administration/>,
+                },
+                {
+                  path: "users",
+                  element: <UserCrud/>
+                },
+                {
+                  path: "brands",
+                  element: <BrandCrud/>
+                },
+                {
+                  path: "countries",
+                  element: <CountryCrud/>
+                },
+                {
+                  path: "countries/:countryId/regions",
+                  element: <RegionCrud/>
+                },
+                {
+                  path: "regions/:regionId/cities",
+                  element: <CityCrud/>
+                },
+                {
+                  path: "document-requirements",
+                  element: <DocumentRequirementCrud/>
+                },
+                {
+                  path: "vehicle-type",
+                  element: <VehicleTypeCrud/>
+                }
+              ]
             }
-
-          ]
-        }
-      ],
-    },
-    {
-      element : <UnauthenticatedRoute />,
-      children : [
-        {
-          element: <External />,
-          children : [
-            {
-              path: "login",
-              element: <Login />,
-            },
-            {
-              path: "register",
-              element: <Register />,
-            },
-            {
-              path: "registered",
-              element: <Registered />,
-            },
-            {
-              path: "forgot-password",
-              element: <ForgotPassword />,
-            },
-            {
-              path: "reset-password",
-              element: <ResetPassword />,
-            },
-          ]
+          ],
         },
+        {
+          element: <UnauthenticatedRoute/>,
+          children: [
+            {
+              element: <External/>,
+              children: [
+                {
+                  path: "login",
+                  element: <Login/>,
+                },
+                {
+                  path: "register",
+                  element: <Register/>,
+                },
+                {
+                  path: "registered",
+                  element: <Registered/>,
+                },
+                {
+                  path: "forgot-password",
+                  element: <ForgotPassword/>,
+                },
+                {
+                  path: "reset-password",
+                  element: <ResetPassword/>,
+                }
+              ]
+            }
+          ],
+        }
 
-      ]
+      ],
     }
-
   ];
 
   return useRoutes(routes);

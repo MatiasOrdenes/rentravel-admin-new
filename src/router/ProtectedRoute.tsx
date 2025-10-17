@@ -8,7 +8,7 @@ const ProtectedRoute = () => {
     const { isAuthenticated, loading } = useAuth();
     return (
             !loading ?
-            isAuthenticated ? <Outlet /> : <Navigate to="/login" replace /> :
+            isAuthenticated ? <Outlet /> : <Navigate to="/admin/login" replace /> :
             <Loading />
     );
 };

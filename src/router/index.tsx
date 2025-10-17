@@ -20,7 +20,6 @@ import CityCrud from "@/pages/Administration/City"
 import DocumentRequirementCrud from "@/pages/Administration/DocumentRequirement"
 import VehicleTypeCrud from "@/pages/Administration/VehicleType"
 import LandingPage from "@/pages/Landing"
-import path from "path";
 
 function Router() {
 
@@ -30,89 +29,87 @@ function Router() {
       path : "/"
     },
     {
-      path : "admin",
-      children:[
+      path: "admin",
+      children: [
         {
-          element : <ProtectedRoute />,
-          children:[
+          element: <ProtectedRoute/>,
+          children: [
             {
-              element: <Layout />,
-               children: [
-              {
-                path: "admin",
-                children: [
-                  {
-                path: "",
-                element: <Home />,
-            },
-            {
-              path : "panel",
-              element : <Administration />,
-            },
-            {
-              path : "users",
-              element : <UserCrud />
-            },
-            {
-              path : "brands",
-              element : <BrandCrud />
-            },
-            {
-              path : "countries",
-              element : <CountryCrud />
-            },
-            {
-              path : "countries/:countryId/regions",
-              element : <RegionCrud />
-            },
-            {
-              path : "regions/:regionId/cities",
-              element : <CityCrud />
-            },
-            {
-              path : "document-requirements",
-              element : <DocumentRequirementCrud />
-            },
-            {
-              path : "vehicle-type",
-              element : <VehicleTypeCrud />
-            }
+              element: <Layout/>,
+              children: [
+                {
+                  path: "",
+                  element: <Home/>,
+                },
+                {
+                  path: "panel",
+                  element: <Administration/>,
+                },
+                {
+                  path: "users",
+                  element: <UserCrud/>
+                },
+                {
+                  path: "brands",
+                  element: <BrandCrud/>
+                },
+                {
+                  path: "countries",
+                  element: <CountryCrud/>
+                },
+                {
+                  path: "countries/:countryId/regions",
+                  element: <RegionCrud/>
+                },
+                {
+                  path: "regions/:regionId/cities",
+                  element: <CityCrud/>
+                },
+                {
+                  path: "document-requirements",
+                  element: <DocumentRequirementCrud/>
+                },
+                {
+                  path: "vehicle-type",
+                  element: <VehicleTypeCrud/>
+                }
               ]
             }
-          ]
+          ],
         },
         {
           element: <UnauthenticatedRoute/>,
-          children : [
-        {
-          element: <External />,
-          children : [
+          children: [
             {
-              path: "login",
-              element: <Login />,
-            },
-            {
-              path: "register",
-              element: <Register />,
-            },
-            {
-              path: "registered",
-              element: <Registered />,
-            },
-            {
-              path: "forgot-password",
-              element: <ForgotPassword />,
-            },
-            {
-              path: "reset-password",
-              element: <ResetPassword />,
-            },
-          ]
-        },
+              element: <External/>,
+              children: [
+                {
+                  path: "login",
+                  element: <Login/>,
+                },
+                {
+                  path: "register",
+                  element: <Register/>,
+                },
+                {
+                  path: "registered",
+                  element: <Registered/>,
+                },
+                {
+                  path: "forgot-password",
+                  element: <ForgotPassword/>,
+                },
+                {
+                  path: "reset-password",
+                  element: <ResetPassword/>,
+                }
+              ]
+            }
+          ],
+        }
 
-      ]
+      ],
     }
-   
   ];
 
   return useRoutes(routes);

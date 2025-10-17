@@ -1,13 +1,7 @@
 import FormLabel from "@/components/Base/Form/FormLabel";
 import FormInput from "@/components/Base/Form/FormInput";
 import {UseFormReturn} from "react-hook-form";
-
-type UserFormData = {
-    firstName: string;
-    lastName: string;
-    email: string;
-    password: string;
-};
+import { UserFormData } from './useUserForm'; // ← IMPORTAR EL TIPO
 
 type FormProps = {
     methods: UseFormReturn<UserFormData>;
@@ -65,13 +59,15 @@ function Form({ methods }: FormProps) {
                     </div>
                 )}
             </div>
+
             <div className="mt-3">
-                <FormLabel htmlFor="email">Password</FormLabel>
+                <FormLabel htmlFor="password">Password</FormLabel>
                 <FormInput
                     {...register("password")}
                     id="password"
                     type="password"
-                    placeholder="password"
+                    placeholder="password (opcional en edición)"
+                    autoComplete="new-password"
                     className={errors.password ? "border-red-500" : ""}
                 />
                 {errors.password && (

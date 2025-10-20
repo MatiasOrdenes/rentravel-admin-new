@@ -1,6 +1,6 @@
 import { useRoutes } from "react-router-dom";
 import Home from "@/pages/Home";
-import External from "@/themes/Authentication"
+import Auth from "@/themes/Authentication"
 import Login from "@/pages/User/Auth/Login";
 import Register from "@/pages/User/Auth/Register";
 import Registered from "@/pages/User/Auth/Register/registered";
@@ -8,6 +8,7 @@ import ForgotPassword from "@/pages/User/Auth/ForgotPassword";
 import ResetPassword from "@/pages/User/Auth/ResetPassword";
 
 import Layout from "@/themes";
+import External from "@/themes/External"
 import ProtectedRoute from "@/router/ProtectedRoute";
 import UnauthenticatedRoute from "@/router/UnauthenticatedRoute";
 
@@ -25,10 +26,18 @@ function Router() {
 
   const routes = [
     {
-      element: <LandingPage />,
-      path : "/"
+      //aqui van todas las rutas externas para cliente
+      element: <External />,
+      path : "/",
+      children : [
+          {
+            path : "",
+            element: <LandingPage/>
+          }
+      ]
     },
     {
+      // aqui van todas las rutas para admins
       element : <ProtectedRoute />,
       children : [
         {
@@ -79,7 +88,7 @@ function Router() {
       element : <UnauthenticatedRoute />,
       children : [
         {
-          element: <External />,
+          element: <Auth />,
           children : [
             {
               path: "login",

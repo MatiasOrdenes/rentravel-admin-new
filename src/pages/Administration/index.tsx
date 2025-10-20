@@ -11,11 +11,11 @@ type EntityLink = {
 };
 
 const links : EntityLink[] = [
-    {name: "user",route : "/administration/users", enabled : true},
-    {name: "brand",route : "/administration/brands", enabled : true},
-    {name: "country",route : "/administration/countries", enabled : true},
-    {name: "document-requirement",route : "/administration/document-requirements", enabled : true},
-    {name: "vehicle-type",route : "/administration/vehicle-type", enabled : true},
+    {name: "user",route : "/admin/users", enabled : true},
+    {name: "brand",route : "/admin/brands", enabled : true},
+    {name: "country",route : "/admin/countries", enabled : true},
+    {name: "document-requirement",route : "/admin/document-requirements", enabled : true},
+    {name: "vehicle-type",route : "/admin/vehicle-type", enabled : true},
 ];
 
 function Administration() {

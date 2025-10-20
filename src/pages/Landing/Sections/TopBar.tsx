@@ -2,9 +2,11 @@ import clsx from "clsx";
 import Button from "@/components/Base/Button";
 import Lucide from "@/components/Base/Lucide";
 import {useState} from "react";
+import {useTranslation} from "react-i18next";
 
 
 function TopBar () {
+    const {t} = useTranslation("external");
     const [showMobileMenu, setShowMobileMenu] = useState(false);
 
     const scrollTo = (e: React.MouseEvent) => {
@@ -45,7 +47,7 @@ function TopBar () {
 
                         </div>
                         <div className="font-medium text-white text-lg ml-1">
-                            entravel
+                            {t("navigation.brand-name").substring(1)}
                         </div>
                     </a>
                     <div
@@ -62,7 +64,7 @@ function TopBar () {
                             data-link="#themes-variants"
                             className="cursor-pointer"
                         >
-                            Galeria
+                            {t("navigation.gallery")}
                         </a>
                         <a
                             onClick={(e) => {
@@ -72,7 +74,7 @@ function TopBar () {
                             data-link="#about"
                             className="cursor-pointer"
                         >
-                            Acerca
+                            {t("navigation.about")}
                         </a>
                         <a
                             onClick={(e) => {
@@ -82,7 +84,7 @@ function TopBar () {
                             data-link="#pages-layouts"
                             className="cursor-pointer"
                         >
-                            Vehiculos
+                            {t("navigation.vehicles")}
                         </a>
                         <a
                             onClick={(e) => {
@@ -92,7 +94,7 @@ function TopBar () {
                             data-link="#frameworks"
                             className="cursor-pointer"
                         >
-                            Servicios
+                            {t("navigation.services")}
                         </a>
                         <a
                             onClick={(e) => {
@@ -102,7 +104,7 @@ function TopBar () {
                             data-link="#pricing"
                             className="cursor-pointer"
                         >
-                            Precio
+                            {t("navigation.pricing")}
                         </a>
                     </div>
                     <div className="flex gap-2.5 relative ml-auto md:ml-0">
@@ -114,7 +116,7 @@ function TopBar () {
                             rounded
                             className="hidden px-5 text-white md:block bg-white/10 border-white/10"
                         >
-                            <span className="hidden lg:block">Iniciar Sesion</span>
+                            <span className="hidden lg:block">{t("navigation.login")}</span>
                             <Lucide icon="Download" className="w-4 h-4 lg:hidden" />
                         </Button>
                         <Button

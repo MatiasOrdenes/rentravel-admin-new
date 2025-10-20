@@ -3,8 +3,10 @@ import users from "@/fakers/users";
 import Tippy from "@/components/Base/Tippy";
 import Lucide from "@/components/Base/Lucide";
 import {themes} from "@/stores/themeSlice";
+import {useTranslation} from "react-i18next";
 
 function Gallery() {
+    const {t} = useTranslation("external");
 
     const themesImageAssets = import.meta.glob<{
         default: string;
@@ -30,12 +32,11 @@ function Gallery() {
                         <div className="absolute w-10 h-10 -mt-10 border rounded-full -mr-52 bg-gradient-to-b from-transparent to-theme-1/[0.03] border-theme-1/[0.13]"></div>
                     </div>
                     <div className="relative text-center z-5 text-theme-1">
-                        Themes & Variants
+                        {t("gallery-section.title")}
                     </div>
                 </div>
                 <div className="relative mt-4 text-base text-center px-14 sm:px-0 text-slate-500/80 z-5">
-                    Discover a spectrum of styles, 11 captivating theme variants at
-                    your fingertips!
+                    {t("gallery-section.description")}
                 </div>
                 <div className="-mx-2.5 mt-10 px-10 sm:px-20">
                     <div className="flex flex-wrap justify-center w-full gap-y-9">
@@ -43,7 +44,7 @@ function Gallery() {
                             <div className="w-full lg:w-1/3 px-2.5" key={themeKey}>
                                 <div className="box box--stacked [&_img]:lg:hover:w-[150%] [&_img]:lg:hover:h-[150%]">
                                     <a
-                                        onClick={() => previewTheme(theme)}
+                                        onClick={() => {/* previewTheme functionality */}}
                                         className="p-2.5 cursor-pointer block"
                                     >
                                         <div className="h-56 overflow-hidden rounded-lg box cursor-zoom-in">

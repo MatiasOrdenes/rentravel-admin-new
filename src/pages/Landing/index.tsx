@@ -1,17 +1,6 @@
 import "@/assets/css/pages/landing-page.css";
-import Lucide, { icons } from "@/components/Base/Lucide";
-
-
-import {
-  setColorScheme,
-  colorSchemes,
-  ColorSchemes,
-} from "@/stores/colorSchemeSlice";
-import { setPageLoader } from "@/stores/pageLoaderSlice";
 import { selectColorScheme } from "@/stores/colorSchemeSlice";
-import { useAppDispatch, useAppSelector } from "@/stores/hooks";
-import {  useNavigate } from "react-router-dom";
-import {  Themes } from "@/stores/themeSlice";
+import { useAppSelector } from "@/stores/hooks";
 import { useState } from "react";
 import clsx from "clsx";
 import TopBar from "@/pages/Landing/Sections/TopBar";
@@ -25,7 +14,6 @@ import Pricing from "@/pages/Landing/Sections/Pricing";
 import Footer from "@/pages/Landing/Sections/Footer";
 
 function Main() {
-  const navigate = useNavigate();
 
   const [topBarActive, setTopBarActive] = useState(false);
   const [showcaseActive, setShowcaseActive] = useState(true);
@@ -37,22 +25,6 @@ function Main() {
     el.setAttribute("class", activeColorScheme);
   };
 
-  const switchColor = (colorScheme: ColorSchemes) => {
-    setTempActiveColorScheme(colorScheme);
-
-    setTimeout(() => {
-      dispatch(setColorScheme(colorScheme));
-    }, 500);
-    localStorage.setItem("colorScheme", colorScheme);
-    setColorSchemeClass();
-  };
-
-
-
-  const previewTheme = (theme: Themes) => {
-    dispatch(setPageLoader(true));
-    navigate(`/?theme=${theme.name}`);
-  };
 
   setColorSchemeClass();
 

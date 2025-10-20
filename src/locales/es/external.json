@@ -1,0 +1,65 @@
+{
+  "navigation": {
+    "brand-name": "Rentravel",
+    "gallery": "Galería",
+    "about": "Acerca",
+    "vehicles": "Vehículos",
+    "services": "Servicios",
+    "company": "Empresa",
+    "pricing": "Precios",
+    "login": "Iniciar Sesión"
+  },
+  "hero-section": {
+    "title": "Tu Viaje Comienza",
+    "subtitle": "Aquí.",
+    "description": "Rentravel te conecta con el vehículo perfecto para cada aventura. Experimenta libertad, comodidad y confiabilidad con nuestro servicio de alquiler premium.",
+    "view-demo": "Explorar Vehículos"
+  },
+  "footer-section": {
+    "description": "Tu solución completa para el alquiler de vehículos. Viaja con comodidad y confianza.",
+    "useful-links-title": "Enlaces útiles",
+    "useful-links": {
+      "home": "Inicio",
+      "vehicles": "Vehículos",
+      "services": "Servicios", 
+      "about-us": "Sobre Nosotros",
+      "contact": "Contacto"
+    },
+    "follow-us-title": "Síguenos",
+    "contact-info": {
+      "email": "Email: info@rentravel.com",
+      "phone": "Teléfono: +1 234 567 890"
+    },
+    "copyright": "© {{year}} Rentravel. Todos los derechos reservados."
+  },
+  "gallery-section": {
+    "title": "Galería de Vehículos",
+    "description": "Descubre nuestra increíble flota de vehículos disponibles para alquilar"
+  },
+  "about-section": {
+    "title": "Por Qué Elegir Rentravel",
+    "description": "Descubre qué nos convierte en la opción preferida para alquiler de vehículos"
+  },
+  "vehicles-section": {
+    "title": "Nuestra Flota",
+    "description": "Descubre nuestra diversa colección de vehículos listos para tu próxima aventura"
+  },
+  "services-section": {
+    "title": "Nuestros Servicios",
+    "description": "Soluciones integrales de alquiler diseñadas para tu comodidad y tranquilidad"
+  },
+  "company-section": {
+    "title": "Por Qué Elegir Rentravel",
+    "description": "Experimenta la diferencia con nuestro servicio de alquiler de vehículos confiable, seguro y centrado en el cliente. Hacemos que tu viaje sea memorable y sin preocupaciones."
+  },
+  "pricing-section": {
+    "title": "Planes de Precios",
+    "description": "Elige el plan que se ajuste a tus necesidades"
+  },
+  "authentication-side": {
+    "vehicle-income-title": "¡Tu Vehículo Recreativo puede ser una fuente de ingresos extras!",
+    "vehicle-security": "Ofrece tu vehículo de forma 100% segura a través de RENTRAVEL. Arrienda tu vehículo recreativo a conductores verificados.",
+    "vehicle-income-description": "Convierte tu Vehículo Recreativo en una fuente de ingresos extras con RENTRAVEL. Ofrece tu vehículo de forma segura y confiable a conductores verificados, y maximiza su potencial sin preocupaciones. ¡Tu vehículo se arrienda de manera fácil, segura y rentable!",
+    "early-access": "Crea tu cuenta para tener acceso anticipado a nuestra experiencia. Te enviaremos un correo cuando lancemos el servicio completo."
+  }
+}

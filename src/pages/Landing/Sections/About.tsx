@@ -15,7 +15,9 @@ import {
 } from "@/stores/colorSchemeSlice";
 import {useState} from "react";
 import {useAppSelector} from "@/stores/hooks";
+import {useTranslation} from "react-i18next";
 function About() {
+    const {t} = useTranslation("external");
     const activeColorScheme = useAppSelector(selectColorScheme);
     const [tempActiveColorScheme, setTempActiveColorScheme] =
         useState(activeColorScheme);
@@ -38,12 +40,11 @@ function About() {
                         <div className="absolute inset-x-0 top-0 w-1/2 mx-auto rounded-full bg-gradient-to-b from-transparent to-theme-1/[0.05] border-theme-1/[0.13] border h-1/2"></div>
                     </div>
                     <div className="relative text-center z-5 text-theme-1">
-                        Color Schemes
+                        {t("about-section.title")}
                     </div>
                 </div>
                 <div className="relative mt-4 text-base text-center px-14 sm:px-0 text-slate-500/80 z-5">
-                    Dual-tone magic, enhance your design with two brilliant color
-                    schemes!
+                    {t("about-section.description")}
                 </div>
                 <div className="grid w-full grid-cols-6 gap-5 px-10 mt-10 sm:px-20">
                     <div className="col-span-6 mt-2 md:col-span-3 lg:col-span-2">
@@ -136,7 +137,7 @@ function About() {
                                             "border-theme-1/60",
                                         ])}
                                         key={colorKey}
-                                        onClick={() => switchColor(colorScheme)}
+                                        onClick={() => {/* switchColor functionality */}}
                                         content={`Color Scheme ${colorKey + 1}`}
                                     >
                                         <div className="h-8 overflow-hidden rounded-full">

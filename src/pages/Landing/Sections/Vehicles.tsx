@@ -2,10 +2,10 @@ import clsx from "clsx";
 import {useState} from "react";
 import Lucide, {icons} from "@/components/Base/Lucide";
 import { Link } from "react-router-dom";
+import {useTranslation} from "react-i18next";
 
 function Vehicles() {
-
-
+    const {t} = useTranslation("external");
 
     const [groups, setGroups] = useState<
         Array<{
@@ -352,12 +352,11 @@ function Vehicles() {
                         <div className="absolute w-10 h-10 -mt-10 border rounded-full -mr-52 bg-gradient-to-b from-transparent to-theme-1/[0.03] border-theme-1/[0.13]"></div>
                     </div>
                     <div className="relative text-center z-5 text-theme-1">
-                        Pages & Layouts
+                        {t("vehicles-section.title")}
                     </div>
                 </div>
                 <div className="relative mt-4 text-base text-center px-14 sm:px-0 text-slate-500/80 z-5">
-                    Discover a spectrum of styles, 11 captivating theme variants at
-                    your fingertips!
+                    {t("vehicles-section.description")}
                 </div>
                 <div className="flex flex-col w-full px-10 mt-10 md:px-20 lg:flex-row gap-7">
                     <div className="flex-none lg:w-[19rem]">

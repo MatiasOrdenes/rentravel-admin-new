@@ -37,7 +37,7 @@ const getColorScheme = () => {
 
 const initialState: ColorSchemeState = {
   value:
-    localStorage.getItem("colorScheme") === null ? "theme-13" : getColorScheme(),
+    localStorage.getItem("colorScheme") === null ? "default" : getColorScheme(),
 };
 
 export const colorSchemeSlice = createSlice({
@@ -54,7 +54,7 @@ export const { setColorScheme } = colorSchemeSlice.actions;
 
 export const selectColorScheme = (state: RootState) => {
   if (localStorage.getItem("colorScheme") === null) {
-    localStorage.setItem("colorScheme", "theme-13");
+    localStorage.setItem("colorScheme", "default");
   }
 
   return state.colorScheme.value;

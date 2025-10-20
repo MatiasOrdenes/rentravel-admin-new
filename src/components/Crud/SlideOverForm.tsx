@@ -45,7 +45,9 @@ function SlideOverForm<T extends FieldValues>({
     useEffect(() => {
         if (show) {
             if (formType === "edit" && entity) {
-                reset(entity);
+                // Ensure password is empty when opening edit form to avoid autofill/placeholder dots
+                // Cast to any to allow adding password property safely
+                reset({ ...(entity as any), password: '' } as T);
             } else {
                 reset({} as T);
             }

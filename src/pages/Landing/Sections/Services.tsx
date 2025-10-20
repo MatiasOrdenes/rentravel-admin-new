@@ -1,6 +1,8 @@
 import clsx from "clsx";
+import {useTranslation} from "react-i18next";
 
 function Services () {
+    const {t} = useTranslation("external");
 
     const frameworkImageAssets = import.meta.glob<{
         default: string;
@@ -23,12 +25,11 @@ function Services () {
                         <div className="absolute inset-x-0 top-0 w-1/2 mx-auto rounded-full bg-gradient-to-b from-transparent to-theme-1/[0.05] border-theme-1/[0.13] border h-1/2"></div>
                     </div>
                     <div className="relative text-center z-5 text-theme-1">
-                        Tools & Frameworks
+                        {t("services-section.title")}
                     </div>
                 </div>
                 <div className="relative mt-4 text-base text-center px-14 sm:px-0 text-slate-500/80 z-5">
-                    Dual-tone magic, enhance your design with two brilliant color
-                    schemes!
+                    {t("services-section.description")}
                 </div>
                 <div className="-mx-2.5 mt-10 px-10 sm:px-20">
                     <div className="flex flex-wrap justify-center w-full gap-y-8">

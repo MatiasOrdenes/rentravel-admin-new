@@ -2,7 +2,7 @@ import api from "@/utils/axios"
 
 export const fetchUserData = async () => {
     try {
-        const response = await api.get<User>("/me")
+        const response = await api.get<User>("/admin/me")
         return response.data
     } catch (err) {
         return Promise.reject(err);
@@ -11,7 +11,7 @@ export const fetchUserData = async () => {
 
 export const loginAPI = async (credentials : UserCredentials) => {
     try {
-        const response = await api.post<LoginResponse>("/login", credentials)
+        const response = await api.post<LoginResponse>("/admin/login", credentials)
         return response.data;
     } catch (err) {
         return Promise.reject(err);
@@ -20,7 +20,7 @@ export const loginAPI = async (credentials : UserCredentials) => {
 
 export const registerAPI = async (data : RegisterUser) => {
     try {
-        const response = await api.post<User>("/register", data)
+        const response = await api.post<User>("/admin/register", data)
         return response.data;
     } catch (err) {
         return Promise.reject(err);
@@ -33,7 +33,7 @@ class CommonResponse {
 
 export const logoutAPI = async (refreshToken :string) => {
     try {
-        const response = await api.post<CommonResponse>("/logout", {refreshToken})
+        const response = await api.post<CommonResponse>("/admin/logout", {refreshToken})
         return response.data;
     } catch (err) {
         return Promise.reject(err);
@@ -42,7 +42,7 @@ export const logoutAPI = async (refreshToken :string) => {
 
 export const forgotPasswordAPI = async (email : string) => {
     try {
-        const response = await api.post<CommonResponse>("/forgot-password", {
+        const response = await api.post<CommonResponse>("/external/forgot-password", {
             email : email
         })
 
@@ -54,7 +54,7 @@ export const forgotPasswordAPI = async (email : string) => {
 
 export const resetPasswordAPI = async (data : ResetPasswordData) => {
     try {
-        const response = await api.post<CommonResponse>("/reset-password", data);
+        const response = await api.post<CommonResponse>("/external/reset-password", data);
         return response.data;
     } catch (err) {
         return Promise.reject(err);

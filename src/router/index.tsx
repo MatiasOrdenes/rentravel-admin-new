@@ -36,6 +36,29 @@ function Router() {
       ]
     },
     {
+      path: "external",
+      children: [
+        {
+          element: <UnauthenticatedRoute/>,
+          children: [
+            {
+              element: <Auth/>,
+              children: [
+                {
+                  path: "forgot-password",
+                  element: <ForgotPassword/>,
+                },
+                {
+                  path: "reset-password",
+                  element: <ResetPassword/>,
+                }
+              ]
+            }
+          ],
+        }
+      ],
+    },
+    {
       path: "admin",
       children: [
         {
@@ -101,14 +124,6 @@ function Router() {
                 {
                   path: "registered",
                   element: <Registered/>,
-                },
-                {
-                  path: "forgot-password",
-                  element: <ForgotPassword/>,
-                },
-                {
-                  path: "reset-password",
-                  element: <ResetPassword/>,
                 }
               ]
             }

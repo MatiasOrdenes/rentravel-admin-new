@@ -53,7 +53,7 @@ export const useLoginService = () => {
                 type : "error",
                 title : t("complete-form")
             })
-            showErrorAlert(t(err.response.data.message));
+            showErrorAlert(err.response?.data?.message || t("error-occurred"));
         })
     }
 

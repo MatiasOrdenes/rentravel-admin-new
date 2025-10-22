@@ -29,5 +29,6 @@
   "complete-form" : "Complete the form",
   "missing-token" : "Missing token",
   "missing-token-in-request" : "Token is missing in the request",
-  "passwords-must-match" : "Passwords must match"
+  "passwords-must-match" : "Passwords must match",
+  "error-occurred" : "An unexpected error occurred"
 }

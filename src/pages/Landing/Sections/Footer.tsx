@@ -1,7 +1,9 @@
 import { icons } from "@/components/Base/Lucide";
 import logoRentravel from "@/assets/images/logo/logo-rentravel.svg";
+import {useTranslation} from "react-i18next";
 
 function Footer() {
+    const {t} = useTranslation("external");
     return (
         <>
             <div className="w-full  bg-slate-700 py-3 px-5 rounded-t-3xl ">
@@ -15,26 +17,25 @@ function Footer() {
                                 className="h-24 mb-4"
                             />
                             <p className="text-white text-sm text-center md:text-left">
-                                Tu solución completa para el alquiler de vehículos.
-                                Viaja con comodidad y confianza.
+                                {t("footer-section.description")}
                             </p>
                         </div>
 
                         {/* Enlaces útiles */}
                         <div className="flex flex-col items-center md:items-start">
-                            <h3 className="text-white font-bold text-lg mb-4">Enlaces útiles</h3>
+                            <h3 className="text-white font-bold text-lg mb-4">{t("footer-section.useful-links-title")}</h3>
                             <ul className="text-white space-y-2 text-center md:text-left">
-                                <li><a href="#" className="hover:underline">Inicio</a></li>
-                                <li><a href="#" className="hover:underline">Vehículos</a></li>
-                                <li><a href="#" className="hover:underline">Servicios</a></li>
-                                <li><a href="#" className="hover:underline">Sobre Nosotros</a></li>
-                                <li><a href="#" className="hover:underline">Contacto</a></li>
+                                <li><a href="#" className="hover:underline">{t("footer-section.useful-links.home")}</a></li>
+                                <li><a href="#" className="hover:underline">{t("footer-section.useful-links.vehicles")}</a></li>
+                                <li><a href="#" className="hover:underline">{t("footer-section.useful-links.services")}</a></li>
+                                <li><a href="#" className="hover:underline">{t("footer-section.useful-links.about-us")}</a></li>
+                                <li><a href="#" className="hover:underline">{t("footer-section.useful-links.contact")}</a></li>
                             </ul>
                         </div>
 
                         {/* Redes sociales y contacto */}
                         <div className="flex flex-col items-center md:items-start">
-                            <h3 className="text-white font-bold text-lg mb-4">Síguenos</h3>
+                            <h3 className="text-white font-bold text-lg mb-4">{t("footer-section.follow-us-title")}</h3>
                             <div className="flex space-x-4 mb-6">
                                 <a href="#" className="text-white hover:text-gray-300">
                                     <icons.Facebook className="w-6 h-6" />
@@ -50,15 +51,15 @@ function Footer() {
                                 </a>
                             </div>
                             <p className="text-white text-sm text-center md:text-left">
-                                Email: info@rentravel.com<br />
-                                Teléfono: +1 234 567 890
+                                {t("footer-section.contact-info.email")}<br />
+                                {t("footer-section.contact-info.phone")}
                             </p>
                         </div>
                     </div>
 
                     <div className="mt-8 pt-8text-center">
                         <p className="text-white text-sm">
-                            © {new Date().getFullYear()} Rentravel. Todos los derechos reservados.
+                            {t("footer-section.copyright", { year: new Date().getFullYear() })}
                         </p>
                     </div>
                 </div>

@@ -3,8 +3,10 @@ import {Link} from "react-router-dom";
 import Button from "@/components/Base/Button";
 import {themes} from "@/stores/themeSlice";
 import _ from "lodash";
+import {useTranslation} from "react-i18next";
 
 function Company() {
+    const {t} = useTranslation("external");
 
     const themesImageAssets = import.meta.glob<{
         default: string;
@@ -22,14 +24,10 @@ function Company() {
                     >
                         <div className="relative z-10 text-center lg:w-96">
                             <div className="text-xl font-medium text-white">
-                                Why Choose Tailwise
+                                {t("company-section.title")}
                             </div>
                             <div className="mt-4 text-base leading-relaxed text-white/70">
-                                Discover the power of Tailwise, the efficient and
-                                user-friendly admin template that elevates your project to
-                                new heights. With a perfect blend of innovation and
-                                functionality, Tailwise offers the ultimate solution for a
-                                seamless and delightful development experience.
+                                {t("company-section.description")}
                             </div>
                             <Link to="/">
                                 <Button
@@ -37,7 +35,7 @@ function Company() {
                                     rounded
                                     className="px-8 py-2.5 mt-7 bg-white/5 border-white/[0.15]"
                                 >
-                                    View Demo
+                                    {t("hero-section.view-demo")}
                                 </Button>
                             </Link>
                         </div>

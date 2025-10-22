@@ -14,6 +14,9 @@ import entities_en from "@/locales/en/entities.json"
 import components_es from "@/locales/es/components.json"
 import components_en from "@/locales/en/components.json"
 
+import external_es from "@/locales/es/external.json"
+import external_en from "@/locales/en/external.json"
+
 const defaultNS : string  = 'default';
 i18next.use(initReactI18next).init({
     lng: localStorage.getItem('lang') ?? 'es',
@@ -26,6 +29,7 @@ i18next.use(initReactI18next).init({
             authentication : authentication_en,
             entities : entities_en,
             components : components_en,
+            external : external_en,
         },
         es : {
             common : common,
@@ -33,6 +37,7 @@ i18next.use(initReactI18next).init({
             authentication : authentication_es,
             entities : entities_es,
             components : components_es,
+            external : external_es,
         }
     },
     defaultNS

@@ -1,0 +1,65 @@
+{
+  "navigation": {
+    "brand-name": "Rentravel",
+    "gallery": "Gallery",
+    "about": "About",
+    "vehicles": "Vehicles",
+    "services": "Services",
+    "company": "Company",
+    "pricing": "Pricing",
+    "login": "Login"
+  },
+  "hero-section": {
+    "title": "Your Journey Starts",
+    "subtitle": "Here.",
+    "description": "Rentravel connects you with the perfect vehicle for every adventure. Experience freedom, comfort, and reliability with our premium rental service.",
+    "view-demo": "Explore Vehicles"
+  },
+  "footer-section": {
+    "description": "Your complete solution for vehicle rental. Travel with comfort and confidence.",
+    "useful-links-title": "Useful Links",
+    "useful-links": {
+      "home": "Home",
+      "vehicles": "Vehicles", 
+      "services": "Services",
+      "about-us": "About Us",
+      "contact": "Contact"
+    },
+    "follow-us-title": "Follow Us",
+    "contact-info": {
+      "email": "Email: info@rentravel.com",
+      "phone": "Phone: +1 234 567 890"
+    },
+    "copyright": "© {{year}} Rentravel. All rights reserved."
+  },
+  "gallery-section": {
+    "title": "Vehicle Gallery",
+    "description": "Discover our amazing fleet of vehicles available for rent"
+  },
+  "about-section": {
+    "title": "Why Choose Rentravel",
+    "description": "Discover what makes us the preferred choice for vehicle rentals"
+  },
+  "vehicles-section": {
+    "title": "Our Fleet",
+    "description": "Discover our diverse collection of vehicles ready for your next adventure"
+  },
+  "services-section": {
+    "title": "Our Services",
+    "description": "Comprehensive rental solutions designed for your comfort and peace of mind"
+  },
+  "company-section": {
+    "title": "Why Choose Rentravel",
+    "description": "Experience the difference with our reliable, secure, and customer-focused vehicle rental service. We make your journey memorable and worry-free."
+  },
+  "pricing-section": {
+    "title": "Pricing Plans",
+    "description": "Choose the plan that fits your needs"
+  },
+  "authentication-side": {
+    "vehicle-income-title": "Your Recreational Vehicle can be a source of extra income!",
+    "vehicle-security": "Offer your vehicle 100% safely through RENTRAVEL. Rent your recreational vehicle to verified drivers.",
+    "vehicle-income-description": "Turn your Recreational Vehicle into a source of extra income with RENTRAVEL. Offer your vehicle safely and reliably to verified drivers, and maximize its potential without worries. Your vehicle rents easily, safely and profitably!",
+    "early-access": "Create your account to get early access to our experience. We will send you an email when we launch the full service."
+  }
+}

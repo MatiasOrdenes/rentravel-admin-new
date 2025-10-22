@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import * as yup from 'yup';
 import api from '@/utils/axios';
@@ -8,6 +7,7 @@ export type UserFormData = {
     firstName: string;
     lastName: string;
     email: string;
+    password?: string; // Agregar ? para hacerlo opcional en el tipo
 };
 
 export const useUserForm = () => {
@@ -18,7 +18,13 @@ export const useUserForm = () => {
         firstName: yup.string().required('El nombre es requerido').min(2, 'Mínimo 2 caracteres'),
         lastName: yup.string().required('El apellido es requerido').min(2, 'Mínimo 2 caracteres'),
         email: yup.string().required('El email es requerido').email('Email inválido'),
-        password: yup.string().required('El password es requerido').min(6,"Mínimo 6 caracteres"),
+        // Hacer la contraseña opcional en edición pero con el mismo rule que el backend (mínimo 8)
+        // Transformar cadena vacía a undefined para que .notRequired() la ignore y no falle el min(8)
+        password: yup
+            .string()
+            .transform((value) => (value === '' ? undefined : value))
+            .notRequired()
+            .min(8, "Mínimo 8 caracteres"),
     });
 
     const handleSubmit = async (data: UserFormData, isEdit: boolean, entityId?: string | number) => {
@@ -26,10 +32,17 @@ export const useUserForm = () => {
         try {
             let response;
             if (isEdit && entityId) {
-                response = await api.put(`/users/${entityId}`, data);
+                // No enviar el campo password si está vacío (evita errores de validación en el backend)
+                const payload = { ...data } as any;
+                if (!payload.password) {
+                    delete payload.password;
+                }
+
+                response = await api.put(`/users/${entityId}`, payload);
                 events.notify.success('Usuario actualizado exitosamente');
                 events.crud.updated(response.data);
             } else {
+                // En creación sí queremos enviar la contraseña (se asume no vacía por validación)
                 response = await api.post('/users', data);
                 events.notify.success('Usuario creado exitosamente');
                 events.crud.created(response.data);
@@ -37,7 +50,7 @@ export const useUserForm = () => {
         } catch (error: any) {
             const message = error.response?.data?.message || 'Error al guardar usuario';
             events.notify.error(message);
-            throw error; // Re-throw para que el formulario no se cierre
+            throw error;
         } finally {
             setIsLoading(false);
         }

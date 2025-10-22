@@ -15,7 +15,7 @@ export const useCrudActions = <T extends Record<string, any> & { id?: string | n
 ) => {
     const { entityName, apiEndpoint } = options;
     const events = useGlobalEvents<T>({ eventPrefix: entityName });
-    const { dispatchEventWithoutEntity } = useEventBus();
+    const { dispatchEvent, dispatchEventWithoutEntity } = useEventBus();
     const {requireConfirmation, closeConfirmation} = useApp();
     const {t} = useTranslation("common");
 
@@ -27,8 +27,9 @@ export const useCrudActions = <T extends Record<string, any> & { id?: string | n
 
     const handleEdit = useCallback((entity: T) => {
         events.emitEntity(`${entityName}:edit`, entity);
-        dispatchEventWithoutEntity(`${entityName}:edit`);
-    }, [events, entityName, dispatchEventWithoutEntity]);
+        // Dispatch the event with the actual entity so listeners receive it
+        dispatchEvent(`${entityName}:edit`, entity);
+    }, [events, entityName, dispatchEvent]);
 
     const handleDelete = useCallback(async (entity: T) => {
         requireConfirmation({

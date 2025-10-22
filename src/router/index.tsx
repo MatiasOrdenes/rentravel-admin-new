@@ -32,12 +32,7 @@ function Router() {
         {
           element: <LandingPage/>,
           path: ""
-        }
-      ]
-    },
-    {
-      path: "external",
-      children: [
+        },
         {
           element: <UnauthenticatedRoute/>,
           children: [
@@ -56,7 +51,7 @@ function Router() {
             }
           ],
         }
-      ],
+      ]
     },
     {
       path: "admin",

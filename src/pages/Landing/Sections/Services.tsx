@@ -1,12 +1,10 @@
 import clsx from "clsx";
 import {useTranslation} from "react-i18next";
+import { services } from '../Services/services.service';
 
 function Services () {
     const {t} = useTranslation("external");
 
-    const frameworkImageAssets = import.meta.glob<{
-        default: string;
-    }>("/src/assets/images/frameworks/*.{jpg,jpeg,png,svg}", { eager: true });
     return (
         <>
             <div className="flex flex-col items-center w-full" id="services">

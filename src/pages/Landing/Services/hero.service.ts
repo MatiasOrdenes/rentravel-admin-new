@@ -29,7 +29,7 @@ import lagoImg from "@/assets/images/hero/travel/lago-llanquihue.jpg";
 import puconImg from "@/assets/images/hero/travel/pucon.jpg";
 import torresImg from "@/assets/images/hero/travel/torres-del-paine.jpg";
 
-export const heroImages: HeroImagesConfig = {
+export const heroService: HeroImagesConfig = {
   backgroundImages: [
     {
       src: atacamaImg,
@@ -82,4 +82,4 @@ export const heroImages: HeroImagesConfig = {
   ]
 };
 
-export default heroImages;
+export default heroService;

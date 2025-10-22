@@ -39,7 +39,7 @@ function Main() {
                     name={'email'}
                     id={'email'}
                     placeholder="your-email@email.com"
-                    autoComplete={'email'}
+                    autoComplete={'off'}
                     className={clsx({
                         "block px-4 py-3.5 rounded-[0.6rem] border-slate-300/80" : true,
                         "border-danger" : errors.email

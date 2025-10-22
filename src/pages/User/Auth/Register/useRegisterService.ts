@@ -70,7 +70,7 @@ export const useRegisterService = () => {
                 title : t("complete-form")
             })
             setLoading(false);
-            showErrorAlert(t(err.response.data.message));
+            showErrorAlert(err.response?.data?.message || t("error-occurred"));
         })
     }
 

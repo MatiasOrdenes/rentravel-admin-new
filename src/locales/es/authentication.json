@@ -35,5 +35,9 @@
   "last-name-required" : "El Apellido es requerido",
   "confirm-password-required" : "Confirme su constraseña",
   "registered" : "Registrado",
-  "registration-success-message" : "Te has registrado en Rentravel, muy pronto abriremos el portal de administracion para que puedas manejar todo tu contendido"
+  "registration-success-message" : "Te has registrado en Rentravel, muy pronto abriremos el portal de administracion para que puedas manejar todo tu contendido",
+  "missing-token" : "Token faltante",
+  "missing-token-in-request" : "El token está faltante en la solicitud",
+  "passwords-must-match" : "Las contraseñas deben coincidir",
+  "error-occurred" : "Ha ocurrido un error inesperado"
 }

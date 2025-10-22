@@ -19,5 +19,16 @@
   "forgot-password-message" : "Input your email, if it matches our data, instructions will be sent",
   "send-email" : "Send me the email",
   "reset-password" : "Reset password",
-  "reset-my-password" : "Reset my password"
+  "reset-my-password" : "Reset my password",
+  "email-required" : "Email is required",
+  "email-valid" : "Must be a valid email",
+  "password-required": "Password is required",
+  "email-sent" : "Email sent",
+  "forgot-password-email-sent" : "An email with password reset instructions has been sent.",
+  "password-reset-successful" : "Password has been changed successfully.",
+  "complete-form" : "Complete the form",
+  "missing-token" : "Missing token",
+  "missing-token-in-request" : "Token is missing in the request",
+  "passwords-must-match" : "Passwords must match",
+  "error-occurred" : "An unexpected error occurred"
 }

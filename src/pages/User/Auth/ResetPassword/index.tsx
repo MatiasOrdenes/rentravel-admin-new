@@ -36,7 +36,7 @@ function Main() {
                                 name={'email'}
                                 id={'email'}
                                 placeholder="your-email@email.com"
-                                autoComplete={'email'}
+                                autoComplete={'off'}
                                 className={clsx({
                                     "block px-4 py-3.5 rounded-[0.6rem] border-slate-300/80": true,
                                     "border-danger": errors.email
@@ -60,7 +60,7 @@ function Main() {
                                 name={'password'}
                                 id={'password'}
                                 placeholder="********"
-                                autoComplete={'current-password'}
+                                autoComplete={'new-password'}
                                 className={clsx({
                                     "block px-4 py-3.5 rounded-[0.6rem] border-slate-300/80": true,
                                     "border-danger": errors.password
@@ -84,7 +84,7 @@ function Main() {
                                 name={'passwordConfirmation'}
                                 id={'passwordConfirmation'}
                                 placeholder="********"
-                                autoComplete={'current-password'}
+                                autoComplete={'new-password'}
                                 className={clsx({
                                     "block px-4 py-3.5 rounded-[0.6rem] border-slate-300/80": true,
                                     "border-danger": errors.passwordConfirmation

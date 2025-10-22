@@ -2,8 +2,10 @@ import clsx from "clsx";
 import Tippy from "@/components/Base/Tippy";
 import Lucide from "@/components/Base/Lucide";
 import Button from "@/components/Base/Button";
+import {useTranslation} from "react-i18next";
 
 function Pricing() {
+    const {t} = useTranslation("external");
     return (
         <>
             <div className="flex flex-col items-center w-full" id="pricing">
@@ -22,12 +24,11 @@ function Pricing() {
                         <div className="absolute w-10 h-10 -mt-10 border rounded-full -mr-52 bg-gradient-to-b from-transparent to-theme-1/[0.03] border-theme-1/[0.13]"></div>
                     </div>
                     <div className="relative text-center z-5 text-theme-1">
-                        Pricing Plans
+                        {t("pricing-section.title")}
                     </div>
                 </div>
                 <div className="relative mt-4 text-base text-center px-14 sm:px-0 text-slate-500/80 z-5">
-                    Discover a spectrum of styles, 11 captivating theme variants at
-                    your fingertips!
+                    {t("pricing-section.description")}
                 </div>
                 <div className="flex w-full px-10 mt-10 md:px-24 gap-7">
                     <div className="flex flex-col w-full lg:flex-row box box--stacked">

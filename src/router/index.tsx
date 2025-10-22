@@ -1,6 +1,7 @@
 import { useRoutes } from "react-router-dom";
 import Home from "@/pages/Home";
-import External from "@/themes/Authentication"
+import Auth from "@/themes/Authentication"
+import External from "@/themes/External"
 import Login from "@/pages/User/Auth/Login";
 import Register from "@/pages/User/Auth/Register";
 import Registered from "@/pages/User/Auth/Register/registered";
@@ -25,8 +26,14 @@ function Router() {
 
   const routes = [
     {
-      element: <LandingPage />,
-      path : "/"
+      element: <External />,
+      path : "/",
+      children : [
+        {
+          element: <LandingPage/>,
+          path: ""
+        }
+      ]
     },
     {
       path: "admin",
@@ -81,7 +88,7 @@ function Router() {
           element: <UnauthenticatedRoute/>,
           children: [
             {
-              element: <External/>,
+              element: <Auth/>,
               children: [
                 {
                   path: "login",

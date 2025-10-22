@@ -3,7 +3,7 @@ import clsx from "clsx";
 import {useTranslation} from "react-i18next";
 import logo from "@/assets/images/logo/logo-rentravel.svg"
 function Main() {
-    const {t} = useTranslation("authentication");
+    const {t} = useTranslation(["authentication", "external"]);
     return (
         <>
             <div
@@ -45,14 +45,14 @@ function Main() {
                         className="sticky top-0 z-10 flex-col justify-center hidden h-screen ml-16 lg:flex xl:ml-28 2xl:ml-36">
                         <div
                             className="leading-[1.4] text-[2.6rem] xl:text-5xl font-medium xl:leading-[1.2] text-white">
-                            {t('app-name')} <br/> {t('app-sub-title')}
+                            {t('authentication:app-name')} <br/> {t('authentication:app-sub-title')}
                         </div>
                         <div className="mt-5 text-base leading-relaxed xl:text-lg text-white/70 text-justify">
-                            <p>¡Tu Vehículo Recreativo puede ser una fuente de ingresos extras!</p>
-                            <p className={"my-4"}>Ofrece tu vehículo de forma 100% segura a través de RENTRAVEL.  Arrienda tu vehículo recreativo a conductores verificados.</p>
-                            <p>Convierte tu Vehículo Recreativo en una fuente de ingresos extras con RENTRAVEL. Ofrece tu vehículo de forma segura y confiable a conductores verificados, y maximiza su potencial sin preocupaciones. ¡Tu vehículo se arrienda de manera fácil, segura y rentable!</p>
+                            <p>{t('external:authentication-side.vehicle-income-title')}</p>
+                            <p className={"my-4"}>{t('external:authentication-side.vehicle-security')}</p>
+                            <p>{t('external:authentication-side.vehicle-income-description')}</p>
 
-                            <p className={"font-medium mt-2 display-4"}>Crea tu cuenta para tener acceso anticipado a nuestra experiencia. Te enviaremos un correo cuando lancemos el servicio completo.</p>
+                            <p className={"font-medium mt-2 display-4"}>{t('external:authentication-side.early-access')}</p>
                         </div>
                     </div>
                 </div>

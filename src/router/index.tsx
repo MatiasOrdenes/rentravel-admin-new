@@ -33,12 +33,7 @@ function Router() {
         {
           element: <LandingPage/>,
           path: ""
-        }
-      ]
-    },
-    {
-      element: <UnauthenticatedRoute/>,
-      children: [
+        },
         {
           element: <External/>,
           children: [

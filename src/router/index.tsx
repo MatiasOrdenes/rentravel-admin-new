@@ -56,26 +56,6 @@ function Router() {
       ]
     },
     {
-      path: "external",
-      children: [
-        {
-          element: <UnauthenticatedRoute/>,
-          children: [
-            // Commented out - using widget instead
-            // {
-            //   element: <ExternalAuth/>,
-            //   children: [
-            //     {
-            //       path: "login",
-            //       element: <ExternalLogin/>,
-            //     }
-            //   ]
-            // }
-          ],
-        }
-      ],
-    },
-    {
       path: "admin",
       children: [
         {

@@ -2,11 +2,13 @@ import { useRoutes } from "react-router-dom";
 import Home from "@/pages/Home";
 import Auth from "@/themes/Authentication"
 import External from "@/themes/External"
+// import ExternalAuth from "@/themes/ExternalAuth" // Not needed - using widget
 import Login from "@/pages/User/Auth/Login";
 import Register from "@/pages/User/Auth/Register";
 import Registered from "@/pages/User/Auth/Register/registered";
 import ForgotPassword from "@/pages/User/Auth/ForgotPassword";
 import ResetPassword from "@/pages/User/Auth/ResetPassword";
+// import ExternalLogin from "@/pages/External/Login"; // Not needed - using widget
 
 import Layout from "@/themes";
 import ProtectedRoute from "@/router/ProtectedRoute";
@@ -32,26 +34,46 @@ function Router() {
         {
           element: <LandingPage/>,
           path: ""
-        },
+        }
+      ]
+    },
+    {
+      element: <UnauthenticatedRoute/>,
+      children: [
+        {
+          element: <External/>,
+          children: [
+            {
+              path: "forgot-password",
+              element: <ForgotPassword/>,
+            },
+            {
+              path: "reset-password",
+              element: <ResetPassword/>,
+            }
+          ]
+        }
+      ]
+    },
+    {
+      path: "external",
+      children: [
         {
           element: <UnauthenticatedRoute/>,
           children: [
-            {
-              element: <Auth/>,
-              children: [
-                {
-                  path: "forgot-password",
-                  element: <ForgotPassword/>,
-                },
-                {
-                  path: "reset-password",
-                  element: <ResetPassword/>,
-                }
-              ]
-            }
+            // Commented out - using widget instead
+            // {
+            //   element: <ExternalAuth/>,
+            //   children: [
+            //     {
+            //       path: "login",
+            //       element: <ExternalLogin/>,
+            //     }
+            //   ]
+            // }
           ],
         }
-      ]
+      ],
     },
     {
       path: "admin",

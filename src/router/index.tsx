@@ -35,21 +35,16 @@ function Router() {
           path: ""
         },
         {
-          element: <External/>,
-          children: [
-            {
-              path: "login",
-              element: <ExternalLogin/>,
-            },
-            {
-              path: "forgot-password",
-              element: <ForgotPassword/>,
-            },
-            {
-              path: "reset-password",
-              element: <ResetPassword/>,
-            }
-          ]
+          path: "login",
+          element: <ExternalLogin/>,
+        },
+        {
+          path: "forgot-password",
+          element: <ForgotPassword/>,
+        },
+        {
+          path: "reset-password",
+          element: <ResetPassword/>,
         }
       ]
     },

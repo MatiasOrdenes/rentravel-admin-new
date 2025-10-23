@@ -11,8 +11,8 @@ function External() {
     const activeColorScheme = useAppSelector(selectColorScheme);
     const location = useLocation();
 
-    // Detectar si es una página de auth (login, forgot-password, reset-password)
-    const isAuthPage = ['/login', '/forgot-password', '/reset-password'].includes(location.pathname);
+    // Detectar si es una página de auth (login, register, forgot-password, reset-password, registered)
+    const isAuthPage = ['/login', '/register', '/registered', '/forgot-password', '/reset-password'].includes(location.pathname);
 
     const setColorSchemeClass = () => {
         const el = document.querySelectorAll("html")[0];

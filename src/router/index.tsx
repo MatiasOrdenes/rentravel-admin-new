@@ -3,6 +3,7 @@ import Home from "@/pages/Home";
 import Auth from "@/themes/Authentication"
 import External from "@/themes/External"
 import Login from "@/pages/User/Auth/Login";
+import ExternalLogin from "@/pages/External/Login";
 import Register from "@/pages/User/Auth/Register";
 import Registered from "@/pages/User/Auth/Register/registered";
 import ForgotPassword from "@/pages/User/Auth/ForgotPassword";
@@ -34,22 +35,21 @@ function Router() {
           path: ""
         },
         {
-          element: <UnauthenticatedRoute/>,
+          element: <External/>,
           children: [
             {
-              element: <Auth/>,
-              children: [
-                {
-                  path: "forgot-password",
-                  element: <ForgotPassword/>,
-                },
-                {
-                  path: "reset-password",
-                  element: <ResetPassword/>,
-                }
-              ]
+              path: "login",
+              element: <ExternalLogin/>,
+            },
+            {
+              path: "forgot-password",
+              element: <ForgotPassword/>,
+            },
+            {
+              path: "reset-password",
+              element: <ResetPassword/>,
             }
-          ],
+          ]
         }
       ]
     },

@@ -17,7 +17,7 @@ export const useUserCrudService = () => {
         handleToggleStatus
     } = useCrudActions<User>({
         entityName: 'user',
-        apiEndpoint: '/users'
+        apiEndpoint: '/admin/users'
     });
 
     const columns : DataTableColumn<User>[] = [
@@ -109,7 +109,7 @@ export const useUserCrudService = () => {
     ];
 
 
-    const endpoint = "/users";
+    const endpoint = "/admin/users";
     return {
         columns,
         endpoint,

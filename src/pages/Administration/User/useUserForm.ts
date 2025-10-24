@@ -7,7 +7,7 @@ export type UserFormData = {
     firstName: string;
     lastName: string;
     email: string;
-    password?: string; // Agregar ? para hacerlo opcional en el tipo
+    password?: string;
 };
 
 export const useUserForm = () => {
@@ -38,12 +38,12 @@ export const useUserForm = () => {
                     delete payload.password;
                 }
 
-                response = await api.put(`/users/${entityId}`, payload);
+                response = await api.put(`/admin/users/${entityId}`, payload);
                 events.notify.success('Usuario actualizado exitosamente');
                 events.crud.updated(response.data);
             } else {
                 // En creación sí queremos enviar la contraseña (se asume no vacía por validación)
-                response = await api.post('/users', data);
+                response = await api.post('/admin/users', data);
                 events.notify.success('Usuario creado exitosamente');
                 events.crud.created(response.data);
             }

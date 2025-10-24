@@ -5,6 +5,8 @@ import External from "@/themes/External"
 // import ExternalAuth from "@/themes/ExternalAuth" // Not needed - using widget
 import Login from "@/pages/User/Auth/Login";
 import ExternalLogin from "@/pages/External/Login";
+import ExternalRegister from "@/pages/External/Register";
+import ExternalRegistered from "@/pages/External/Register/registered";
 import Register from "@/pages/User/Auth/Register";
 import Registered from "@/pages/User/Auth/Register/registered";
 import ForgotPassword from "@/pages/User/Auth/ForgotPassword";
@@ -44,6 +46,14 @@ function Router() {
         {
           path: "login",
           element: <ExternalLogin/>,
+        },
+        {
+          path: "register",
+          element: <ExternalRegister/>,
+        },
+        {
+          path: "registered",
+          element: <ExternalRegistered/>,
         },
         {
           path: "forgot-password",

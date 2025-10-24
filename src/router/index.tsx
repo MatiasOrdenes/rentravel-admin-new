@@ -10,7 +10,7 @@ import ExternalRegistered from "@/pages/External/Register/registered";
 import Register from "@/pages/User/Auth/Register";
 import Registered from "@/pages/User/Auth/Register/registered";
 import ForgotPassword from "@/pages/User/Auth/ForgotPassword";
-import ResetPassword from "@/pages/User/Auth/ResetPassword";
+import ExternalResetPassword from "@/pages/External/Auth/ResetPassword";
 // import ExternalLogin from "@/pages/External/Login"; // Not needed - using widget
 
 import Layout from "@/themes";
@@ -37,32 +37,32 @@ function Router() {
         {
           element: <LandingPage/>,
           path: ""
-        }
-      ]
-    },
-    {
-      element: <UnauthenticatedRoute/>,
-      children: [
-        {
-          path: "login",
-          element: <ExternalLogin/>,
         },
         {
-          path: "register",
-          element: <ExternalRegister/>,
+          element: <UnauthenticatedRoute/>,
+          children: [
+            {
+              path: "login",
+              element: <ExternalLogin/>,
+            },
+            {
+              path: "register",
+              element: <ExternalRegister/>,
+            },
+            {
+              path: "registered",
+              element: <ExternalRegistered/>,
+            },
+            {
+              path: "forgot-password",
+              element: <ForgotPassword/>,
+            },
+            {
+              path: "reset-password",
+              element: <ExternalResetPassword/>,
+            }
+          ]
         },
-        {
-          path: "registered",
-          element: <ExternalRegistered/>,
-        },
-        {
-          path: "forgot-password",
-          element: <ForgotPassword/>,
-        },
-        {
-          path: "reset-password",
-          element: <ResetPassword/>,
-        }
       ]
     },
     {

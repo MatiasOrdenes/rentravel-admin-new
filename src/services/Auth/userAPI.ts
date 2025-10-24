@@ -60,3 +60,12 @@ export const resetPasswordAPI = async (data : ResetPasswordData) => {
         return Promise.reject(err);
     }
 }
+
+export const verifyResetTokenAPI = async (token: string) => {
+    try {
+        const response = await api.get(`/reminder/verify?token=${token}`);
+        return response.data;
+    } catch (err) {
+        return Promise.reject(err);
+    }
+}

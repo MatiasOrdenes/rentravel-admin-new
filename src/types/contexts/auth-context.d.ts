@@ -49,6 +49,5 @@ type LoginResponse = {
 type ResetPasswordData = {
     email : string;
     password: string;
-    password_confirmation: string;
-    token : string
+    token : string;
 }

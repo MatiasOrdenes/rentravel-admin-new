@@ -82,7 +82,7 @@ function Main() {
                                 {t("reset-password")}
                             </h1>
                             <p className="text-sm text-slate-600">
-                                funciona la cosa
+                                {t("reset-password-description")}
                             </p>
                         </div>
 

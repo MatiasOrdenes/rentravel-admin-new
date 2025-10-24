@@ -42,7 +42,7 @@ export const logoutAPI = async (refreshToken :string) => {
 
 export const forgotPasswordAPI = async (email : string) => {
     try {
-        const response = await api.post<CommonResponse>("/external/forgot-password", {
+        const response = await api.post<CommonResponse>("/forgot-password", {
             email : email
         })
 
@@ -54,7 +54,7 @@ export const forgotPasswordAPI = async (email : string) => {
 
 export const resetPasswordAPI = async (data : ResetPasswordData) => {
     try {
-        const response = await api.post<CommonResponse>("/external/reset-password", data);
+        const response = await api.post<CommonResponse>("/reset-password", data);
         return response.data;
     } catch (err) {
         return Promise.reject(err);

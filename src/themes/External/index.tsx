@@ -3,12 +3,16 @@ import {useAppSelector} from "@/stores/hooks";
 import {selectColorScheme} from "@/stores/colorSchemeSlice";
 import clsx from "clsx";
 import TopBar from "@/pages/Landing/Sections/TopBar";
-import {Outlet} from "react-router-dom";
+import {Outlet, useLocation} from "react-router-dom";
 
 function External() {
     const [topBarActive, setTopBarActive] = useState(false);
     const [showcaseActive, setShowcaseActive] = useState(true);
     const activeColorScheme = useAppSelector(selectColorScheme);
+    const location = useLocation();
+
+    // Detectar si es una página de auth (login, forgot-password, reset-password)
+    const isAuthPage = ['/login', '/forgot-password', '/reset-password'].includes(location.pathname);
 
     const setColorSchemeClass = () => {
         const el = document.querySelectorAll("html")[0];
@@ -58,7 +62,11 @@ function External() {
                 <div className="container relative z-10 pt-32 pb-16">
                     <div className="flex flex-col items-center justify-center min-h-[calc(100vh-12rem)]">
                         <Outlet />
-                    </div>
+                    ) : (
+                        <div className="flex flex-col items-center gap-56">
+                            <Outlet />
+                        </div>
+                    )}
                 </div>
             </div>
         </div>

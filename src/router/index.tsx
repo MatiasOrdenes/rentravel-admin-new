@@ -4,6 +4,7 @@ import Auth from "@/themes/Authentication"
 import External from "@/themes/External"
 // import ExternalAuth from "@/themes/ExternalAuth" // Not needed - using widget
 import Login from "@/pages/User/Auth/Login";
+import ExternalLogin from "@/pages/External/Login";
 import Register from "@/pages/User/Auth/Register";
 import Registered from "@/pages/User/Auth/Register/registered";
 import ForgotPassword from "@/pages/User/Auth/ForgotPassword";
@@ -41,17 +42,16 @@ function Router() {
       element: <UnauthenticatedRoute/>,
       children: [
         {
-          element: <External/>,
-          children: [
-            {
-              path: "forgot-password",
-              element: <ForgotPassword/>,
-            },
-            {
-              path: "reset-password",
-              element: <ResetPassword/>,
-            }
-          ]
+          path: "login",
+          element: <ExternalLogin/>,
+        },
+        {
+          path: "forgot-password",
+          element: <ForgotPassword/>,
+        },
+        {
+          path: "reset-password",
+          element: <ResetPassword/>,
         }
       ]
     },

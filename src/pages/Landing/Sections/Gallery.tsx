@@ -1,16 +1,25 @@
 import clsx from "clsx";
-import users from "@/fakers/users";
-import Tippy from "@/components/Base/Tippy";
 import Lucide from "@/components/Base/Lucide";
-import {themes} from "@/stores/themeSlice";
 import {useTranslation} from "react-i18next";
 
 function Gallery() {
     const {t} = useTranslation("external");
 
-    const themesImageAssets = import.meta.glob<{
+    const vehicleImageAssets = import.meta.glob<{
         default: string;
-    }>("/src/assets/images/themes/*.{jpg,jpeg,png,svg}", { eager: true });
+    }>("/src/assets/images/external/gallery/*.{jpg,jpeg,png,svg,webp,avif}", { eager: true });
+
+    const vehicleGallery = [
+        { name: "Patagonia chilena, con montañas nevadas de fondo", image: "Carpa_techo01.png" },
+        { name: "Cielo estrellado en el desierto de Atacama", image: "Carpa_Techo02.png" },
+        { name: "Disfrutando la Costa Chilena", image: "Carpa_Techo03.png" },
+        { name: "Playa solitaria del norte de Chile, con el océano Pacífico al atardecer", image: "Carpa_Techo04.png" },
+        { name: "Carpa de Techo", image: "Carpa_Techo05.webp" },
+        { name: "Casa Rodante", image: "Casa_Rodante01.avif" },
+        { name: "Bosques nativos en el sur de Chile", image: "Casa_Rodante02.png" },
+        { name: "Volcán Osorno y al lago Llanquihue, al amanecer", image: "Casa_Rodante03.png" },
+        { name: "Mini Camper", image: "Mini_Camper01.webp" },
+    ];
     return (
         <>
             <div
@@ -40,28 +49,27 @@ function Gallery() {
                 </div>
                 <div className="-mx-2.5 mt-10 px-10 sm:px-20">
                     <div className="flex flex-wrap justify-center w-full gap-y-9">
-                        {themes.map((theme, themeKey) => (
-                            <div className="w-full lg:w-1/3 px-2.5" key={themeKey}>
-                                <div className="box box--stacked [&_img]:lg:hover:w-[150%] [&_img]:lg:hover:h-[150%]">
+                        {vehicleGallery.map((vehicle, vehicleKey) => (
+                            <div className="w-full lg:w-1/3 px-2.5" key={vehicleKey}>
+                                <div className="box box--stacked [&_img]:lg:hover:scale-110">
                                     <a
                                         onClick={() => {/* previewTheme functionality */}}
                                         className="p-2.5 cursor-pointer block"
                                     >
                                         <div className="h-56 overflow-hidden rounded-lg box cursor-zoom-in">
                                             <img
-                                                className="w-full h-full transition-all duration-300 ease-in-out max-w-none"
+                                                className="w-full h-full transition-all duration-300 ease-in-out object-cover"
                                                 src={
-                                                    themesImageAssets[
-                                                        `/src/assets/images/themes/${theme.name}.png`
+                                                    vehicleImageAssets[
+                                                        `/src/assets/images/external/gallery/${vehicle.image}`
                                                         ].default
                                                 }
+                                                alt={vehicle.name}
                                             />
                                         </div>
-                                        <div className="flex items-center px-3 py-3 mt-2 font-medium capitalize transition-all duration-300 ease-in-out text-primary">
-                                            <div className="flex items-center">
-                                                Theme {themeKey + 1}{" "}
-                                                <div className="w-1 h-1 mx-2 rounded-full bg-primary/40"></div>{" "}
-                                                {theme.name}
+                                        <div className="flex items-center px-3 py-3 mt-2 font-medium transition-all duration-300 ease-in-out text-primary">
+                                            <div className="flex items-center text-sm">
+                                                {vehicle.name}
                                             </div>
                                             <Lucide
                                                 icon="ArrowRight"

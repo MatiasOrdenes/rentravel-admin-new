@@ -1,120 +1,102 @@
-import type {DataTableAction, DataTableColumn} from "@/components/DataTable/useDataTableService";
-import type  {Country} from "@/types/entities";
+import type {DataTableAction, DataTableColumn, DataTableGlobalAction} from "@/components/DataTable/useDataTableService";
+import type {Country} from "@/types/entities";
 import {useTranslation} from "react-i18next";
 import LabelRender from "@/components/DataTable/components/LabelRender";
 import {DateRender} from "@/components/DataTable/components/DateRender";
-import {useNavigate} from "react-router-dom";
 import {EntityNames} from "@/utils/entities";
-
+import {useCrudActions} from "@/components/Crud/useCrudActions";
 
 export const useCountryCrudService = () => {
-    const {t} = useTranslation("entities", {"keyPrefix" : EntityNames.COUNTRY});
-    const navigate = useNavigate();
+    const {t: tEntities} = useTranslation(["entities"], {"keyPrefix" : EntityNames.COUNTRY});
+    const {t} = useTranslation("common");
+
+    const {
+        handleCreate,
+        handleEdit,
+        handleDelete,
+        handleToggleStatus
+    } = useCrudActions<Country>({
+        entityName: 'country',
+        apiEndpoint: '/admin/countries',
+        useToggleStatusRoutes: true
+    });
+
     const columns : DataTableColumn<Country>[] = [
         {
             key: "id",
-            label: t("columns.id"),
+            label: tEntities("columns.id"),
             width: "12",
             visible: true,
             sortable: true
         },
         {
             key: "name",
-            label: t("columns.name"),
-            visible: true,
-            sortable: true
-        },
-        {
-            key: "phonePrefix",
-            label: t("columns.phonePrefix"),
+            label: tEntities("columns.name"),
             visible: true,
             sortable: true
         },
         {
             key: "createdAt",
-            label: t("columns.createdAt"),
+            label: tEntities("columns.createdAt"),
             visible: false,
             sortable: true,
             render : (value : string) => (<DateRender value={value}/>)
         },
         {
             key: "updatedAt",
-                label: t("columns.updatedAt"),
+            label: tEntities("columns.updatedAt"),
             visible: false,
             sortable: true,
             render : (value : string) => (<DateRender value={value}/>)
         },
         {
             key: "isActive",
-                label: t("columns.status"),
+            label: tEntities("columns.status"),
             visible: true,
-            render: (value: string) => (
-            <LabelRender
-                value={value}
-            cases={[
-                    {value : true, label : t('labels.active'), color : "success"},
-            {value : false, label : t('labels.inactive'), color : "danger"}
-        ]}
-        />
-    )
-    }
-];
-    const actions: DataTableAction<Country>[] = [
-        // Acción de editar (siempre disponible)
-        {
-            label: t("actions.regions"),
-            icon: "Table",
-            onClick: (country: Country) => {
-                navigate(`/administration/countries/${country.id}/regions`);
-            },
+            render: (value: string | number) => (
+                <LabelRender
+                    value={value}
+                    cases={[
+                        {value : true, label : tEntities('labels.active'), color : "success"},
+                        {value : false, label : tEntities('labels.inactive'), color : "danger"}
+                    ]}
+                />
+            )
+        }
+    ];
 
-        },
+    const actions: DataTableGlobalAction<Country>[] = [
         {
-            label: t("actions.edit"),
-            icon: "Pencil",
-            onClick: (country: Country) => {
-                console.log("Editando pais:", country);
-            },
-        },
-        {
-            label: t("actions.regions"),
-            icon: "Pencil",
-            onClick: (country: Country) => {
-                console.log("Editando pais:", country);
-            },
-        },
-
-        // Acción activar/desactivar según el estado
-        {
-            label: (country: Country) => country.isActive ? t("actions.deactivate") : t("actions.activate"),
-            icon: (country: Country) => country.isActive ? "UserRoundX" : "UserCheck",
-            onClick: (country: Country) => {
-                if (country.isActive) {
-                    console.log("Desactivando pais:", country);
-                    // lógica de desactivación
-                } else {
-                    console.log("Activando pais:", country);
-                    // lógica de activación
-                }
-            },
-        },
-
-        // Acción eliminar, condicionado a solo si está inactivo
-        {
-            label: t("actions.delete"),
-            icon: "Trash2",
-            onClick: (country: Country) => {
-                console.log("Pais usuario:", country);
-            },
-            disabled: (country: Country) => country.isActive, // Solo disponible si está inactivo
+            label: t("actions.create"),
+            icon: "Plus",
+            onClick: () => handleCreate()
         },
     ];
 
+    const tableActions: DataTableAction<Country>[] = [
+        {
+            label: t("actions.edit"),
+            icon: "Pencil",
+            onClick: (country: Country) => handleEdit(country)
+        },
+        {
+            label: (country: Country) => country.isActive ? t("actions.deactivate") : t("actions.activate"),
+            icon: (country: Country) => country.isActive ? "UserRoundX" : "UserCheck",
+            onClick: (country: Country) => handleToggleStatus(country, 'isActive')
+        },
+        {
+            label: t("actions.delete"),
+            icon: "Trash2",
+            onClick: (country: Country) => handleDelete(country),
+            disabled: (country: Country) => country.isActive,
+        },
+    ];
 
-    const endpoint = "/countries";
+    const endpoint = "/admin/countries";
     return {
         columns,
         endpoint,
-        actions
+        actions,
+        tableActions
     };
 };

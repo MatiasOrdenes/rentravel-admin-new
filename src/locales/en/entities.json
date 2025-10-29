@@ -19,5 +19,47 @@
       "deactivate" : "Deactivate",
       "activate" : "Activate"
     }
+  },
+  "country" : {
+    "columns" : {
+      "id" : "#",
+      "name" : "Name",
+      "status" : "Status",
+      "createdAt" : "Created at",
+      "updatedAt" : "Updated at"
+    },
+    "labels" : {
+      "active" : "Active",
+      "inactive" : "Inactive"
+    }
+  },
+  "region" : {
+    "columns" : {
+      "id" : "#",
+      "name" : "Name",
+      "status" : "Status",
+      "country" : "Country",
+      "createdAt" : "Created at",
+      "updatedAt" : "Updated at"
+    },
+    "labels" : {
+      "active" : "Active",
+      "inactive" : "Inactive"
+    }
+  },
+  "city" : {
+    "columns" : {
+      "id" : "#",
+      "name" : "Name",
+      "status" : "Status",
+      "country" : "Country",
+      "region" : "Region",
+      "createdAt" : "Created at",
+      "updatedAt" : "Updated at"
+    },
+    "labels" : {
+      "active" : "Active",
+      "inactive" : "Inactive"
+    }
   }
 }

@@ -8,12 +8,13 @@ import {useTranslation} from "react-i18next";
 interface UseCrudActionsOptions {
     entityName: string;
     apiEndpoint: string;
+    useToggleStatusRoutes?: boolean; // Nueva opción para usar rutas activate/deactivate
 }
 
 export const useCrudActions = <T extends Record<string, any> & { id?: string | number }>(
     options: UseCrudActionsOptions
 ) => {
-    const { entityName, apiEndpoint } = options;
+    const { entityName, apiEndpoint, useToggleStatusRoutes = true } = options;
     const events = useGlobalEvents<T>({ eventPrefix: entityName });
     const { dispatchEvent, dispatchEventWithoutEntity } = useEventBus();
     const {requireConfirmation, closeConfirmation} = useApp();
@@ -47,12 +48,22 @@ export const useCrudActions = <T extends Record<string, any> & { id?: string | n
             }
         })
 
-    }, [events, entityName, apiEndpoint]);
+    }, [events, entityName, apiEndpoint, requireConfirmation, closeConfirmation, t]);
 
     const handleToggleStatus = useCallback(async (entity: T, statusField: keyof T) => {
         try {
             const newStatus = !entity[statusField];
-            await api.patch(`${apiEndpoint}/${entity.id}`, { [statusField]: newStatus });
+            
+            if (useToggleStatusRoutes) {
+                // Usar rutas específicas /activate y /deactivate
+                const endpoint = newStatus 
+                    ? `${apiEndpoint}/${entity.id}/activate`
+                    : `${apiEndpoint}/${entity.id}/deactivate`;
+                await api.patch(endpoint);
+            } else {
+                // Usar PATCH genérico con campo en body
+                await api.patch(`${apiEndpoint}/${entity.id}`, { [statusField]: newStatus });
+            }
 
             const updatedEntity = { ...entity, [statusField]: newStatus };
             const actionText = newStatus ? t('active') : t('inactive');
@@ -62,7 +73,7 @@ export const useCrudActions = <T extends Record<string, any> & { id?: string | n
         } catch (error) {
             events.notify.error(`Error al cambiar estado de ${entityName}`);
         }
-    }, [events, entityName, apiEndpoint]);
+    }, [events, entityName, apiEndpoint, useToggleStatusRoutes, t]);
 
     return {
         handleCreate,

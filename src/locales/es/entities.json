@@ -81,6 +81,7 @@
       "id" : "#",
       "name" : "Nombre",
       "status" : "Estado",
+      "country" : "País",
       "region" : "Region",
       "createdAt" : "Creado el",
       "updatedAt" : "Modificado el"
@@ -111,8 +112,13 @@
     "columns" : {
       "id" : "#",
       "name" : "Nombre",
+      "status" : "Estado",
       "createdAt" : "Creado el",
       "updatedAt" : "Modificado el"
+    },
+    "labels" : {
+      "active" : "Activo",
+      "inactive" : "Inactivo"
     }
   }
 }

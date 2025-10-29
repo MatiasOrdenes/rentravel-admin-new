@@ -44,6 +44,7 @@ export interface City {
     region?: Region;
     createdAt: string;
     updatedAt: string;
+    isActive: boolean;
 }
 
 type Documentable = "car" | "client" | "associate"
@@ -61,6 +62,8 @@ export interface DocumentRequirement {
 export interface VehicleType {
     id: number;
     name: string;
+    vehicleType: string;
+    isActive: boolean;
     createdAt: string;
     updatedAt: string;
 }

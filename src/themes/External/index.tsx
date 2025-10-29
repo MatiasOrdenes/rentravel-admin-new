@@ -10,12 +10,7 @@ function External() {
     const [showcaseActive, setShowcaseActive] = useState(true);
     const activeColorScheme = useAppSelector(selectColorScheme);
     const location = useLocation();
-    
-    const requestFullscreen = () => {
-  if (document.documentElement.requestFullscreen) {
-    document.documentElement.requestFullscreen();
-  }
-};
+
 
     // Detectar si es una página de auth (login, forgot-password, reset-password)
     const isAuthPage = ['/login', '/forgot-password', '/reset-password'].includes(location.pathname);
@@ -65,12 +60,9 @@ function External() {
                     topBarActive && "background--hidden",
                 ])}
             >
-                <TopBar requestFullscreen={requestFullscreen} />
-                <div className={"container relative z-10 pt-40"}>
-
-                        <div className="flex flex-col items-center gap-56">
-                            <Outlet />
-                        </div>
+                <TopBar />
+                <div className={"container relative z-10 pt-40 h-[100vh]"}>
+                    <Outlet/>
                 </div>
             </div>
         </div>

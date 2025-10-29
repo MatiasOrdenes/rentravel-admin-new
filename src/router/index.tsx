@@ -26,21 +26,21 @@ import CityCrud from "@/pages/Administration/City"
 import DocumentRequirementCrud from "@/pages/Administration/DocumentRequirement"
 import VehicleTypeCrud from "@/pages/Administration/VehicleType"
 import LandingPage from "@/pages/Landing"
-import MisVehiculos from "@/pages/User/Vehicles";
+import VehiclesList from "@/pages/User/Vehicles";
+import Profile from "@/pages/User/Profile";
 
 function Router() {
-
   const routes = [
     {
-      element: <External />,
       path : "/",
+      element: <External />,
       children : [
         {
+          path: "",
           element: <LandingPage/>,
-          path: ""
         },
         {
-          element: <UnauthenticatedRoute/>,
+          element: <UnauthenticatedRoute is_external={true}/>,
           children: [
             {
               path: "login",
@@ -64,13 +64,23 @@ function Router() {
             }
           ]
         },
+        {
+          path : "profile",
+          element : <Profile />,
+          children : [
+            {
+              path : "my-vehicles",
+              element : <VehiclesList/>
+            }
+          ]
+        }
       ]
     },
     {
       path: "admin",
       children: [
         {
-          element: <ProtectedRoute/>,
+          element: <ProtectedRoute is_external={false}/>,
           children: [
             {
               element: <Layout/>,
@@ -116,7 +126,7 @@ function Router() {
           ],
         },
         {
-          element: <UnauthenticatedRoute/>,
+          element: <UnauthenticatedRoute is_external={false}/>,
           children: [
             {
               element: <Auth/>,
@@ -138,21 +148,6 @@ function Router() {
           ],
         },
      ],
-    },
-    
-  {
-      path: "mis-vehiculos",
-      element: (
-        <ProtectedRoute>
-          <Layout />
-        </ProtectedRoute>
-      ),
-      children: [
-        {
-          path: "",
-          element: <MisVehiculos />,
-        },
-      ],
     },
   ];
 

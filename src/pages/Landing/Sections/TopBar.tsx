@@ -7,28 +7,16 @@ import Lucide from "@/components/Base/Lucide";
 import { useAuth } from "@/contexts/AuthContext";
 import UserMenu from "@/components/TopBar/UserMenu";
 
-type LandingTopBarProps = {
-  requestFullscreen: () => void;
-};
 
-function TopBar({ requestFullscreen }: LandingTopBarProps) {
+
+function TopBar() {
   const { t } = useTranslation("external");
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const navigate = useNavigate();
 
   // Usar AuthContext como única fuente de verdad
-  const { isAuthenticated, user, logout } = useAuth();
+  const { isAuthenticated } = useAuth();
 
-  // Obtener el tipo de usuario directamente del contexto
-  const userType = user?.type;
-
-  // Función de logout que usa la función del contexto
-  const handleLogout = () => {
-    if (logout) {
-      logout();
-    }
-    // No es necesario navegar aquí, el AuthProvider ya maneja el estado
-  };
 
   const scrollTo = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -94,11 +82,7 @@ function TopBar({ requestFullscreen }: LandingTopBarProps) {
               </Button>
             ) : (
               // UserMenu para usuarios logueados
-              <UserMenu 
-                requestFullscreen={requestFullscreen}
-                userType={userType}
-                logout={handleLogout}
-              />
+              <UserMenu />
             )}
 
             {/* Botón de menú móvil */}

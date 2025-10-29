@@ -2,23 +2,19 @@ import Lucide from "@/components/Base/Lucide";
 import Breadcrumb from "@/components/TopBar/Breadcrumb";
 import QuickSearch from "@/components/TopBar/QuickSearch";
 import UserMenu from "@/components/TopBar/UserMenu"
-import {useState} from "react";
+import React, {useState} from "react";
 
 type TopBarProps = {
     setActiveMobileMenu: (val: boolean) => void;
     requestFullscreen : () => void
 };
-const requestFullscreen = () => {
-  if (document.documentElement.requestFullscreen) {
-    document.documentElement.requestFullscreen();
-  }
-};
+
 function Main({
     setActiveMobileMenu,
     requestFullscreen
 } : TopBarProps) {
     const [quickSearch, setQuickSearch] = useState(false);
-    
+
 
     return (
         <>
@@ -58,7 +54,22 @@ function Main({
                     <QuickSearch quickSearch={quickSearch} setQuickSearch={setQuickSearch} />
                     {/* END: Search */}
                     {/* BEGIN: Notification & User Menu */}
-                    <UserMenu requestFullscreen={requestFullscreen}/>
+                    <div className="flex items-center flex-1">
+                        <div className="flex items-center gap-1 ml-auto">
+                        {/* Botón pantalla completa */}
+                            <a
+                                href="#"
+                                className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-darkmode-400"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    requestFullscreen();
+                                }}
+                            >
+                                <Lucide icon="Expand" className="w-[18px] h-[18px]" />
+                            </a>
+                            <UserMenu/>
+                        </div>
+                    </div>
                     {/* END: Notification & User Menu */}
                 </div>
             </div>

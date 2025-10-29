@@ -20,7 +20,8 @@ type User = {
     id : number;
     name : string;
     email : string;
-    permissions? : Permissions
+    permissions? : Permissions;
+    type? : UserType;
 }
 
 type Permissions = string[];
@@ -30,7 +31,7 @@ type UserCredentials = {
     password : string;
     rememberMe?: boolean;
 }
-type UserType = "associate" | "client" | null;
+type UserType = "associate" | "client" | "admin" | null ;
 
 type RegisterUser = {
     firstName : string;

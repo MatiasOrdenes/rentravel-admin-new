@@ -7,13 +7,11 @@ import { useForm } from "react-hook-form";
 import {useState} from "react";
 import {useErrorAlert} from "@/components/Forms/ErrorAlert/useErrorAlert";
 import {useSuccessAlert} from "@/components/Forms/SuccessAlert/useSuccessAlert";
-import {useNavigate} from "react-router-dom";
 
 export const useLoginService = () => {
     const {t} = useTranslation("authentication");
     const {login} = useAuth();
     const {showToast} = useApp();
-    const navigate = useNavigate();
 
     const {
         errorAlert,
@@ -51,7 +49,7 @@ export const useLoginService = () => {
     });
 
     const handleLogin = async (credentials : UserCredentials) => {
-        await login(credentials).then((response) => {
+        await login(credentials).then((_response) => {
             clearErrorAlert();
             showSuccessAlert(t("login-successfully"));
             showToast({
@@ -59,9 +57,7 @@ export const useLoginService = () => {
                 title : t("login-successfully")
             });
             // Redirigir a la home page después del login exitoso (login externo)
-            setTimeout(() => {
-                navigate('/');
-            }, 500);
+
         }).catch(err => {
             clearSuccessAlert();
             showToast({

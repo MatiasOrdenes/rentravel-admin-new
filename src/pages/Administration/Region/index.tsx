@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import Crud from "@/components/Crud";
 import SlideOverForm from "@/components/Crud/SlideOverForm";
 import { useRegionCrudService } from "@/pages/Administration/Region/useRegionCrudService";
@@ -9,6 +10,9 @@ import { Region } from "@/types/entities";
 import Form from "./Form";
 
 function Main() {
+    const [searchParams] = useSearchParams();
+    const countryId = searchParams.get('countryId');
+    
     const [showForm, setShowForm] = useState(false);
     const [selectedEntity, setSelectedEntity] = useState<Region | null>(null);
     const [formType, setFormType] = useState<"create" | "edit">("create");
@@ -22,6 +26,9 @@ function Main() {
         actions,
         tableActions
     } = useRegionCrudService();
+
+    // Construir endpoint con filtro si viene countryId
+    const filteredEndpoint = countryId ? `${endpoint}?countryId=${countryId}` : endpoint;
 
     useEffect(() => {
         const unsubscribeCreate = addEventListener('region:create', () => {
@@ -50,7 +57,7 @@ function Main() {
         <>
             <Crud
                 entity={EntityNames.REGION}
-                endpoint={endpoint}
+                endpoint={filteredEndpoint}
                 columns={columns}
                 actions={actions}
                 dataTableActions={tableActions}
@@ -65,7 +72,7 @@ function Main() {
                 onSubmit={handleFormSubmit}
                 isLoading={isLoading}
             >
-                {(methods) => <Form key={showForm ? 'open' : 'closed'} methods={methods} />}
+                {(methods) => <Form key={showForm ? 'open' : 'closed'} methods={methods} countryId={countryId ? Number(countryId) : undefined} />}
             </SlideOverForm>
         </>
     );

@@ -8,6 +8,7 @@ import api from "@/utils/axios";
 
 type FormProps = {
     methods: UseFormReturn<RegionFormData>;
+    countryId?: number; // ID del país cuando viene desde navegación anidada
 };
 
 type Country = {
@@ -16,8 +17,8 @@ type Country = {
     isActive: boolean;
 };
 
-function Form({ methods }: FormProps) {
-    const { register, formState: { errors }, watch } = methods;
+function Form({ methods, countryId }: FormProps) {
+    const { register, formState: { errors }, watch, setValue } = methods;
     const [countries, setCountries] = useState<Country[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -27,6 +28,7 @@ function Form({ methods }: FormProps) {
     console.log('Region Form - errors:', errors);
     console.log('Region Form - countryId value:', countryValue, 'type:', typeof countryValue);
     console.log('Region Form - name value:', nameValue);
+    console.log('Region Form - countryId from context:', countryId);
 
     useEffect(() => {
         const fetchCountries = async () => {
@@ -43,6 +45,13 @@ function Form({ methods }: FormProps) {
         fetchCountries();
     }, []);
 
+    // Pre-seleccionar país si viene de navegación anidada
+    useEffect(() => {
+        if (countryId && !countryValue) {
+            setValue('countryId', countryId);
+        }
+    }, [countryId, countryValue, setValue]);
+
     return (
         <>
             <div>
@@ -51,7 +60,7 @@ function Form({ methods }: FormProps) {
                     {...register("countryId", { valueAsNumber: true })}
                     id="countryId"
                     className={errors.countryId ? "border-red-500" : ""}
-                    disabled={loading}
+                    disabled={loading || !!countryId}
                 >
                     <option value="">Seleccionar país</option>
                     {countries.map((country) => (

@@ -8,6 +8,7 @@ import api from "@/utils/axios";
 
 type FormProps = {
     methods: UseFormReturn<CityFormData>;
+    regionId?: number; // ID de la región cuando viene desde navegación anidada
 };
 
 type Country = {
@@ -23,12 +24,13 @@ type Region = {
     isActive: boolean;
 };
 
-function Form({ methods }: FormProps) {
+function Form({ methods, regionId }: FormProps) {
     const { register, watch, formState: { errors }, setValue, getValues } = methods;
     const [countries, setCountries] = useState<Country[]>([]);
     const [regions, setRegions] = useState<Region[]>([]);
     const [loadingCountries, setLoadingCountries] = useState(true);
     const [loadingRegions, setLoadingRegions] = useState(false);
+    const [contextCountryId, setContextCountryId] = useState<number | undefined>();
 
     const selectedCountryId = watch('countryId');
 
@@ -47,6 +49,29 @@ function Form({ methods }: FormProps) {
         };
         fetchCountries();
     }, []);
+
+    // Si viene regionId de contexto, cargar la región para obtener el countryId
+    useEffect(() => {
+        if (!regionId) return;
+
+        const fetchRegion = async () => {
+            try {
+                const response = await api.get(`/admin/regions/${regionId}`);
+                const region = response.data;
+                setContextCountryId(region.countryId);
+                // Pre-seleccionar país y región
+                if (!getValues('countryId')) {
+                    setValue('countryId', region.countryId);
+                }
+                if (!getValues('regionId')) {
+                    setValue('regionId', regionId);
+                }
+            } catch (error) {
+                console.error('Error al cargar región:', error);
+            }
+        };
+        fetchRegion();
+    }, [regionId, setValue, getValues]);
 
     // Cargar regiones cuando cambia el país
     useEffect(() => {
@@ -86,7 +111,7 @@ function Form({ methods }: FormProps) {
                     {...register("countryId", { valueAsNumber: true })}
                     id="countryId"
                     className={errors.countryId ? "border-red-500" : ""}
-                    disabled={loadingCountries}
+                    disabled={loadingCountries || !!regionId}
                 >
                     <option value="">Seleccionar país</option>
                     {countries.map((country) => (
@@ -108,7 +133,7 @@ function Form({ methods }: FormProps) {
                     {...register("regionId", { valueAsNumber: true })}
                     id="regionId"
                     className={errors.regionId ? "border-red-500" : ""}
-                    disabled={!selectedCountryId || loadingRegions}
+                    disabled={!selectedCountryId || loadingRegions || !!regionId}
                 >
                     <option value="">Seleccionar región</option>
                     {regions.map((region) => (

@@ -5,10 +5,12 @@ import LabelRender from "@/components/DataTable/components/LabelRender";
 import { DateRender } from "@/components/DataTable/components/DateRender";
 import { EntityNames } from "@/utils/entities";
 import { useCrudActions } from "@/components/Crud/useCrudActions";
+import { useNavigate } from "react-router-dom";
 
 export const useRegionCrudService = () => {
     const { t: tEntities } = useTranslation(["entities"], { "keyPrefix": EntityNames.REGION });
     const { t } = useTranslation("common");
+    const navigate = useNavigate();
 
     const {
         handleCreate,
@@ -85,6 +87,11 @@ export const useRegionCrudService = () => {
             label: t("actions.edit"),
             icon: "Pencil",
             onClick: (region: Region) => handleEdit(region)
+        },
+        {
+            label: "Ver Ciudades",
+            icon: "Building2",
+            onClick: (region: Region) => navigate(`/admin/cities?regionId=${region.id}`)
         },
         {
             label: (region: Region) => region.isActive ? t("actions.deactivate") : t("actions.activate"),

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import Crud from "@/components/Crud";
 import SlideOverForm from "@/components/Crud/SlideOverForm";
 import { useCityCrudService } from "@/pages/Administration/City/useCityCrudService";
@@ -9,6 +10,9 @@ import { City } from "@/types/entities";
 import Form from "./Form";
 
 function Main() {
+    const [searchParams] = useSearchParams();
+    const regionId = searchParams.get('regionId');
+    
     const [showForm, setShowForm] = useState(false);
     const [selectedEntity, setSelectedEntity] = useState<City | null>(null);
     const [formType, setFormType] = useState<"create" | "edit">("create");
@@ -22,6 +26,9 @@ function Main() {
         actions,
         tableActions
     } = useCityCrudService();
+
+    // Construir endpoint con filtro si viene regionId
+    const filteredEndpoint = regionId ? `${endpoint}?regionId=${regionId}` : endpoint;
 
     useEffect(() => {
         const unsubscribeCreate = addEventListener('city:create', () => {
@@ -60,7 +67,7 @@ function Main() {
         <>
             <Crud
                 entity={EntityNames.CITY}
-                endpoint={endpoint}
+                endpoint={filteredEndpoint}
                 columns={columns}
                 actions={actions}
                 dataTableActions={tableActions}
@@ -75,7 +82,7 @@ function Main() {
                 onSubmit={handleFormSubmit}
                 isLoading={isLoading}
             >
-                {(methods) => <Form key={showForm ? 'open' : 'closed'} methods={methods} />}
+                {(methods) => <Form key={showForm ? 'open' : 'closed'} methods={methods} regionId={regionId ? Number(regionId) : undefined} />}
             </SlideOverForm>
         </>
     );

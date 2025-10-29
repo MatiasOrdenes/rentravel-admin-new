@@ -26,6 +26,7 @@ import CityCrud from "@/pages/Administration/City"
 import DocumentRequirementCrud from "@/pages/Administration/DocumentRequirement"
 import VehicleTypeCrud from "@/pages/Administration/VehicleType"
 import LandingPage from "@/pages/Landing"
+import MisVehiculos from "@/pages/User/Vehicles";
 
 function Router() {
 
@@ -131,14 +132,28 @@ function Router() {
                 {
                   path: "registered",
                   element: <Registered/>,
-                }
-              ]
-            }
+                },
+              ],
+            },
           ],
-        }
-
+        },
+     ],
+    },
+    
+  {
+      path: "mis-vehiculos",
+      element: (
+        <ProtectedRoute>
+          <Layout />
+        </ProtectedRoute>
+      ),
+      children: [
+        {
+          path: "",
+          element: <MisVehiculos />,
+        },
       ],
-    }
+    },
   ];
 
   return useRoutes(routes);

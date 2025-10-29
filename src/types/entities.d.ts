@@ -3,6 +3,7 @@ export interface User {
     firstName: string;
     lastName: string;
     email: string;
+    type: string;
     createdAt: string;
     updatedAt: string;
     isActive: boolean;

@@ -8,12 +8,17 @@ type TopBarProps = {
     setActiveMobileMenu: (val: boolean) => void;
     requestFullscreen : () => void
 };
-
+const requestFullscreen = () => {
+  if (document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen();
+  }
+};
 function Main({
     setActiveMobileMenu,
     requestFullscreen
 } : TopBarProps) {
     const [quickSearch, setQuickSearch] = useState(false);
+    
 
     return (
         <>

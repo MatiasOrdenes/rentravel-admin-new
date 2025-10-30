@@ -1,103 +1,114 @@
-import type {DataTableAction, DataTableColumn} from "@/components/DataTable/useDataTableService";
+import type {DataTableAction, DataTableColumn, DataTableGlobalAction} from "@/components/DataTable/useDataTableService";
 import type  {Brand} from "@/types/entities";
 import {useTranslation} from "react-i18next";
 import LabelRender from "@/components/DataTable/components/LabelRender";
 import {DateRender} from "@/components/DataTable/components/DateRender";
 import {EntityNames} from "@/utils/entities";
+import {useCrudActions} from "@/components/Crud/useCrudActions";
 
 export const useBrandCrudService = () => {
-    const {t} = useTranslation("entities", {"keyPrefix" : EntityNames.BRAND});
+    const {t: tEntities} = useTranslation(["entities"], {"keyPrefix" : EntityNames.BRAND});
+    const {t} = useTranslation("common")
+
+    const {
+        handleCreate,
+        handleEdit,
+        handleDelete,
+        handleToggleStatus
+    } = useCrudActions<Brand>({
+        entityName: 'brand',
+        apiEndpoint: '/admin/brands',
+        useToggleStatusRoutes: true // Usa rutas /activate y /deactivate
+    });
 
     const columns : DataTableColumn<Brand>[] = [
         {
             key: "id",
-            label: t("columns.id"),
+            label: tEntities("columns.id"),
             width: "12",
             visible: true,
             sortable: true
         },
         {
             key: "name",
-            label: t("columns.name"),
+            label: tEntities("columns.name"),
             visible: true,
             sortable: true
         },
         {
             key: "description",
-            label: t("columns.description"),
+            label: tEntities("columns.description"),
             visible: true,
             sortable: true
         },
         {
             key: "createdAt",
-            label: t("columns.createdAt"),
+            label: tEntities("columns.createdAt"),
             visible: false,
             sortable: true,
             render : (value : string) => (<DateRender value={value}/>)
         },
         {
             key: "updatedAt",
-                label: t("columns.updatedAt"),
+            label: tEntities("columns.updatedAt"),
             visible: false,
             sortable: true,
             render : (value : string) => (<DateRender value={value}/>)
         },
         {
             key: "isActive",
-                label: t("columns.status"),
+            label: tEntities("columns.status"),
             visible: true,
             render: (value: string) => (
-            <LabelRender
-                value={value}
-            cases={[
-                    {value : true, label : t('labels.active'), color : "success"},
-            {value : false, label : t('labels.inactive'), color : "danger"}
-        ]}
-        />
-    )
-    }
-];
-    const actions: DataTableAction<Brand>[] = [
+                <LabelRender
+                    value={value}
+                    cases={[
+                        {value : true, label : tEntities('labels.active'), color : "success"},
+                        {value : false, label : tEntities('labels.inactive'), color : "danger"}
+                    ]}
+                />
+            )
+        }
+    ];
+
+    const actions: DataTableGlobalAction<Brand>[] = [
+        {
+            label: t("actions.create"),
+            icon: "Plus",
+            onClick: () => handleCreate()
+        },
+    ]
+
+    const tableActions: DataTableAction<Brand>[] = [
         // Acción de editar (siempre disponible)
         {
             label: t("actions.edit"),
             icon: "Pencil",
-            onClick: (brand: Brand) => {
-                console.log("Editando usuario:", brand);
-            },
+            onClick: (brand: Brand) => handleEdit(brand)
         },
 
         // Acción activar/desactivar según el estado
         {
             label: (brand: Brand) => brand.isActive ? t("actions.deactivate") : t("actions.activate"),
             icon: (brand: Brand) => brand.isActive ? "UserRoundX" : "UserCheck",
-            onClick: (brand: Brand) => {
-                if (brand.isActive) {
-                    console.log("Desactivando usuario:", brand);
-                    // lógica de desactivación
-                } else {
-                    console.log("Activando usuario:", brand);
-                    // lógica de activación
-                }
-            },
+            onClick: (brand: Brand) => handleToggleStatus(brand, 'isActive')
         },
 
         // Acción eliminar, condicionado a solo si está inactivo
         {
             label: t("actions.delete"),
             icon: "Trash2",
-            onClick: (brand: Brand) => {
-                console.log("Eliminando usuario:", brand);
-            },
+            onClick: (brand: Brand) => handleDelete(brand),
             disabled: (brand: Brand) => brand.isActive, // Solo disponible si está inactivo
         },
     ];
 
 
-    const endpoint = "/brands";
+    const endpoint = "/admin/brands";
     return {
         columns,
         endpoint,
-        actions
+        actions,
+        tableActions
     };
 };

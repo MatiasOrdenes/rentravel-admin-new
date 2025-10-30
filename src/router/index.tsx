@@ -95,11 +95,11 @@ function Router() {
                   element: <CountryCrud/>
                 },
                 {
-                  path: "countries/:countryId/regions",
+                  path: "regions",
                   element: <RegionCrud/>
                 },
                 {
-                  path: "regions/:regionId/cities",
+                  path: "cities",
                   element: <CityCrud/>
                 },
                 {

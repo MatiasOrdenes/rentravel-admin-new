@@ -33,7 +33,8 @@ function SlideOverForm<T extends FieldValues>({
     const {t} = useTranslation();
 
     const defaultFormOptions: UseFormProps<T> = {
-        mode: "onChange",
+        mode: "onSubmit",
+        reValidateMode: "onChange",
         resolver: validationSchema ? yupResolver(validationSchema) : undefined,
         ...formOptions
     };
@@ -49,7 +50,7 @@ function SlideOverForm<T extends FieldValues>({
                 // Cast to any to allow adding password property safely
                 reset({ ...(entity as any), password: '' } as T);
             } else {
-                reset({} as T);
+                reset(undefined as any);
             }
         }
     }, [show, entity, formType, reset]);
@@ -66,7 +67,7 @@ function SlideOverForm<T extends FieldValues>({
 
     const handleCancel = () => {
         setShow(false);
-        reset({} as T);
+        reset(undefined as any);
     };
 
     return (
@@ -99,7 +100,7 @@ function SlideOverForm<T extends FieldValues>({
                                 variant="primary"
                                 type="submit"
                                 className="w-20"
-                                disabled={isLoading || !isValid}
+                                disabled={isLoading}
                             >
                                 {t("save")}
                             </Button>

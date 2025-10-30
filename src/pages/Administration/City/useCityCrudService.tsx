@@ -1,69 +1,116 @@
-import type {DataTableAction, DataTableColumn} from "@/components/DataTable/useDataTableService";
-import type  {City} from "@/types/entities";
-import {useTranslation} from "react-i18next";
-import {DateRender} from "@/components/DataTable/components/DateRender";
-import {EntityNames} from "@/utils/entities";
+import type { DataTableAction, DataTableColumn, DataTableGlobalAction } from "@/components/DataTable/useDataTableService";
+import type { City } from "@/types/entities";
+import { useTranslation } from "react-i18next";
+import LabelRender from "@/components/DataTable/components/LabelRender";
+import { DateRender } from "@/components/DataTable/components/DateRender";
+import { EntityNames } from "@/utils/entities";
+import { useCrudActions } from "@/components/Crud/useCrudActions";
 
-export const useCityCrudService = (regionId: string) => {
-    const {t} = useTranslation("entities", {"keyPrefix" : EntityNames.CITY});
+export const useCityCrudService = () => {
+    const { t: tEntities } = useTranslation(["entities"], { "keyPrefix": EntityNames.CITY });
+    const { t } = useTranslation("common");
 
-    const columns : DataTableColumn<City>[] = [
+    const {
+        handleCreate,
+        handleEdit,
+        handleDelete,
+        handleToggleStatus
+    } = useCrudActions<City>({
+        entityName: 'city',
+        apiEndpoint: '/admin/cities',
+        useToggleStatusRoutes: true
+    });
+
+    const columns: DataTableColumn<City>[] = [
         {
             key: "id",
-            label: t("columns.id"),
+            label: tEntities("columns.id"),
             width: "12",
             visible: true,
             sortable: true
         },
         {
+            key: "region",
+            label: tEntities("columns.country"),
+            visible: true,
+            sortable: false,
+            render: (value: any) => value?.country?.name || '-'
+        },
+        {
+            key: "region",
+            label: tEntities("columns.region"),
+            visible: true,
+            sortable: true,
+            render: (value: any) => value?.name || '-'
+        },
+        {
             key: "name",
-            label: t("columns.name"),
+            label: tEntities("columns.name"),
             visible: true,
             sortable: true
         },
         {
             key: "createdAt",
-            label: t("columns.createdAt"),
+            label: tEntities("columns.createdAt"),
             visible: false,
             sortable: true,
-            render : (value : string) => (<DateRender value={value}/>)
+            render: (value: string) => (<DateRender value={value} />)
         },
         {
             key: "updatedAt",
-                label: t("columns.updatedAt"),
+            label: tEntities("columns.updatedAt"),
             visible: false,
             sortable: true,
-            render : (value : string) => (<DateRender value={value}/>)
+            render: (value: string) => (<DateRender value={value} />)
+        },
+        {
+            key: "isActive",
+            label: tEntities("columns.status"),
+            visible: true,
+            render: (value: string | number) => (
+                <LabelRender
+                    value={value}
+                    cases={[
+                        { value: true, label: tEntities('labels.active'), color: "success" },
+                        { value: false, label: tEntities('labels.inactive'), color: "danger" }
+                    ]}
+                />
+            )
         }
     ];
-    const actions: DataTableAction<City>[] = [
-        // Acción de editar (siempre disponible)
+
+    const actions: DataTableGlobalAction<City>[] = [
+        {
+            label: t("actions.create"),
+            icon: "Plus",
+            onClick: () => handleCreate()
+        },
+    ];
+
+    const tableActions: DataTableAction<City>[] = [
         {
             label: t("actions.edit"),
             icon: "Pencil",
-            onClick: (city: City) => {
-                console.log("Editando pais:", city);
-            },
+            onClick: (city: City) => handleEdit(city)
         },
-
-        // Acción activar/desactivar según el estado
-
-
-        // Acción eliminar, condicionado a solo si está inactivo
+        {
+            label: (city: City) => city.isActive ? t("actions.deactivate") : t("actions.activate"),
+            icon: (city: City) => city.isActive ? "UserRoundX" : "UserCheck",
+            onClick: (city: City) => handleToggleStatus(city, 'isActive')
+        },
         {
             label: t("actions.delete"),
             icon: "Trash2",
-            onClick: (city: City) => {
-                console.log("Pais usuario:", city);
-            },
+            onClick: (city: City) => handleDelete(city),
+            disabled: (city: City) => city.isActive,
         },
     ];
 
-
-    const endpoint = `/regions/${regionId}/cities`;
+    const endpoint = "/admin/cities";
     return {
         columns,
         endpoint,
-        actions
+        actions,
+        tableActions
     };
 };

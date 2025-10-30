@@ -47,7 +47,7 @@ export interface City {
     updatedAt: string;
 }
 
-type Documentable = "car" | "client" | "associate"
+export type Documentable = "car" | "client" | "associate"
 
 export interface DocumentRequirement {
     id: number;

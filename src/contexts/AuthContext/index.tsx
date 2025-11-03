@@ -26,10 +26,11 @@ const AuthProvider = ({children} : {children : ReactNode}) => {
         const getUserData = async (token: string) => {
             try {
                 const data = await fetchUserData();
+
                 setAuthState((prevState) => ({
                     ...prevState,
                     isAuthenticated: true,
-                    user: data,
+                    user: data.user,
                     accessToken: token,
                     loading: false
                 }));
@@ -64,6 +65,7 @@ const AuthProvider = ({children} : {children : ReactNode}) => {
           const data = await loginAPI(credentials);
           localStorage.setItem('accessToken', data.accessToken)
           localStorage.setItem('refreshToken', data.refreshToken)
+
           setAuthState({
               isAuthenticated: true,
               user: data.user,

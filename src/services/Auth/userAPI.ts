@@ -1,8 +1,12 @@
 import api from "@/utils/axios"
 
+type UserData = {
+    user : User
+}
+
 export const fetchUserData = async () => {
     try {
-        const response = await api.get<User>("/admin/me")
+        const response = await api.get<UserData>("/admin/me")
         return response.data
     } catch (err) {
         return Promise.reject(err);

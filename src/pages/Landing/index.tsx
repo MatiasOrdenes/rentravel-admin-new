@@ -13,14 +13,16 @@ function Main() {
 
   return (
     <>
-      <Hero />
-      <Gallery />
-      <About />
-      <Vehicles />
-      <Services />
-      <Company />
-      <Pricing />
-      <Footer />
+        <div className="flex flex-col items-center gap-56">
+            <Hero />
+            <Gallery />
+            <About />
+            <Vehicles />
+            <Services />
+            <Company />
+            <Pricing />
+            <Footer />
+        </div>
     </>
   );
 }

@@ -3,6 +3,7 @@ export interface User {
     firstName: string;
     lastName: string;
     email: string;
+    type: string;
     createdAt: string;
     updatedAt: string;
     isActive: boolean;
@@ -47,7 +48,7 @@ export interface City {
     isActive: boolean;
 }
 
-type Documentable = "car" | "client" | "associate"
+export type Documentable = "car" | "client" | "associate"
 
 export interface DocumentRequirement {
     id: number;

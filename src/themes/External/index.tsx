@@ -5,6 +5,7 @@ import clsx from "clsx";
 import TopBar from "@/pages/Landing/Sections/TopBar";
 import {Outlet, useLocation} from "react-router-dom";
 
+
 function External() {
     const [topBarActive, setTopBarActive] = useState(false);
     const [showcaseActive, setShowcaseActive] = useState(true);
@@ -54,14 +55,14 @@ function External() {
             <div
                 className={clsx([
                     "relative group background overflow-x-hidden",
-                    "h-full",
+                    "h-full ",
                     "before:content-[''] before:w-screen before:h-screen before:rounded-[0_0_50%] [&.background--hidden]:before:from-slate-100 [&.background--hidden]:before:to-transparent before:bg-gradient-to-b before:from-theme-1 before:to-theme-2 before:absolute before:z-[-1] before:transition-colors before:ease-in-out before:duration-300",
                     "after:content-[''] after:z-[-1] after:h-screen after:w-screen [&.background--hidden]:after:opacity-0 after:transition-[opacity,height] after:ease-in-out after:duration-300 after:top-0 after:fixed after:bg-texture-white after:bg-contain after:bg-fixed after:bg-[center_-25rem] after:bg-no-repeat",
                     topBarActive && "background--hidden",
                 ])}
             >
                 <TopBar />
-                <div className={"container relative z-10 pt-40 h-[100vh]"}>
+                <div className={"container relative z-10 pt-[100px] lg:pt-40 h-[100vh]"}>
                     <Outlet/>
                 </div>
             </div>

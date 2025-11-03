@@ -10,10 +10,14 @@
     "login": "Iniciar Sesión"
   },
   "hero-section": {
-    "title": "Tu Viaje Comienza",
+    "title": "Busca tu próximo destino",
     "subtitle": "Aquí.",
     "description": "Rentravel te conecta con el vehículo perfecto para cada aventura. Experimenta libertad, comodidad y confiabilidad con nuestro servicio de alquiler premium.",
-    "view-demo": "Explorar Vehículos"
+    "view-demo": "Explorar Vehículos",
+    "city-label": "Ciudad",
+    "start-date-label": "Fecha de Inicio",
+    "end-date-label": "Fecha de Término",
+    "search-button": "Buscar"
   },
   "footer-section": {
     "description": "Tu solución completa para el alquiler de vehículos. Viaja con comodidad y confianza.",

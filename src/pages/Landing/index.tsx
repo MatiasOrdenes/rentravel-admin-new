@@ -1,5 +1,4 @@
 import "@/assets/css/pages/landing-page.css";
-
 import Hero from "@/pages/Landing/Sections/Hero";
 import Gallery from "@/pages/Landing/Sections/Gallery";
 import About from "@/pages/Landing/Sections/About";
@@ -14,6 +13,7 @@ function Main() {
   return (
     <>
         <div className="flex flex-col items-center gap-56">
+            
             <Hero />
             <Gallery />
             <About />

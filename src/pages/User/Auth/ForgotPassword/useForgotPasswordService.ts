@@ -26,6 +26,7 @@ export const useForgotPasswordService = () => {
     } = useSuccessAlert();
 
     const [loading, setLoading] = useState<boolean>(false);
+    const [emailSent, setEmailSent] = useState<boolean>(false);
 
     const schema = yup.object({
         email : yup.string().required("email-required").email("email-valid"),
@@ -52,6 +53,7 @@ export const useForgotPasswordService = () => {
                 title : t("email-sent")
             })
             showSuccessAlert(t("forgot-password-email-sent"));
+             setEmailSent(true);
         }).catch(err => {
             showToast({
                 type : "error",
@@ -94,5 +96,6 @@ export const useForgotPasswordService = () => {
         loading,
         onSubmit,
         handleNavigate,
+        emailSent,
     };
 }

@@ -5,8 +5,18 @@ import Lucide from '@/components/Base/Lucide';
 import { FormLabel } from '@/components/Base/Form';
 import DateSelector from '@/components/Common/Form/DateSelector'; // <-- Nuestro nuevo componente
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+
 function DestinationSelector() {
   const { t } = useTranslation('external');
+  const navigate = useNavigate();
+
+  // Función para manejar la búsqueda
+  const handleSearch = () => {
+    navigate('/search-results', {
+      state: { city, startDate, endDate }
+    });
+  };
   // Estados para controlar los valores del formulario
   const [city, setCity] = useState('');
   const [startDate, setStartDate] = useState<string>(
@@ -27,7 +37,7 @@ function DestinationSelector() {
 
   return (
     // 1. La "caja invisible" con borde rojo para ver los márgenes
-    <div className="w-full md:w-[70%] px-3">
+    <div className="w-full px-3">
       {/* 2. La "caja blanca" que contiene el formulario, usando clases de la plantilla */}
       <div className="p-6 box box--stacked">
         {/* 3. El grid que contiene los controles del formulario */}
@@ -69,7 +79,7 @@ function DestinationSelector() {
           </div>
           <div className="col-span-12 md:col-span-3 ">
             {/* Botón de Búsqueda */}
-            <Button variant="primary" className="w-full">
+            <Button variant="primary" className="w-full" onClick={handleSearch}>
               <Lucide icon="Search" className="w-4 h-4 mr-2" />
               {t("hero-section.search-button")}
             </Button>
@@ -77,8 +87,8 @@ function DestinationSelector() {
         </div>
       </div>
       <div className="mt-6 text-lg leading-[1.75] text-center text-white/70 group-[.background--hidden]:text-slate-600/70 px-10 md:px-0">
-                    {t("hero-section.description")}
-                </div>
+        {t("hero-section.description")}
+      </div>
     </div>
   );
 }

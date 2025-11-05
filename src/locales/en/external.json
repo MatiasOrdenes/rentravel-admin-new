@@ -7,7 +7,8 @@
     "services": "Services",
     "company": "Company",
     "pricing": "Pricing",
-    "login": "Login"
+    "login": "Login",
+    "home": "Home"
   },
   "hero-section": {
     "title": "Your Journey Starts",

@@ -1,4 +1,5 @@
 import Breadcrumb from "@/components/Base/Breadcrumb";
+import ExternalTopBar from "@/components/TopBar/ExternalTopBar";
 
 function Main () {
     return (

@@ -26,51 +26,56 @@ import CityCrud from "@/pages/Administration/City"
 import DocumentRequirementCrud from "@/pages/Administration/DocumentRequirement"
 import VehicleTypeCrud from "@/pages/Administration/VehicleType"
 import LandingPage from "@/pages/Landing"
+import SearchResults from "@/pages/External/SearchResults";
 import VehiclesList from "@/pages/User/Vehicles";
 import Profile from "@/pages/User/Profile";
 
 function Router() {
   const routes = [
     {
-      path : "/",
+      path: "/",
       element: <External />,
-      children : [
+      children: [
         {
           path: "",
-          element: <LandingPage/>,
+          element: <LandingPage />,
         },
         {
-          element: <UnauthenticatedRoute is_external={true}/>,
+          element: <UnauthenticatedRoute is_external={true} />,
           children: [
             {
               path: "login",
-              element: <ExternalLogin/>,
+              element: <ExternalLogin />,
             },
             {
               path: "register",
-              element: <ExternalRegister/>,
+              element: <ExternalRegister />,
             },
             {
               path: "registered",
-              element: <ExternalRegistered/>,
+              element: <ExternalRegistered />,
             },
             {
               path: "forgot-password",
-              element: <ForgotPassword/>,
+              element: <ForgotPassword />,
             },
             {
               path: "reset-password",
-              element: <ExternalResetPassword/>,
+              element: <ExternalResetPassword />,
             }
           ]
         },
         {
-          path : "profile",
-          element : <Profile />,
-          children : [
+          path: "search-results",
+          element: <SearchResults />,
+        },
+        {
+          path: "profile",
+          element: <Profile />,
+          children: [
             {
-              path : "my-vehicles",
-              element : <VehiclesList/>
+              path: "my-vehicles",
+              element: <VehiclesList />
             }
           ]
         }
@@ -80,74 +85,74 @@ function Router() {
       path: "admin",
       children: [
         {
-          element: <ProtectedRoute is_external={false}/>,
+          element: <ProtectedRoute is_external={false} />,
           children: [
             {
-              element: <Layout/>,
+              element: <Layout />,
               children: [
                 {
                   path: "",
-                  element: <Home/>,
+                  element: <Home />,
                 },
                 {
                   path: "panel",
-                  element: <Administration/>,
+                  element: <Administration />,
                 },
                 {
                   path: "users",
-                  element: <UserCrud/>
+                  element: <UserCrud />
                 },
                 {
                   path: "brands",
-                  element: <BrandCrud/>
+                  element: <BrandCrud />
                 },
                 {
                   path: "countries",
-                  element: <CountryCrud/>
+                  element: <CountryCrud />
                 },
                 {
                   path: "countries/:countryId/regions",
-                  element: <RegionCrud/>
+                  element: <RegionCrud />
                 },
                 {
                   path: "regions/:regionId/cities",
-                  element: <CityCrud/>
+                  element: <CityCrud />
                 },
                 {
                   path: "document-requirements",
-                  element: <DocumentRequirementCrud/>
+                  element: <DocumentRequirementCrud />
                 },
                 {
                   path: "vehicle-type",
-                  element: <VehicleTypeCrud/>
+                  element: <VehicleTypeCrud />
                 }
               ]
             }
           ],
         },
         {
-          element: <UnauthenticatedRoute is_external={false}/>,
+          element: <UnauthenticatedRoute is_external={false} />,
           children: [
             {
-              element: <Auth/>,
+              element: <Auth />,
               children: [
                 {
                   path: "login",
-                  element: <Login/>,
+                  element: <Login />,
                 },
                 {
                   path: "register",
-                  element: <Register/>,
+                  element: <Register />,
                 },
                 {
                   path: "registered",
-                  element: <Registered/>,
+                  element: <Registered />,
                 },
               ],
             },
           ],
         },
-     ],
+      ],
     },
   ];
 

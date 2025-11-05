@@ -3,6 +3,7 @@ import {useAppSelector} from "@/stores/hooks";
 import {selectColorScheme} from "@/stores/colorSchemeSlice";
 import clsx from "clsx";
 import TopBar from "@/pages/Landing/Sections/TopBar";
+import ExternalTopBar from "@/components/TopBar/ExternalTopBar";
 import {Outlet, useLocation} from "react-router-dom";
 
 
@@ -15,6 +16,9 @@ function External() {
 
     // Detectar si es una página de auth (login, forgot-password, reset-password)
     const isAuthPage = ['/login', '/forgot-password', '/reset-password'].includes(location.pathname);
+    
+    // Detectar si es la página landing
+    const isLandingPage = location.pathname === "/";
 
     const setColorSchemeClass = () => {
         const el = document.querySelectorAll("html")[0];
@@ -61,8 +65,10 @@ function External() {
                     topBarActive && "background--hidden",
                 ])}
             >
-                <TopBar />
-                <div className={"container relative z-10 pt-[100px] lg:pt-40 h-[100vh]"}>
+                {/* Usar TopBar condicional según la página */}
+                {isLandingPage ? <TopBar /> : <ExternalTopBar />}
+                {/* h-[100vh] tener cuidado con esto, me hizo tener 2 scrolls bar en la pagina*/}
+                <div className={"container relative z-10 pt-[100px] lg:pt-40"}>
                     <Outlet/>
                 </div>
             </div>

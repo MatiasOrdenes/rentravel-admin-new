@@ -4,9 +4,8 @@ import {Link, Outlet, useLocation} from "react-router-dom";
 
 
 function Main() {
-  const { search } = useLocation();
-
-  const queryParams = new URLSearchParams(search);
+  const location = useLocation();
+  const isMyVehicles = location.pathname.includes('/my-vehicles');
 
   return (
       <>
@@ -18,27 +17,27 @@ function Main() {
                     to="/profile"
                     className={clsx([
                       "flex items-center py-3 first:-mt-3 last:-mb-3 [&.active]:text-primary [&.active]:font-medium hover:text-primary",
-                      { active: queryParams.get("page") === null },
+                      { active: !isMyVehicles },
                     ])}
                 >
                   <Lucide
                       icon="AppWindow"
                       className="stroke-[1.3] w-4 h-4 mr-3"
                   />{" "}
-                  mi Perfil
+                  Mi Perfil
                 </Link>
                 <Link
                     to="/profile/my-vehicles"
                     className={clsx([
                       "flex items-center py-3 first:-mt-3 last:-mb-3 [&.active]:text-primary [&.active]:font-medium hover:text-primary",
-                      { active: queryParams.get("page") === "email-settings" },
+                      { active: isMyVehicles },
                     ])}
                 >
                   <Lucide
-                      icon="MailCheck"
+                      icon="Car"
                       className="stroke-[1.3] w-4 h-4 mr-3"
                   />{" "}
-                  Mis vehiculos
+                  Mis Vehículos
                 </Link>
 
               </div>

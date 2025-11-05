@@ -69,4 +69,57 @@ export interface VehicleType {
     updatedAt: string;
 }
 
+export interface Vehicle {
+    id: number;
+    userId: number;
+    vehicleTypeId: number;
+    cityId?: number;
+    nombre: string;
+    registerNumber: string;
+    basePrice?: number;
+    isActive: boolean;
+    createdAt: string;
+    updatedAt: string;
+    // Relations
+    user?: User;
+    vehicleType?: VehicleType;
+    city?: City;
+    images?: VehicleImage[];
+    schedules?: VehicleSchedule[];
+    documents?: VehicleDocument[];
+}
+
+export interface VehicleImage {
+    id: number;
+    vehicleId: number;
+    image: string;
+    isSelected: boolean;
+    createdAt: string;
+    updatedAt: string;
+    // Relations
+    vehicle?: Vehicle;
+}
+
+export interface VehicleSchedule {
+    id: number;
+    vehicleId: number;
+    date: string; // ISO date string
+    isAvailable: boolean;
+    createdAt: string;
+    updatedAt: string;
+    // Relations
+    vehicle?: Vehicle;
+}
+
+export interface VehicleDocument {
+    id: number;
+    vehicleId: number;
+    documentRequirementId: number;
+    image: string;
+    createdAt: string;
+    updatedAt: string;
+    // Relations
+    vehicle?: Vehicle;
+    documentRequirement?: DocumentRequirement;
+}
 

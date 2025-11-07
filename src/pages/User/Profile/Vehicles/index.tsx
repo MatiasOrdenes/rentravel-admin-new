@@ -9,6 +9,7 @@ import type { Vehicle, VehicleImage, VehicleDocument } from '@/types/entities';
 import LoadingIcon from '@/components/Base/LoadingIcon';
 import { FormInput } from '@/components/Base/Form';
 import { Dialog } from '@/components/Base/Headless';
+import SimpleDropdown from "@/components/SimpleDropdown";
 
 function VehiclesList() {
     const [showAddVehicleModal, setShowAddVehicleModal] = useState(false);
@@ -60,7 +61,7 @@ function VehiclesList() {
 
     const handleDelete = async (id: number) => {
         if (!confirm('¿Estás seguro de eliminar este vehículo?')) return;
-        
+
         try {
             await deleteVehicle(id);
             loadVehicles();
@@ -128,190 +129,183 @@ function VehiclesList() {
 
     return (
         <>
-        <div className="w-full p-4 box">
-            {/* Top Bar */}
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-                <h1 className="text-2xl font-bold">Mis Vehículos</h1>
-                <div className="flex gap-2 w-full sm:w-auto">
-                    <FormInput
-                        type="text"
-                        placeholder="Buscar vehículo..."
-                        value={searchInput}
-                        onChange={(e) => setSearchInput(e.target.value)}
-                        className="w-full sm:w-64"
-                    />
-                    <Button
-                        variant="primary"
-                        onClick={() => setShowAddVehicleModal(true)}
-                    >
-                        <Lucide icon="Plus" className="w-4 h-4 mr-2" />
-                        Agregar
-                    </Button>
-                </div>
-            </div>
-
-            {/* Loading State */}
-            {loading && (
-                <div className="flex justify-center items-center py-20">
-                    <LoadingIcon icon="puff" className="w-8 h-8" />
-                </div>
-            )}
-
-            {/* Empty State */}
-            {!loading && vehicles.length === 0 && (
-                <div className="text-center py-20">
-                    <Lucide icon="Car" className="w-16 h-16 mx-auto text-slate-400 mb-4" />
-                    <h3 className="text-lg font-medium mb-2">No tienes vehículos registrados</h3>
-                    <p className="text-slate-500 mb-4">Comienza agregando tu primer vehículo para ofrecer en renta</p>
-                    <Button
-                        variant="primary"
-                        onClick={() => setShowAddVehicleModal(true)}
-                    >
-                        <Lucide icon="Plus" className="w-4 h-4 mr-2" />
-                        Agregar mi primer vehículo
-                    </Button>
-                </div>
-            )}
-
-            {/* Vehicles Table */}
-            {!loading && vehicles.length > 0 && (
-                <>
-                    <div className="overflow-x-auto">
-                        <Table className="border">
-                            <Table.Thead>
-                                <Table.Tr>
-                                    <Table.Th className="whitespace-nowrap">Imagen</Table.Th>
-                                    <Table.Th className="whitespace-nowrap">Nombre</Table.Th>
-                                    <Table.Th className="whitespace-nowrap">Patente</Table.Th>
-                                    <Table.Th className="whitespace-nowrap">Tipo</Table.Th>
-                                    <Table.Th className="whitespace-nowrap">Ciudad</Table.Th>
-                                    <Table.Th className="whitespace-nowrap">Precio Base</Table.Th>
-                                    <Table.Th className="whitespace-nowrap">Estado</Table.Th>
-                                    <Table.Th className="whitespace-nowrap">Documentos</Table.Th>
-                                    <Table.Th className="whitespace-nowrap">Disponibilidad</Table.Th>
-                                    <Table.Th className="whitespace-nowrap text-center">Acciones</Table.Th>
-                                </Table.Tr>
-                            </Table.Thead>
-                            <Table.Tbody>
-                                {vehicles.map((vehicle) => (
-                                    <Table.Tr key={vehicle.id}>
-                                        <Table.Td >
-                                            <button
-                                                onClick={() => hasImage(vehicle) && handleShowImage(vehicle)}
-                                                className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
-                                                    hasImage(vehicle)
-                                                        ? 'bg-success/20 hover:bg-success/30 cursor-pointer'
-                                                        : 'bg-slate-200 cursor-default'
-                                                }`}
-                                                disabled={!hasImage(vehicle)}
-                                            >
-                                                <Lucide 
-                                                    icon="Car" 
-                                                    className={`w-5 h-5 ${
-                                                        hasImage(vehicle) ? 'text-success' : 'text-slate-500'
-                                                    }`} 
-                                                />
-                                            </button>
-                                        </Table.Td>
-                                        <Table.Td className="font-medium">{vehicle.nombre}</Table.Td>
-                                        <Table.Td>{vehicle.registerNumber}</Table.Td>
-                                        <Table.Td>{vehicle.vehicleType?.name || '-'}</Table.Td>
-                                        <Table.Td>{vehicle.city?.name || '-'}</Table.Td>
-                                        <Table.Td>
-                                            {vehicle.basePrice 
-                                                ? `$${vehicle.basePrice.toLocaleString()}` 
-                                                : '-'}
-                                        </Table.Td>
-                                        <Table.Td>
-                                            <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                                                vehicle.isActive 
-                                                    ? 'bg-success/20 text-success' 
-                                                    : 'bg-slate-200 text-slate-600'
-                                            }`}>
-                                                {vehicle.isActive ? 'Activo' : 'Inactivo'}
-                                            </span>
-                                        </Table.Td>
-                                        <Table.Td>
-                                            <button
-                                                onClick={() => handleShowDocuments(vehicle)}
-                                                className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${
-                                                    hasDocuments(vehicle)
-                                                        ? 'bg-primary/20 hover:bg-primary/30 cursor-pointer'
-                                                        : 'bg-slate-200 cursor-default'
-                                                }`}
-                                                disabled={loadingDocuments}
-                                            >
-                                                <Lucide 
-                                                    icon="FileText" 
-                                                    className={`w-5 h-5 ${
-                                                        hasDocuments(vehicle) ? 'text-primary' : 'text-slate-500'
-                                                    }`} 
-                                                />
-                                            </button>
-                                        </Table.Td>
-                                        <Table.Td>
-                                            <button
-                                                onClick={() => handleShowSchedule(vehicle)}
-                                                className="w-10 h-10 rounded-full flex items-center justify-center transition-colors bg-purple-100 hover:bg-purple-200 cursor-pointer"
-                                            >
-                                                <Lucide 
-                                                    icon="Calendar" 
-                                                    className="w-5 h-5 text-purple-600" 
-                                                />
-                                            </button>
-                                        </Table.Td>
-                                        <Table.Td>
-                                            <div className="flex gap-2 justify-center">
-                                                <Button
-                                                    variant="outline-secondary"
-                                                    size="sm"
-                                                    onClick={() => handleEdit(vehicle)}
-                                                >
-                                                    <Lucide icon="Pencil" className="w-4 h-4" />
-                                                </Button>
-                                                <Button
-                                                    variant="outline-danger"
-                                                    size="sm"
-                                                    onClick={() => handleDelete(vehicle.id)}
-                                                >
-                                                    <Lucide icon="Trash2" className="w-4 h-4" />
-                                                </Button>
-                                            </div>
-                                        </Table.Td>
-                                    </Table.Tr>
-                                ))}
-                            </Table.Tbody>
-                        </Table>
+            <div className="w-full box">
+                {/* Top Bar */}
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-2 mt-2 relative">
+                    <h1 className="text-2xl font-bold mx-2">Mis Vehículos</h1>
+                    <div className="flex gap-2 w-full sm:w-auto mr-2 mt-2">
+                        <FormInput
+                            type="text"
+                            placeholder="Buscar vehículo..."
+                            value={searchInput}
+                            onChange={(e) => setSearchInput(e.target.value)}
+                            className="w-full sm:w-64"
+                        />
+                        <Button
+                            variant="primary"
+                            onClick={() => setShowAddVehicleModal(true)}
+                        >
+                            <Lucide icon="Plus" className="w-4 h-4 mr-2 " />
+                            Agregar
+                        </Button>
                     </div>
+                </div>
 
-                    {/* Pagination */}
-                    {totalPages > 1 && (
-                        <div className="flex justify-center gap-2 mt-6">
-                            <Button
-                                variant="outline-secondary"
-                                disabled={page === 1}
-                                onClick={() => setPage(p => p - 1)}
-                            >
-                                <Lucide icon="ChevronLeft" className="w-4 h-4" />
-                            </Button>
-                            <span className="px-4 py-2">
-                                Página {page} de {totalPages}
-                            </span>
-                            <Button
-                                variant="outline-secondary"
-                                disabled={page === totalPages}
-                                onClick={() => setPage(p => p + 1)}
-                            >
-                                <Lucide icon="ChevronRight" className="w-4 h-4" />
-                            </Button>
+                {/* Loading State */}
+                {loading && (
+                    <div className="flex justify-center items-center py-20">
+                        <LoadingIcon icon="puff" className="w-8 h-8" />
+                    </div>
+                )}
+
+                {/* Empty State */}
+                {!loading && vehicles.length === 0 && (
+                    <div className="text-center py-20">
+                        <Lucide icon="Car" className="w-16 h-16 mx-auto text-slate-400 mb-4" />
+                        <h3 className="text-lg font-medium mb-2">No tienes vehículos registrados</h3>
+                        <p className="text-slate-500 mb-4">Comienza agregando tu primer vehículo para ofrecer en renta</p>
+                        <Button
+                            variant="primary"
+                            onClick={() => setShowAddVehicleModal(true)}
+                        >
+                            <Lucide icon="Plus" className="w-4 h-4 mr-2" />
+                            Agregar mi primer vehículo
+                        </Button>
+                    </div>
+                )}
+
+                {/* Vehicles Table */}
+                {!loading && vehicles.length > 0 && (
+                    <>
+                        <div className=" overflow-x-auto">
+                            <div>
+                                <Table className="border">
+                                    <Table.Thead>
+                                        <Table.Tr>
+                                            <Table.Th className="w-5 py-4  font-medium  bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">Nombre</Table.Th>
+                                            <Table.Th className="w-5 py-4  font-medium  bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">Patente</Table.Th>
+                                            <Table.Th className="w-5 py-4  font-medium  bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">Tipo</Table.Th>
+                                            <Table.Th className="w-5 py-4  font-medium  bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">Ciudad</Table.Th>
+                                            <Table.Th className="w-5 py-4  font-medium  bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">Precio Base</Table.Th>
+                                            <Table.Th className="w-5 py-4  font-medium  bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">Estado</Table.Th>
+                                            <Table.Th className="w-5 py-4  font-medium  bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">Documentos</Table.Th>
+                                            <Table.Th className="w-5 py-4  font-medium  bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">Opciones</Table.Th>
+                                        </Table.Tr>
+                                    </Table.Thead>
+                                    <Table.Tbody>
+                                        {vehicles.map((vehicle) => (
+                                            <Table.Tr key={vehicle.id}>
+                                                <Table.Td className="font-medium py-4 border-dashed dark:bg-darkmode-600">{vehicle.nombre}</Table.Td>
+                                                <Table.Td className="py-4 border-dashed dark:bg-darkmode-600">{vehicle.registerNumber}</Table.Td>
+                                                <Table.Td className="py-4 border-dashed dark:bg-darkmode-600">{vehicle.vehicleType?.name || '-'}</Table.Td>
+                                                <Table.Td className="py-4 border-dashed dark:bg-darkmode-600">{vehicle.city?.name || '-'}</Table.Td>
+                                                <Table.Td className="py-4 border-dashed dark:bg-darkmode-600">
+                                                    {vehicle.basePrice
+                                                        ? new Intl.NumberFormat('es-CL', {
+                                                            style: 'currency',
+                                                            currency: 'CLP',
+                                                            minimumFractionDigits: 0,
+                                                            maximumFractionDigits: 0
+                                                        }).format(vehicle.basePrice)
+                                                        : '-'}
+                                                </Table.Td>
+                                                <Table.Td className="py-4 border-dashed dark:bg-darkmode-600">
+                                                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${vehicle.isActive
+                                                        ? 'bg-success/20 text-success'
+                                                        : 'bg-slate-200 text-slate-600'
+                                                        }`}>
+                                                        {vehicle.isActive ? 'Activo' : 'Inactivo'}
+                                                    </span>
+                                                </Table.Td>
+                                                <Table.Td className="py-4 border-dashed dark:bg-darkmode-600">
+                                                    <div className={"flex gap-2"}>
+                                                        <button
+                                                            onClick={() => handleShowDocuments(vehicle)}
+                                                            className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${hasDocuments(vehicle)
+                                                                ? 'bg-primary/20 hover:bg-primary/30 cursor-pointer'
+                                                                : 'bg-slate-200 cursor-default'
+                                                            }`}
+                                                            disabled={loadingDocuments}
+                                                        >
+                                                            <Lucide
+                                                                icon="FileText"
+                                                                className={`w-5 h-5 ${hasDocuments(vehicle) ? 'text-primary' : 'text-slate-500'
+                                                                }`}
+                                                            />
+                                                        </button>
+                                                        <button
+                                                            onClick={() => hasImage(vehicle) && handleShowImage(vehicle)}
+                                                            className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${hasImage(vehicle)
+                                                                ? 'bg-success/20 hover:bg-success/30 cursor-pointer'
+                                                                : 'bg-slate-200 cursor-default'
+                                                            }`}
+                                                            disabled={!hasImage(vehicle)}
+                                                        >
+                                                            <Lucide
+                                                                icon="Car"
+                                                                className={`w-5 h-5 ${hasImage(vehicle) ? 'text-success' : 'text-slate-500'
+                                                                }`}
+                                                            />
+                                                        </button>
+                                                    </div>
+                                                </Table.Td>
+
+                                                <Table.Td className="relative py-4 border-dashed dark:bg-darkmode-600">
+                                                    <SimpleDropdown actions={[
+                                                        {
+                                                            label : "Editar",
+                                                            onClick : () => handleEdit(vehicle),
+                                                            disabled : false,
+                                                            icon : "Pencil"
+                                                        },
+                                                        {
+                                                            label : "Eliminar",
+                                                            onClick : () => handleDelete(vehicle.id),
+                                                            disabled : false,
+                                                            icon : "Trash"
+                                                        },
+                                                        {
+                                                            label : "Disponibilidad",
+                                                            onClick : () => handleShowSchedule(vehicle),
+                                                            disabled : false,
+                                                            icon : "Calendar"
+                                                        }
+                                                    ]} />
+                                                </Table.Td>
+                                            </Table.Tr>
+                                        ))}
+                                    </Table.Tbody>
+                                </Table>
+                            </div>
                         </div>
-                    )}
-                </>
-            )}
+                        {/* Pagination */}
+                        {totalPages > 1 ? (
+                            <div className="flex justify-center gap-2 mt-3">
+                                <Button
+                                    variant="outline-secondary"
+                                    disabled={page === 1}
+                                    onClick={() => setPage(p => p - 1)}
+                                >
+                                    <Lucide icon="ChevronLeft" className="w-4 h-4" />
+                                </Button>
+                                <span className="px-4 py-2">
+                                    Página {page} de {totalPages}
+                                </span>
+                                <Button
+                                    variant="outline-secondary"
+                                    disabled={page === totalPages}
+                                    onClick={() => setPage(p => p + 1)}
+                                >
+                                    <Lucide icon="ChevronRight" className="w-4 h-4" />
+                                </Button>
+                            </div>
+                        ) : (<div className={"py-2"}></div>)}
+                    </>
+                )}
             </div>
 
-            <NewVehicleForm 
-                showModal={showAddVehicleModal} 
+            <NewVehicleForm
+                showModal={showAddVehicleModal}
                 setShowModal={handleCloseModal}
                 vehicle={editingVehicle}
             />
@@ -424,8 +418,8 @@ function VehiclesList() {
                                                     </div>
                                                 </div>
                                             ) : (
-                                                <img 
-                                                    src={doc.image} 
+                                                <img
+                                                    src={doc.image}
                                                     alt={doc.documentRequirement?.name || 'Documento'}
                                                     className="w-full h-64 object-contain bg-slate-50 rounded border"
                                                 />
@@ -437,8 +431,8 @@ function VehiclesList() {
                         )}
                     </Dialog.Description>
                     <Dialog.Footer className="mt-4">
-                        <Button 
-                            variant="outline-secondary" 
+                        <Button
+                            variant="outline-secondary"
                             onClick={() => setShowDocumentsModal(false)}
                         >
                             Cerrar

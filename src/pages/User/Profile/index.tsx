@@ -5,6 +5,7 @@ import { Link, Outlet, useLocation } from "react-router-dom";
 function Main() {
   const location = useLocation();
   const isMyVehicles = location.pathname.includes('/my-vehicles');
+  const isMyRequests = location.pathname.includes('/my-requests');
 
   return (
       <>
@@ -16,7 +17,7 @@ function Main() {
                     to="/profile"
                     className={clsx([
                       "flex items-center py-3 first:-mt-3 last:-mb-3 [&.active]:text-primary [&.active]:font-medium hover:text-primary",
-                      { active: !isMyVehicles },
+                      { active: !isMyVehicles && !isMyRequests },
                     ])}
                 >
                   <Lucide
@@ -38,6 +39,19 @@ function Main() {
                   />{" "}
                   Mis Vehículos
                 </Link>
+                  <Link
+                      to="/profile/my-requests"
+                      className={clsx([
+                          "flex items-center py-3 first:-mt-3 last:-mb-3 [&.active]:text-primary [&.active]:font-medium hover:text-primary",
+                          { active: isMyRequests },
+                      ])}
+                  >
+                      <Lucide
+                          icon="Mail"
+                          className="stroke-[1.3] w-4 h-4 mr-3"
+                      />{" "}
+                      Mis Solicitudes
+                  </Link>
 
             </div>
           </div>

@@ -195,7 +195,7 @@ function VehiclesList() {
                             <Table.Tbody>
                                 {vehicles.map((vehicle) => (
                                     <Table.Tr key={vehicle.id}>
-                                        <Table.Td>
+                                        <Table.Td >
                                             <button
                                                 onClick={() => hasImage(vehicle) && handleShowImage(vehicle)}
                                                 className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors ${

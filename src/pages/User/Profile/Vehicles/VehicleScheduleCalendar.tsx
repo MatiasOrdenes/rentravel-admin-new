@@ -12,7 +12,7 @@ import {
     blockDateRange,
     unblockDateRange
 } from '@/services/vehicleService';
-import type { Vehicle, VehicleSchedule } from '@/types/entities';
+import type { Vehicle } from '@/types/entities';
 
 type VehicleScheduleCalendarProps = {
     vehicle: Vehicle | null;

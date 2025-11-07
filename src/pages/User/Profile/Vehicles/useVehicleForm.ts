@@ -63,11 +63,9 @@ export const useVehicleForm = (vehicle?: Vehicle | null) => {
         isActive: vehicle?.isActive ?? true,
     };
 
-    const form = useForm<VehicleFormData>({
+    return useForm<VehicleFormData>({
         resolver: yupResolver(vehicleSchema),
         defaultValues,
         mode: 'onSubmit',
     });
-
-    return form;
 };

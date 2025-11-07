@@ -36,7 +36,7 @@ function NewVehicleForm({showModal, setShowModal, vehicle} : NewVehicleFormProps
     const [documentFiles, setDocumentFiles] = useState<DocumentFile[]>([]);
     const dropzoneRef = useRef<DropzoneElement>();
 
-    const { register, handleSubmit, formState: { errors }, reset, setValue, watch } = useVehicleForm();
+    const { register, handleSubmit, formState: { errors }, reset } = useVehicleForm();
     
     const isEditing = !!vehicle;
 

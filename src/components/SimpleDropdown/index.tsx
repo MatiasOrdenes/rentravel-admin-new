@@ -67,7 +67,7 @@ function SimpleDropdown({actions} : SimpleDropdownProps) {
     return (
         <div className="flex items-center justify-center w-full h-full">
             <Menu as="div" className="relative z-10">
-                {({ _open }) => (
+                {() => (
                     <>
                         <Menu.Button
                             as="button"

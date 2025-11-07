@@ -26,10 +26,10 @@ import CityCrud from "@/pages/Administration/City"
 import DocumentRequirementCrud from "@/pages/Administration/DocumentRequirement"
 import VehicleTypeCrud from "@/pages/Administration/VehicleType"
 import LandingPage from "@/pages/Landing"
-import SearchResults from "@/pages/External/SearchResults";
+import Index from "@/pages/External/SearchResult";
 import VehiclesList from "@/pages/User/Vehicles";
 import Profile from "@/pages/User/Profile";
-import MyRequestPage from "@/pages/User/Profile/MyRequest/requesttable";
+import MyRequestPage from "@/pages/User/Profile/Requests";
 
 function Router() {
   const routes = [
@@ -68,7 +68,7 @@ function Router() {
         },
         {
           path: "search-results",
-          element: <SearchResults />,
+          element: <Index />,
         },
         {
           path: "profile",

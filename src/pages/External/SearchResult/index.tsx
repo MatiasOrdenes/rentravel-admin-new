@@ -1,12 +1,9 @@
 import React, { useState } from 'react';
-import { useLocation } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import SearchFilters from '@/pages/SearchResults/components/SearchFilters';
-import MockDestinationSelector from '../Landing/Sections/Sub/MockDestinationSelector';
+import SearchFilters from '@/pages/External/SearchResult/Partials/SearchFilters';
+import MockDestinationSelector from '../../Landing/Sections/Sub/MockDestinationSelector';
 import Lucide from "@/components/Base/Lucide";
 import Pagination from "@/components/Base/Pagination";
 import { FormSelect } from "@/components/Base/Form";
-import Tippy from "@/components/Base/Tippy";
 import vehicles from "@/fakers/vehicles";
 import { formatCurrency } from "@/utils/helper";
 import Table from "@/components/Base/Table";
@@ -25,15 +22,12 @@ interface FilterState {
     vehicleTypes: string[];
 }
 
-function SearchResults() {
-    const { t } = useTranslation("external");
-    const location = useLocation();
-    const [filters, setFilters] = useState<FilterState>({
+function Index() {
+    const [_filters, setFilters] = useState<FilterState>({
         priceRanges: [],
         vehicleTypes: [],
     });
     // Obtener parámetros de búsqueda desde la navegación
-    const searchParams = location.state || {};
 
     const handleFiltersChange = (newFilters: FilterState) => {
         setFilters(newFilters);
@@ -46,7 +40,7 @@ function SearchResults() {
             {/* DestinationSelector - mantiene su estilo original */}
             <MockDestinationSelector />
 
-            <div className="flex flex-col lg:grid lg:grid-cols-4 gap-6 mt-5">
+            <div className="flex flex-col lg:grid lg:grid-cols-4 gap-6 mb-10">
 
                 {/* Sidebar de filtros - en móvil va arriba */}
                 <div className="lg:col-span-1">
@@ -108,12 +102,12 @@ function SearchResults() {
                                             <Table.Td className="py-3.5 border-dashed dark:bg-darkmode-600">
                                                 <div className="flex items-center">
                                                     <div className="w-20 h-20 image-fit zoom-in">
-                                                        <Tippy
-                                                            as="img"
-                                                            alt="Tailwise - Admin Dashboard Template"
-                                                            className="rounded-full shadow-[0px_0px_0px_2px_#fff,_1px_1px_5px_rgba(0,0,0,0.32)] dark:shadow-[0px_0px_0px_2px_#3f4865,_1px_1px_5px_rgba(0,0,0,0.32)]"
+                                                        <img
                                                             src={faker.image}
+                                                            alt="cualquier cosa"
+                                                            className={"rounded-full shadow-[0px_0px_0px_2px_#fff,_1px_1px_5px_rgba(0,0,0,0.32)] dark:shadow-[0px_0px_0px_2px_#3f4865,_1px_1px_5px_rgba(0,0,0,0.32)]"}
                                                         />
+
                                                     </div>
                                                 </div>
                                             </Table.Td>
@@ -158,7 +152,7 @@ function SearchResults() {
                     </div>
 
                     {/* Paginación (ahora es hijo directo del contenedor principal) */}
-                    <div className="flex flex-col-reverse flex-wrap items-center flex-reverse gap-y-2 sm:flex-row">
+                    <div className="flex flex-col-reverse flex-wrap items-center flex-reverse gap-y-2 sm:flex-row p-2">
                         <Pagination className="flex-1 w-full mr-auto sm:w-auto [&_a]:shadow-none">
                             <Pagination.Link>
                                 <Lucide icon="ChevronsLeft" className="w-4 h-4" />
@@ -191,4 +185,4 @@ function SearchResults() {
     );
 }
 
-export default SearchResults;
+export default Index;

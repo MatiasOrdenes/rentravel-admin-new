@@ -1,8 +1,5 @@
 import vehicleData from "@/fakers/vehicles";
 import Lucide from "@/components/Lucide"; // Corregido: import con llaves {}
-import { Menu } from "@/components/Base/Headless";
-import clsx from "clsx";
-import MyTable from "@/pages/Landing/Sections/Sub/TableTest";
 // Pequeño componente para renderizar las estrellas de puntuación
 
 // Corregido: Un solo componente principal

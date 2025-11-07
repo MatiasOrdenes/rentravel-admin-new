@@ -1,22 +1,15 @@
 import { useState } from "react";
 import TomSelect from "@/components/Base/TomSelect";
-import Button from "@/components/Base/Button";
-import Lucide from "@/components/Base/Lucide";
 import { FormLabel } from "@/components/Base/Form";
 import DateSelector from "@/components/Common/Form/DateSelector"; // <-- Nuestro nuevo componente
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 
 function MockDestinationSelector() {
   const { t } = useTranslation("external");
-  const navigate = useNavigate();
+
 
   // Función para manejar la búsqueda
-  const handleSearch = () => {
-    navigate("/search-results", {
-      state: { city, startDate, endDate },
-    });
-  };
+
   // Estados para controlar los valores del formulario
   const [city, setCity] = useState("");
   const [startDate, setStartDate] = useState<string>(
@@ -36,7 +29,7 @@ function MockDestinationSelector() {
 
   return (
     // 1. La "caja invisible" con borde rojo para ver los márgenes
-    <div className="w-full pb-10">
+    <div className="w-full mb-6">
       {/* 2. La "caja blanca" que contiene el formulario, usando clases de la plantilla */}
       <div className="p-6 box ">
         {/* 3. El grid que contiene los controles del formulario */}

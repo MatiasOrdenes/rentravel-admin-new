@@ -29,6 +29,7 @@ import LandingPage from "@/pages/Landing"
 import SearchResults from "@/pages/External/SearchResults";
 import VehiclesList from "@/pages/User/Vehicles";
 import Profile from "@/pages/User/Profile";
+import MyRequestPage from "@/pages/User/Profile/MyRequest/requesttable";
 
 function Router() {
   const routes = [
@@ -76,7 +77,12 @@ function Router() {
             {
               path: "my-vehicles",
               element: <VehiclesList />
+            },
+            {
+              path: "my-requests",
+              element: <MyRequestPage />
             }
+            
           ]
         }
       ]

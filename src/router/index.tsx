@@ -117,12 +117,12 @@ function Router() {
                   element: <CountryCrud />
                 },
                 {
-                  path: "countries/:countryId/regions",
-                  element: <RegionCrud />
+                  path: "regions",
+                  element: <RegionCrud/>
                 },
                 {
-                  path: "regions/:regionId/cities",
-                  element: <CityCrud />
+                  path: "cities",
+                  element: <CityCrud/>
                 },
                 {
                   path: "document-requirements",

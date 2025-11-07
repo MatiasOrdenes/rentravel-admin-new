@@ -14,8 +14,10 @@ function Main() {
         errors,
         loading,
         onSubmit,
-        handleNavigate
+        handleNavigate,
+        emailSent
     } = useForgotPasswordService()
+    
     return (
         <div className="w-full max-w-md mx-auto px-4">
             {/* Card del formulario - estilo GitHub */}
@@ -33,41 +35,45 @@ function Main() {
                 <SuccessAlert data={successAlert}/>
 
                 <form onSubmit={onSubmit} className="space-y-4">
-                    <div>
-                        <FormLabel
-                            htmlFor="email"
-                            className="block text-sm font-medium text-slate-700 mb-2"
-                        >
-                            {t('email')}
-                        </FormLabel>
-                        <FormInput
-                            {...register('email')}
-                            type="email"
-                            name="email"
-                            id="email"
-                            placeholder="tu-email@ejemplo.com"
-                            autoComplete="email"
-                            className={clsx(
-                                "block w-full px-3 py-2 border rounded-md shadow-sm",
-                                "placeholder:text-slate-400",
-                                "focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent",
-                                {
-                                    "border-slate-300": !errors.email,
-                                    "border-danger focus:ring-danger": errors.email
-                                }
-                            )}
-                        />
-                        {errors.email && (
-                            <div className="mt-2 text-sm text-danger">
-                                {typeof errors.email.message === "string" && t(errors.email.message)}
+                    {!emailSent && (
+                        <>
+                            <div>
+                                <FormLabel
+                                    htmlFor="email"
+                                    className="block text-sm font-medium text-slate-700 mb-2"
+                                >
+                                    {t('email')}
+                                </FormLabel>
+                                <FormInput
+                                    {...register('email')}
+                                    type="email"
+                                    name="email"
+                                    id="email"
+                                    placeholder="tu-email@ejemplo.com"
+                                    autoComplete="email"
+                                    className={clsx(
+                                        "block w-full px-3 py-2 border rounded-md shadow-sm",
+                                        "placeholder:text-slate-400",
+                                        "focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent",
+                                        {
+                                            "border-slate-300": !errors.email,
+                                            "border-danger focus:ring-danger": errors.email
+                                        }
+                                    )}
+                                />
+                                {errors.email && (
+                                    <div className="mt-2 text-sm text-danger">
+                                        {typeof errors.email.message === "string" && t(errors.email.message)}
+                                    </div>
+                                )}
                             </div>
-                        )}
-                    </div>
 
-                    <SubmitButton 
-                        loading={loading} 
-                        text={t('send-email')}
-                    />
+                            <SubmitButton 
+                                loading={loading} 
+                                text={t('send-email')}
+                            />
+                        </>
+                    )}
                 </form>
             </div>
 

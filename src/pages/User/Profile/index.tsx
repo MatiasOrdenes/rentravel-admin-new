@@ -1,7 +1,6 @@
 import Lucide from "@/components/Base/Lucide";
 import clsx from "clsx";
-import {Link, Outlet, useLocation} from "react-router-dom";
-
+import { Link, Outlet, useLocation } from "react-router-dom";
 
 function Main() {
   const location = useLocation();
@@ -40,14 +39,14 @@ function Main() {
                   Mis Vehículos
                 </Link>
 
-              </div>
             </div>
           </div>
-          <div className="col-span-12 xl:col-span-9">
-              <Outlet />
-          </div>
         </div>
-      </>
+        <div className="col-span-12 xl:col-span-9">
+          <Outlet />
+        </div>
+      </div>
+    </>
   );
 }
 

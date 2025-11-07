@@ -7,7 +7,8 @@
     "services": "Servicios",
     "company": "Empresa",
     "pricing": "Precios",
-    "login": "Iniciar Sesión"
+    "login": "Iniciar Sesión",
+    "home": "Inicio"
   },
   "hero-section": {
     "title": "Busca tu próximo destino",

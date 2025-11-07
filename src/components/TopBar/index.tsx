@@ -25,28 +25,7 @@ function Main({
             "
             >
                 <div className="flex items-center w-full h-full px-5">
-                    <div className="flex items-center gap-1 xl:hidden">
-                        <a
-                            href=""
-                            onClick={(event) => {
-                                event.preventDefault();
-                                setActiveMobileMenu(true);
-                            }}
-                            className="p-2 rounded-full hover:bg-slate-100"
-                        >
-                            <Lucide icon="AlignJustify" className="w-[18px] h-[18px]" />
-                        </a>
-                        <a
-                            href=""
-                            className="p-2 rounded-full hover:bg-slate-100"
-                            onClick={(e) => {
-                                e.preventDefault();
-                                setQuickSearch(true);
-                            }}
-                        >
-                            <Lucide icon="Search" className="w-[18px] h-[18px]" />
-                        </a>
-                    </div>
+                    
                     {/* BEGIN: Breadcrumb */}
                     <Breadcrumb />
                     {/* END: Breadcrumb */}

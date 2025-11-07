@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
 import FormLabel from "@/components/Base/Form/FormLabel";
 import FormCheck from "@/components/Base/Form/FormCheck";
 import Lucide from "@/components/Base/Lucide";
@@ -15,7 +14,6 @@ interface SearchFiltersProps {
 }
 
 function SearchFilters({ onFiltersChange, className = "" }: SearchFiltersProps) {
-  const { t } = useTranslation("external");
   
   const [filters, setFilters] = useState<FilterState>({
     priceRanges: [],

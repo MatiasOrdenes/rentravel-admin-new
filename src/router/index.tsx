@@ -27,9 +27,10 @@ import DocumentRequirementCrud from "@/pages/Administration/DocumentRequirement"
 import VehicleTypeCrud from "@/pages/Administration/VehicleType"
 import LandingPage from "@/pages/Landing"
 import Index from "@/pages/External/SearchResult";
-import VehiclesList from "@/pages/User/Vehicles";
-import Profile from "@/pages/User/Profile";
+import VehiclesList from "@/pages/User/Profile/Vehicles";
+import Profile from "@/pages/User/Profile/layout";
 import MyRequestPage from "@/pages/User/Profile/Requests";
+import UserBackground from "@/pages/User/Profile/Background";
 
 function Router() {
   const routes = [
@@ -74,6 +75,10 @@ function Router() {
           path: "profile",
           element: <Profile />,
           children: [
+            {
+              path : "",
+              element: <UserBackground />
+            },
             {
               path: "my-vehicles",
               element: <VehiclesList />

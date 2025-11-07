@@ -165,7 +165,7 @@ function Vehicles() {
             ],
         },
         {
-            group: "General Settings",
+            group: "General Background",
             icon: "SquareMousePointer",
             active: false,
             pages: [
@@ -175,7 +175,7 @@ function Vehicles() {
                     image: "settings",
                 },
                 {
-                    name: "Email Settings",
+                    name: "Email Background",
                     pathname: "/settings?page=email-settings",
                     image: "settings-email-settings",
                 },
@@ -200,7 +200,7 @@ function Vehicles() {
                     image: "settings-device-history",
                 },
                 {
-                    name: "Notification Settings",
+                    name: "Notification Background",
                     pathname: "/settings?page=notification-settings",
                     image: "settings-notification-settings",
                 },
@@ -397,6 +397,7 @@ function Vehicles() {
                                             <div className="h-56 overflow-hidden rounded-lg box cursor-zoom-in">
                                                 <img
                                                     className="w-full h-full transition-all duration-300 ease-in-out max-w-none"
+                                                    alt="Page Image"
                                                     src={
                                                         pageImageAssets[
                                                             `/src/assets/images/pages/${page.image}.jpg`

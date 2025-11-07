@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import SearchFilters from '@/pages/SearchResults/components/SearchFilters';
+import SearchFilters from '@/pages/External/SearchResult/Partials/SearchFilters';
 import MockDestinationSelector from '../../Landing/Sections/Sub/MockDestinationSelector';
 import Lucide from "@/components/Base/Lucide";
 import Pagination from "@/components/Base/Pagination";

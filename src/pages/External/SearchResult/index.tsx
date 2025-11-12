@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { searchVehicles, SearchVehiclesParams } from '@/services/vehicleService';
 import SearchFilters from '@/pages/External/SearchResult/Partials/SearchFilters';
-import DestinationSelector from '../../Landing/Sections/Sub/DestinationSelector';
+import MockDestinationSelector from '../../Landing/Sections/Sub/MockDestinationSelector';
 import Lucide from "@/components/Base/Lucide";
 import Pagination from "@/components/Base/Pagination";
 import { FormSelect } from "@/components/Base/Form";
@@ -30,9 +30,22 @@ function Index() {
         vehicleTypes: [],
     });
 
+    // Resetear a página 1 cuando cambian los parámetros de búsqueda
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [searchParams.get('cityId'), searchParams.get('startDate'), searchParams.get('endDate')]);
+
     useEffect(() => {
         performSearch();
-    }, [searchParams, currentPage, perPage, activeFilters]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [
+        searchParams.get('cityId'), 
+        searchParams.get('startDate'), 
+        searchParams.get('endDate'),
+        currentPage, 
+        perPage, 
+        JSON.stringify(activeFilters) // Convertir a string para comparación por valor
+    ]);
 
     const performSearch = async () => {
         const cityId = searchParams.get('cityId');
@@ -106,8 +119,9 @@ function Index() {
     };
 
     return (
-        <div className="container w-full bg-transparent mx-auto px-4 ">
-            <DestinationSelector />
+        <div className="container w-full bg-transparent mx-auto px-4 py-6">
+            {/* Buscador compacto horizontal - conectado a la API */}
+            <MockDestinationSelector />
 
             <div className="flex flex-col lg:grid lg:grid-cols-4 gap-6 mb-10">
                 <div className="lg:col-span-1">
@@ -151,7 +165,7 @@ function Index() {
                                             </Table.Td>
                                             <Table.Td className="px-0 py-0 [&_div]:first:border-l [&_div]:last:border-r [&_div]:first:rounded-l-md [&_div]:last:rounded-r-md border-b-0">
                                                 <div className="px-5 py-4 font-medium text-center bg-slate-50 border-slate-200/80 text-slate-500 border-y dark:bg-darkmode-400">
-                                                    Tipo
+                                                    Pasajeros
                                                 </div>
                                             </Table.Td>
                                             <Table.Td className="px-0 py-0 [&_div]:first:border-l [&_div]:last:border-r [&_div]:first:rounded-l-md [&_div]:last:rounded-r-md border-b-0">
@@ -195,7 +209,7 @@ function Index() {
                                                 </Table.Td>
                                                 <Table.Td className="py-4 text-center border-dashed dark:bg-darkmode-600">
                                                     <div className="whitespace-nowrap">
-                                                        {vehicle.vehicleType?.name || 'N/A'}
+                                                        {vehicle.passengers || '-'}
                                                     </div>
                                                 </Table.Td>
                                                 <Table.Td className="py-4 text-center border-dashed dark:bg-darkmode-600">
@@ -210,7 +224,7 @@ function Index() {
                                                 </Table.Td>
                                                 <Table.Td className="py-4 text-right border-dashed dark:bg-darkmode-600">
                                                     <div className="whitespace-nowrap font-medium">
-                                                        ${formatCurrency(parseFloat(vehicle.basePrice || '0'))}
+                                                        ${formatCurrency(Number(vehicle.basePrice) || 0)}
                                                     </div>
                                                 </Table.Td>
                                             </Table.Tr>
@@ -221,18 +235,25 @@ function Index() {
 
                             <div className="flex flex-col-reverse flex-wrap items-center flex-reverse gap-y-2 sm:flex-row p-2">
                                 <Pagination className="flex-1 w-full mr-auto sm:w-auto [&_a]:shadow-none">
-                                    <Pagination.Link
-                                        onClick={() => handlePageChange(1)}
-                                        disabled={currentPage === 1}
-                                    >
-                                        <Lucide icon="ChevronsLeft" className="w-4 h-4" />
-                                    </Pagination.Link>
-                                    <Pagination.Link
-                                        onClick={() => handlePageChange(currentPage - 1)}
-                                        disabled={currentPage === 1}
-                                    >
-                                        <Lucide icon="ChevronLeft" className="w-4 h-4" />
-                                    </Pagination.Link>
+                                    {currentPage === 1 ? (
+                                        <Pagination.Link className="opacity-50 cursor-not-allowed">
+                                            <Lucide icon="ChevronsLeft" className="w-4 h-4" />
+                                        </Pagination.Link>
+                                    ) : (
+                                        <Pagination.Link onClick={() => handlePageChange(1)}>
+                                            <Lucide icon="ChevronsLeft" className="w-4 h-4" />
+                                        </Pagination.Link>
+                                    )}
+                                    
+                                    {currentPage === 1 ? (
+                                        <Pagination.Link className="opacity-50 cursor-not-allowed">
+                                            <Lucide icon="ChevronLeft" className="w-4 h-4" />
+                                        </Pagination.Link>
+                                    ) : (
+                                        <Pagination.Link onClick={() => handlePageChange(currentPage - 1)}>
+                                            <Lucide icon="ChevronLeft" className="w-4 h-4" />
+                                        </Pagination.Link>
+                                    )}
                                     
                                     {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
                                         let pageNum;
@@ -257,18 +278,25 @@ function Index() {
                                         );
                                     })}
 
-                                    <Pagination.Link
-                                        onClick={() => handlePageChange(currentPage + 1)}
-                                        disabled={currentPage === totalPages}
-                                    >
-                                        <Lucide icon="ChevronRight" className="w-4 h-4" />
-                                    </Pagination.Link>
-                                    <Pagination.Link
-                                        onClick={() => handlePageChange(totalPages)}
-                                        disabled={currentPage === totalPages}
-                                    >
-                                        <Lucide icon="ChevronsRight" className="w-4 h-4" />
-                                    </Pagination.Link>
+                                    {currentPage === totalPages ? (
+                                        <Pagination.Link className="opacity-50 cursor-not-allowed">
+                                            <Lucide icon="ChevronRight" className="w-4 h-4" />
+                                        </Pagination.Link>
+                                    ) : (
+                                        <Pagination.Link onClick={() => handlePageChange(currentPage + 1)}>
+                                            <Lucide icon="ChevronRight" className="w-4 h-4" />
+                                        </Pagination.Link>
+                                    )}
+                                    
+                                    {currentPage === totalPages ? (
+                                        <Pagination.Link className="opacity-50 cursor-not-allowed">
+                                            <Lucide icon="ChevronsRight" className="w-4 h-4" />
+                                        </Pagination.Link>
+                                    ) : (
+                                        <Pagination.Link onClick={() => handlePageChange(totalPages)}>
+                                            <Lucide icon="ChevronsRight" className="w-4 h-4" />
+                                        </Pagination.Link>
+                                    )}
                                 </Pagination>
                                 <FormSelect 
                                     className="sm:w-20 rounded-[0.5rem] shadow-none"

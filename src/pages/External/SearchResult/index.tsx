@@ -10,6 +10,16 @@ import { formatCurrency } from "@/utils/helper";
 import Table from "@/components/Base/Table";
 import LoadingIcon from '@/components/Base/LoadingIcon';
 import type { Vehicle } from '@/types/entities';
+import _ from "lodash";
+
+
+// INTERFAZ AÑADIDA PARA CORREGIR EL ERROR DE TYPESCRIPT
+interface Vehicle {
+    image: string;
+    name: string;
+    price: number;
+    passengers: number;
+}
 
 export interface FilterState {
     priceRanges: string[];

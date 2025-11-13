@@ -21,7 +21,7 @@
     "useful-links-title": "Useful Links",
     "useful-links": {
       "home": "Home",
-      "vehicles": "Vehicles", 
+      "vehicles": "Vehicles",
       "services": "Services",
       "about-us": "About Us",
       "contact": "Contact"
@@ -62,5 +62,14 @@
     "vehicle-security": "Offer your vehicle 100% safely through RENTRAVEL. Rent your recreational vehicle to verified drivers.",
     "vehicle-income-description": "Turn your Recreational Vehicle into a source of extra income with RENTRAVEL. Offer your vehicle safely and reliably to verified drivers, and maximize its potential without worries. Your vehicle rents easily, safely and profitably!",
     "early-access": "Create your account to get early access to our experience. We will send you an email when we launch the full service."
+  },
+  "vehicle-rental-history": {
+    "client-name": "Client Name",
+    "status": "Status",
+    "rental-date": "Rental Date",
+    "return-date": "Return Date",
+    "action": "Action",
+    "times-rented": "Times",
+    "vehicle-rented": "Vehicle Rented"
   }
 }

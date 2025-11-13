@@ -9,6 +9,7 @@ import { formatCurrency } from "@/utils/helper";
 import Table from "@/components/Base/Table";
 import _ from "lodash";
 
+
 // INTERFAZ AÑADIDA PARA CORREGIR EL ERROR DE TYPESCRIPT
 interface Vehicle {
     image: string;

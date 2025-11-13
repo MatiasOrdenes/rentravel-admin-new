@@ -66,5 +66,14 @@
     "vehicle-security": "Ofrece tu vehículo de forma 100% segura a través de RENTRAVEL. Arrienda tu vehículo recreativo a conductores verificados.",
     "vehicle-income-description": "Convierte tu Vehículo Recreativo en una fuente de ingresos extras con RENTRAVEL. Ofrece tu vehículo de forma segura y confiable a conductores verificados, y maximiza su potencial sin preocupaciones. ¡Tu vehículo se arrienda de manera fácil, segura y rentable!",
     "early-access": "Crea tu cuenta para tener acceso anticipado a nuestra experiencia. Te enviaremos un correo cuando lancemos el servicio completo."
+  },
+  "vehicle-rental-history": {
+    "client-name": "Nombre de Cliente",
+    "status": "Status", 
+    "rental-date": "Día Arrendado",
+    "return-date": "Día Devuelto",
+    "action": "Action",
+    "times-rented": "Veces",
+    "vehicle-rented": "Vehiculo Rentado"
   }
 }

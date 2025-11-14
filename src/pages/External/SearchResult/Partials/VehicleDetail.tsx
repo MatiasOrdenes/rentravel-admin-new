@@ -1,6 +1,4 @@
-import React from "react";
 import Lucide from "@/components/Base/Lucide";
-import users from "@/fakers/users";
 import projectDetails from "@/fakers/project-details";
 import vehicles from "@/fakers/vehicles";
 
@@ -9,12 +7,12 @@ const VehicleDetails = () => {
   const project = projectDetails.fakeProjectDetails()[0];
 
   return (
-    <div className="flex flex-col p-2">
+    <div className="flex flex-col">
       {/* Encabezado */}
       <div className="flex flex-col gap-8">
         {/* Personal Data */}
         <div>
-          <div className="text-xs uppercase text-slate-500">
+          <div className="text-xs uppercase text-slate-500 text-left">
             Vehicle Data
           </div>
           <div className="mt-3.5">
@@ -42,7 +40,7 @@ const VehicleDetails = () => {
 
         {/* Contacts */}
         <div>
-          <div className="text-xs uppercase text-slate-500">Additional</div>
+          <div className="text-xs uppercase text-slate-500 text-left">Additional</div>
           <div className="mt-3.5">
             <div className="flex items-center">
               <Lucide icon="Clipboard" className="w-4 h-4 mr-2 stroke-[1.3] text-slate-500" />
@@ -59,7 +57,7 @@ const VehicleDetails = () => {
               Calificación:
               <a
                 href={`tel:${vehicle.rating}`}
-                className="ml-1 text-primary whitespace-nowrap underline decoration-dotted decoration-primary/30 underline-offset-[3px]"
+                className="ml-1 text-primary whitespace-nowrap underline decoration-dotted decoration-primary/30 underline-offset-[3px] "
               >
                 {vehicle.rating}
               </a>
@@ -69,7 +67,7 @@ const VehicleDetails = () => {
 
         {/* Estadisticas del Vehiculo */}
         <div>
-          <div className="text-xs uppercase text-slate-500">Statistics</div>
+          <div className="text-xs uppercase text-slate-500 text-left">Statistics</div>
           <div className="mt-3.5">
             <div className="flex items-center mt-3">
               <Lucide icon="Clock" className="w-4 h-4 mr-2 stroke-[1.3] text-slate-500" />

@@ -5,8 +5,9 @@ import VehicleDetail from "@/pages/External/SearchResult/Partials/VehicleDetail"
 import DateSelector from "@/components/Common/Form/DateSelector";
 import VehicleExtraItem from "@/pages/External/Components/VehicleExtraItem";
 import "@/assets/css/vendors/simplebar.css";  // CSS de SimpleBar
-import SimpleBar from "simplebar";           // La librería SimpleBar
-import { useEffect, createRef, useState } from "react";  // Agregar createRef si no lo tienes
+         // La librería SimpleBar
+import { useState } from "react";
+import NiceScroll from "@/components/NiceScroll";  // Agregar createRef si no lo tienes
 
 
 function MyTestingTable() {
@@ -63,12 +64,6 @@ function MyTestingTable() {
 
     const subtotal = garantia + precioNeto;
     const totalNights = getDaysDifference(startDate, endDate);
-    const scrollableRef = createRef<HTMLDivElement>();
-    useEffect(() => {
-        if (scrollableRef.current) {
-            new SimpleBar(scrollableRef.current);
-        }
-    }, [staticBackdropModalPreview]); // Se ejecuta cuando el modal se abre/cierra    
 
     return (
         <div>
@@ -89,28 +84,32 @@ function MyTestingTable() {
                 open={staticBackdropModalPreview}
                 onClose={() => setStaticBackdropModalPreview(false)}
             >
-                <Dialog.Panel className="max-h-[85vh] overflow-y-auto flex flex-col scrollable ">
+                <Dialog.Panel  className="flex flex-col  ">
                     <Dialog.Title className="text-lg font-semibold">
                         Solicitud de Vehículo
                     </Dialog.Title>
                     {/* Contenido del modal */}
-                    <div className="flex-1 ">
-                        <div className="py-2 px-4 text-center">
+                    <NiceScroll
+                        className={"flex-1 max-h-[60vh] overflow-y-auto px-6"}
+                        direction={"vertical"}
+                        updateTracker={staticBackdropModalPreview}
+                    >
+                        <div className="py-2 text-center">
                             <VehicleDetail />
                         </div>
 
-                        <div className="grid grid-cols-12">
-                            <div className="col-span-12 md:col-span-6 p-2 py-2 px-6">
+                        <div className="grid grid-cols-12 gap-3 mt-2">
+                            <div className="col-span-12 md:col-span-6  py-2">
                                 <DateSelector label="Fecha de Inicio" value={startDate} onChange={setStartDate} />
                             </div>
-                            <div className="col-span-12 md:col-span-6 p-2 py-2 px-6">
+                            <div className="col-span-12 md:col-span-6 py-2">
                                 <DateSelector label="Fecha de Fin" value={endDate} onChange={setEndDate} />
                             </div>
                         </div>
 
-                        <div className="text-center mt-4 mb-4">
+                        <div className="mt-4 mb-4">
                             {totalNights > 0 ? (
-                                <p className="text-slate-700 dark:text-slate-300 font-medium px-4">
+                                <p className="text-slate-700 dark:text-slate-300 font-medium ">
                                     El precio es por noche, según las fechas seleccionadas tienes :{" "}
                                     <span className="font-semibold text-primary">
                                         {totalNights} {totalNights === 1 ? "noche" : "noches"}
@@ -123,43 +122,44 @@ function MyTestingTable() {
                             )}
                         </div>
 
-                        <div className="py-2 px-4 space-y-2 text-2xl text-slate-800 dark:text-slate-200">
-                            <div className="flex justify-between items-center">
+                        <div className="py-2 space-y-2 text-2xl text-slate-800 dark:text-slate-200">
+                            <div className="flex justify-between">
                                 <span>Garantía</span>
                                 <span>{formatCLP(garantia)}</span>
                             </div>
 
-                            <div className="flex justify-between items-center">
+                            <div className="flex justify-between">
                                 <span>Precio Neto</span>
                                 <span>{formatCLP(precioNeto)}</span>
                             </div>
 
-                            <div className="flex justify-between items-center font-semibold border-t pt-2 mt-2">
+                            <div className="flex justify-between font-semibold border-t pt-2 mt-2">
                                 <span>Sub Total</span>
                                 <span className="text-primary">{formatCLP(subtotal)}</span>
                             </div>
                         </div>
 
-                        <div className="font-medium text-lg py-2 px-4 text-left">
+                        <div className="font-medium text-lg py-2 text-left">
                             Desea agregar un articulo extra?
                         </div>
 
-                        <div className="p-4 text-center mb-4">
+                        <div className=" text-center mb-4 py-4">
                             <VehicleExtraItem variant="counter" />
                             <VehicleExtraItem variant="counter" />
                         </div>
-                    </div>
+                    </NiceScroll>
 
                     {/* Bloque fijo inferior */}
-                    <div className="sticky bottom-0 bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 py-2 px-4">
+                    <div className="sticky bottom-0  dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 py-2 px-4 ">
                         <div className="md:text-2xl text-xl text-slate-800 dark:text-slate-200 ">
-                            <div className="flex justify-between items-center">
-                                <div>Sub Total con Items</div>
-                                <div>{formatCLP(subtotal + 20000 + 20000)}</div>
-                            </div>
+
                             <div className="flex justify-between items-center">
                                 <div>IVA</div>
                                 <div>{formatCLP(30000)}</div>
+                            </div>
+                            <div className="flex justify-between items-center">
+                                <div>Sub Total con Items</div>
+                                <div>{formatCLP(subtotal + 20000 + 20000)}</div>
                             </div>
                         </div>
 

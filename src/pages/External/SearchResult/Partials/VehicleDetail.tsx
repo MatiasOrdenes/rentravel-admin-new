@@ -7,7 +7,7 @@ const VehicleDetails = () => {
   const project = projectDetails.fakeProjectDetails()[0];
 
   return (
-    <div className="flex flex-col p-2">
+    <div className="flex flex-col">
       {/* Encabezado */}
       <div className="flex flex-col gap-8">
         {/* Personal Data */}

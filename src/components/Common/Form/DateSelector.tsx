@@ -45,9 +45,9 @@ function DateSelector({
         <Litepicker
           id={label}
           value={value}
-          onChange={() => onChange}
+          onChange={(e: { target: { value: string } }) => onChange(e.target.value)}
           options={finalOptions}
-          className="pl-12" // Padding a la izquierda para que no se solape con el ícono
+          className="pl-12"
         />
       </div>
     </div>

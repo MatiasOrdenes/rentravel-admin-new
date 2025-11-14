@@ -31,6 +31,8 @@ import VehiclesList from "@/pages/User/Profile/Vehicles";
 import Profile from "@/pages/User/Profile/layout";
 import MyRequestPage from "@/pages/User/Profile/Requests";
 import UserBackground from "@/pages/User/Profile/Background";
+import MyTestingTable from "@/pages/External/Request/VehicleRequest";
+
 
 function Router() {
   const routes = [
@@ -86,6 +88,10 @@ function Router() {
             {
               path: "my-requests",
               element: <MyRequestPage />
+            },
+            {
+              path: "test-view",
+              element: <MyTestingTable/>
             }
             
           ]

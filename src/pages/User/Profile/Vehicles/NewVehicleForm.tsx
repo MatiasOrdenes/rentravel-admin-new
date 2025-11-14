@@ -51,6 +51,7 @@ function NewVehicleForm({showModal, setShowModal, vehicle} : NewVehicleFormProps
                     registerNumber: vehicle.registerNumber,
                     cityId: vehicle.cityId || undefined,
                     basePrice: vehicle.basePrice || undefined,
+                    seats: vehicle.seats || undefined,
                     isActive: vehicle.isActive,
                 });
             } else {
@@ -61,6 +62,7 @@ function NewVehicleForm({showModal, setShowModal, vehicle} : NewVehicleFormProps
                     registerNumber: '',
                     cityId: undefined,
                     basePrice: undefined,
+                    seats: undefined,
                     isActive: true,
                 });
             }
@@ -297,6 +299,25 @@ function NewVehicleForm({showModal, setShowModal, vehicle} : NewVehicleFormProps
                                 )}
                                 <FormHelp>
                                     Precio diario de arriendo en pesos chilenos
+                                </FormHelp>
+                            </div>
+
+                            <div className="mt-3">
+                                <FormLabel htmlFor="vehicle-seats">Cantidad de Asientos</FormLabel>
+                                <FormInput 
+                                    {...register('seats', { valueAsNumber: true })}
+                                    id="vehicle-seats" 
+                                    type="number" 
+                                    placeholder="4"
+                                    min="1"
+                                    max="50"
+                                    className={errors.seats ? 'border-red-500' : ''}
+                                />
+                                {errors.seats && (
+                                    <div className="text-red-500 text-sm mt-1">{errors.seats.message}</div>
+                                )}
+                                <FormHelp>
+                                    Número de pasajeros que puede transportar el vehículo
                                 </FormHelp>
                             </div>
 

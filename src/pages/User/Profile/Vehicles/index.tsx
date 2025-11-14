@@ -187,6 +187,7 @@ function VehiclesList() {
                                             <Table.Th className="w-5 py-4  font-medium  bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">Tipo</Table.Th>
                                             <Table.Th className="w-5 py-4  font-medium  bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">Ciudad</Table.Th>
                                             <Table.Th className="w-5 py-4  font-medium  bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">Precio Base</Table.Th>
+                                            <Table.Th className="w-5 py-4  font-medium  bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">Asientos</Table.Th>
                                             <Table.Th className="w-5 py-4  font-medium  bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">Estado</Table.Th>
                                             <Table.Th className="w-5 py-4  font-medium  bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">Documentos</Table.Th>
                                             <Table.Th className="w-5 py-4  font-medium  bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">Opciones</Table.Th>
@@ -208,6 +209,14 @@ function VehiclesList() {
                                                             maximumFractionDigits: 0
                                                         }).format(vehicle.basePrice)
                                                         : '-'}
+                                                </Table.Td>
+                                                <Table.Td className="py-4 border-dashed dark:bg-darkmode-600 text-center">
+                                                    {vehicle.seats ? (
+                                                        <div className="flex items-center justify-center gap-1">
+                                                            <Lucide icon="Users" className="w-4 h-4 text-slate-500" />
+                                                            <span>{vehicle.seats}</span>
+                                                        </div>
+                                                    ) : '-'}
                                                 </Table.Td>
                                                 <Table.Td className="py-4 border-dashed dark:bg-darkmode-600">
                                                     <span className={`px-2 py-1 rounded-full text-xs font-medium ${vehicle.isActive

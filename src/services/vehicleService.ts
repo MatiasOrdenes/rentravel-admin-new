@@ -1,7 +1,53 @@
 import api from '@/utils/axios';
-import type { Vehicle, VehicleImage, VehicleSchedule, VehicleDocument } from '@/types/entities';
+import type { Vehicle, VehicleImage, VehicleSchedule, VehicleDocument, VehicleType } from '@/types/entities';
 
 const API_BASE = '/admin/vehicles';
+
+// ========== VEHICLE TYPES (PUBLIC) ==========
+
+export const getVehicleTypes = async (): Promise<VehicleType[]> => {
+    const response = await api.get('/admin/vehicle-types/all');
+    return response.data;
+};
+
+// ========== VEHICLE SEARCH (PUBLIC) ==========
+
+export interface SearchVehiclesParams {
+    cityId: number;
+    startDate: string;
+    endDate: string;
+    vehicleTypeId?: number;
+    priceMin?: number;
+    priceMax?: number;
+    page?: number;
+    perPage?: number;
+    sortBy?: string;
+}
+
+export interface SearchVehiclesResult {
+    items: Vehicle[];
+    total: number;
+    page: number;
+    perPage: number;
+    totalPages: number;
+}
+
+export const searchVehicles = async (params: SearchVehiclesParams): Promise<SearchVehiclesResult> => {
+    const queryParams = new URLSearchParams();
+    queryParams.append('cityId', params.cityId.toString());
+    queryParams.append('startDate', params.startDate);
+    queryParams.append('endDate', params.endDate);
+    
+    if (params.vehicleTypeId) queryParams.append('vehicleTypeId', params.vehicleTypeId.toString());
+    if (params.priceMin !== undefined) queryParams.append('priceMin', params.priceMin.toString());
+    if (params.priceMax !== undefined) queryParams.append('priceMax', params.priceMax.toString());
+    if (params.page) queryParams.append('page', params.page.toString());
+    if (params.perPage) queryParams.append('perPage', params.perPage.toString());
+    if (params.sortBy) queryParams.append('sortBy', params.sortBy);
+
+    const response = await api.get(`/search/vehicles?${queryParams}`);
+    return response.data;
+};
 
 // ========== VEHICLE CRUD ==========
 
@@ -30,6 +76,7 @@ export const createVehicle = async (data: {
     registerNumber: string;
     cityId?: number;
     basePrice?: number;
+    seats?: number;
     isActive?: boolean;
 }): Promise<Vehicle> => {
     const response = await api.post(API_BASE, data);
@@ -42,6 +89,7 @@ export const updateVehicle = async (id: number, data: {
     registerNumber?: string;
     cityId?: number;
     basePrice?: number;
+    seats?: number;
     isActive?: boolean;
 }): Promise<Vehicle> => {
     const response = await api.put(`${API_BASE}/${id}`, data);

@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import FormLabel from "@/components/Base/Form/FormLabel";
 import FormCheck from "@/components/Base/Form/FormCheck";
 import Lucide from "@/components/Base/Lucide";
+import { getVehicleTypes } from "@/services/vehicleService";
+import type { VehicleType } from "@/types/entities";
 
 interface FilterState {
   priceRanges: string[];
@@ -20,6 +22,23 @@ function SearchFilters({ onFiltersChange, className = "" }: SearchFiltersProps) 
     vehicleTypes: [],
   });
 
+  const [vehicleTypes, setVehicleTypes] = useState<VehicleType[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadVehicleTypes = async () => {
+      try {
+        const types = await getVehicleTypes();
+        setVehicleTypes(types);
+      } catch (error) {
+        console.error('Error al cargar tipos de vehículos:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadVehicleTypes();
+  }, []);
+
   const priceOptions = [
     { id: "10k-20k", label: "$10,000 - $20,000" },
     { id: "20k-30k", label: "$20,000 - $30,000" },
@@ -27,11 +46,13 @@ function SearchFilters({ onFiltersChange, className = "" }: SearchFiltersProps) 
     { id: "40k+", label: "$40,000+" },
   ];
 
-  const vehicleTypeOptions = [
-    { id: "rv", label: "RV / Motorhome", icon: "Truck" as const },
-    { id: "roof-tent", label: "Roof Tent", icon: "Mountain" as const },
-    { id: "trailer", label: "Trailer", icon: "Car" as const },
-  ];
+  // Mapeo de iconos según el nombre del tipo
+  const getIconForType = (name: string): "Truck" | "Mountain" | "Car" | "Caravan" => {
+    if (name.includes("Motorhome")) return "Truck";
+    if (name.includes("Carpa")) return "Mountain";
+    if (name.includes("Casa")) return "Caravan";
+    return "Car";
+  };
 
   const handlePriceChange = (priceId: string, checked: boolean) => {
     const newPriceRanges = checked
@@ -104,22 +125,26 @@ function SearchFilters({ onFiltersChange, className = "" }: SearchFiltersProps) 
         <FormLabel className="text-base font-medium text-slate-600 mb-4 block">
           Tipo de Vehículo
         </FormLabel>
-        <div className="space-y-3">
-          {vehicleTypeOptions.map((option) => (
-            <FormCheck key={option.id}>
-              <FormCheck.Input
-                id={`vehicle-${option.id}`}
-                type="checkbox"
-                checked={filters.vehicleTypes.includes(option.id)}
-                onChange={(e) => handleVehicleTypeChange(option.id, e.target.checked)}
-              />
-              <FormCheck.Label htmlFor={`vehicle-${option.id}`} className="text-slate-700 flex items-center">
-                <Lucide icon={option.icon} className="w-4 h-4 mr-2" />
-                {option.label}
-              </FormCheck.Label>
-            </FormCheck>
-          ))}
-        </div>
+        {loading ? (
+          <div className="text-sm text-slate-400">Cargando tipos...</div>
+        ) : (
+          <div className="space-y-3">
+            {vehicleTypes.map((type) => (
+              <FormCheck key={type.id}>
+                <FormCheck.Input
+                  id={`vehicle-${type.id}`}
+                  type="checkbox"
+                  checked={filters.vehicleTypes.includes(type.id.toString())}
+                  onChange={(e) => handleVehicleTypeChange(type.id.toString(), e.target.checked)}
+                />
+                <FormCheck.Label htmlFor={`vehicle-${type.id}`} className="text-slate-700 flex items-center">
+                  <Lucide icon={getIconForType(type.name)} className="w-4 h-4 mr-2" />
+                  {type.name}
+                </FormCheck.Label>
+              </FormCheck>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Indicador de filtros activos */}

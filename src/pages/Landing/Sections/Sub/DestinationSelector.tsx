@@ -1,24 +1,19 @@
-import { useState } from 'react';
-import TomSelect from '@/components/Base/TomSelect';
+import { useState, useEffect } from 'react';
 import Button from '@/components/Base/Button';
 import Lucide from '@/components/Base/Lucide';
-import { FormLabel } from '@/components/Base/Form';
-import DateSelector from '@/components/Common/Form/DateSelector'; // <-- Nuestro nuevo componente
+import { FormLabel, FormSelect } from '@/components/Base/Form';
+import DateSelector from '@/components/Common/Form/DateSelector';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { getCities } from '@/services/commonService';
+import type { City } from '@/types/entities';
 
 function DestinationSelector() {
   const { t } = useTranslation('external');
   const navigate = useNavigate();
 
-  // Función para manejar la búsqueda
-  const handleSearch = () => {
-    navigate('/search-results', {
-      state: { city, startDate, endDate }
-    });
-  };
-  // Estados para controlar los valores del formulario
-  const [city, setCity] = useState('');
+  const [cities, setCities] = useState<City[]>([]);
+  const [cityId, setCityId] = useState('');
   const [startDate, setStartDate] = useState<string>(
     new Date().toLocaleDateString('es-ES', {
       day: '2-digit',
@@ -34,6 +29,40 @@ function DestinationSelector() {
     })
   );
 
+  useEffect(() => {
+    loadCities();
+  }, []);
+
+  const loadCities = async () => {
+    try {
+      const citiesData = await getCities();
+      setCities(Array.isArray(citiesData) ? citiesData : []);
+    } catch (error) {
+      console.error('Error al cargar ciudades:', error);
+    }
+  };
+
+  // Convertir fecha DD/MM/YYYY a YYYY-MM-DD
+  const formatDateForApi = (dateStr: string): string => {
+    const [day, month, year] = dateStr.split('/');
+    return `${year}-${month}-${day}`;
+  };
+
+  const handleSearch = () => {
+    if (!cityId) {
+      alert('Por favor selecciona una ciudad');
+      return;
+    }
+
+    const params = new URLSearchParams({
+      cityId: cityId,
+      startDate: formatDateForApi(startDate),
+      endDate: formatDateForApi(endDate)
+    });
+
+    navigate(`/search-results?${params.toString()}`);
+  };
+
 
   return (
     // 1. La "caja invisible" con borde rojo para ver los márgenes
@@ -46,21 +75,21 @@ function DestinationSelector() {
           {/* Selector de Ciudad */}
           <div className="col-span-12 md:col-span-3">
             <FormLabel htmlFor="city-select">{t("hero-section.city-label")}</FormLabel>
-            <TomSelect
+            <FormSelect
               id="city-select"
-              value={city}
-              onChange={() => setCity}
-              options={{
-                placeholder: 'Selecciona una ciudad',
-              }}
+              value={cityId}
+              onChange={(e) => setCityId(e.target.value)}
               className="w-full mt-2"
             >
-              <option value="santiago">Santiago</option>
-              <option value="valparaiso">Valparaíso</option>
-              <option value="concepcion">Concepción</option>
-              <option value="la_serena">La Serena</option>
-            </TomSelect>
+              <option value="">Selecciona una ciudad</option>
+              {cities.map(city => (
+                <option key={city.id} value={city.id.toString()}>
+                  {city.name}
+                </option>
+              ))}
+            </FormSelect>
           </div>
+
           <div className="col-span-12 md:col-span-3 ">
             {/* Fecha de Inicio (usando nuestro componente reutilizable) */}
             <DateSelector

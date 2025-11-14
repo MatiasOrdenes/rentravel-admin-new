@@ -77,6 +77,7 @@ export interface Vehicle {
     nombre: string;
     registerNumber: string;
     basePrice?: number;
+    seats?: number;
     isActive: boolean;
     createdAt: string;
     updatedAt: string;

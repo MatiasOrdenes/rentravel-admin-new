@@ -9,6 +9,7 @@ export type VehicleFormData = {
     registerNumber: string;
     cityId?: number | null;
     basePrice?: number | null;
+    seats?: number | null;
     isActive: boolean;
 };
 
@@ -48,6 +49,14 @@ const vehicleSchema = yup.object({
         .transform((value) => (isNaN(value) ? undefined : value))
         .nullable(),
     
+    seats: yup
+        .number()
+        .optional()
+        .min(1, 'Debe haber al menos 1 asiento')
+        .max(50, 'No puede exceder 50 asientos')
+        .transform((value) => (isNaN(value) ? undefined : value))
+        .nullable(),
+    
     isActive: yup
         .boolean()
         .default(true)
@@ -60,6 +69,7 @@ export const useVehicleForm = (vehicle?: Vehicle | null) => {
         registerNumber: vehicle?.registerNumber || '',
         cityId: vehicle?.cityId || undefined,
         basePrice: vehicle?.basePrice || undefined,
+        seats: vehicle?.seats || undefined,
         isActive: vehicle?.isActive ?? true,
     };
 

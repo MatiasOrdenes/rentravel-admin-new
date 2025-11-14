@@ -35,6 +35,11 @@ function DateSelector({
   // 2. Combinamos las opciones por defecto con cualquier opción personalizada que se pase
   const finalOptions = { ...defaultOptions, ...options };
 
+  // 3. Handler para convertir el evento del Litepicker al formato esperado
+  const handleDateChange = (e: { target: { value: string } }) => {
+    onChange(e.target.value);
+  };
+
   return (
     <div className={className}>
       <FormLabel htmlFor={label}>{label}</FormLabel>

@@ -6,5 +6,8 @@
   "create" : "Crear",
   "edit" : "Modificar",
   "cancel" : "Cerrar",
-  "save" : "Guardar"
+  "save" : "Guardar",
+  "requests": {
+    "title": "Mis Solicitudes"
+  }
 }

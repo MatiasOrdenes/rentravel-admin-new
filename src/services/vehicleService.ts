@@ -76,6 +76,7 @@ export const createVehicle = async (data: {
     registerNumber: string;
     cityId?: number;
     basePrice?: number;
+    seats?: number;
     isActive?: boolean;
 }): Promise<Vehicle> => {
     const response = await api.post(API_BASE, data);
@@ -88,6 +89,7 @@ export const updateVehicle = async (id: number, data: {
     registerNumber?: string;
     cityId?: number;
     basePrice?: number;
+    seats?: number;
     isActive?: boolean;
 }): Promise<Vehicle> => {
     const response = await api.put(`${API_BASE}/${id}`, data);

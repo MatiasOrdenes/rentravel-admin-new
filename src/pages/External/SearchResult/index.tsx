@@ -219,7 +219,12 @@ function Index() {
                                                 </Table.Td>
                                                 <Table.Td className="py-4 text-center border-dashed dark:bg-darkmode-600">
                                                     <div className="whitespace-nowrap">
-                                                        {vehicle.passengers || '-'}
+                                                        {vehicle.seats ? (
+                                                            <div className="flex items-center justify-center gap-1">
+                                                                <Lucide icon="Users" className="w-4 h-4 text-slate-500" />
+                                                                <span>{vehicle.seats}</span>
+                                                            </div>
+                                                        ) : '-'}
                                                     </div>
                                                 </Table.Td>
                                                 <Table.Td className="py-4 text-center border-dashed dark:bg-darkmode-600">

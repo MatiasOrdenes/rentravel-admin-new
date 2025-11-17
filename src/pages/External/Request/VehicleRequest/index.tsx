@@ -1,21 +1,25 @@
 import Button from "@/components/Base/Button";
-import { Dialog } from "@/components/Base/Headless";
-import Lucide from "@/components/Lucide";
+import {Dialog} from "@/components/Base/Headless";
 import VehicleDetail from "@/pages/External/SearchResult/Partials/VehicleDetail";
 import DateSelector from "@/components/Common/Form/DateSelector";
 import VehicleExtraItem from "@/pages/External/Components/VehicleExtraItem";
 import "@/assets/css/vendors/simplebar.css";  // CSS de SimpleBar
-         // La librería SimpleBar
-import { useState } from "react";
+// La librería SimpleBa
+import {useState} from "react";
 import NiceScroll from "@/components/NiceScroll";  // Agregar createRef si no lo tienes
 
+import SuccessModal from "@/pages/External/Request/Partials/SuccessModal"
+import WarningModal from "@/pages/External/Request/Partials/WarningModal"
 
-function MyTestingTable() {
-    const [staticBackdropModalPreview, setStaticBackdropModalPreview] = useState(false);
+type VehicleRequestProps = {
+    show : boolean,
+    setShow: (newState : boolean) => void;
+}
 
-    // 🔹 NUEVOS ESTADOS
-    const [successModalPreview, setSuccessModalPreview] = useState(false);
-    const [warningModalPreview, setWarningModalPreview] = useState(false);
+function VehicleRequest({show, setShow} : VehicleRequestProps) {
+
+    const [showSuccess, setShowSuccess] = useState(false);
+    const [showWarning, setShowWarning] = useState(false);
 
     // Fechas
     const [startDate, setStartDate] = useState<string>(
@@ -66,44 +70,32 @@ function MyTestingTable() {
     const totalNights = getDaysDifference(startDate, endDate);
 
     return (
-        <div>
-            {/* Botón para abrir el modal principal */}
-            <div className="text-center">
-                <Button
-                    variant="primary"
-                    onClick={() => setStaticBackdropModalPreview(true)}
-                >
-                    Show Modal
-                </Button>
-            </div>
-
-            {/* Modal principal */}
+        <>
             <Dialog
                 staticBackdrop
                 size="lg"
-                open={staticBackdropModalPreview}
-                onClose={() => setStaticBackdropModalPreview(false)}
+                open={show}
+                onClose={() => setShow(false)}
             >
-                <Dialog.Panel  className="flex flex-col  ">
+                <Dialog.Panel className="flex flex-col  ">
                     <Dialog.Title className="text-lg font-semibold">
                         Solicitud de Vehículo
                     </Dialog.Title>
                     {/* Contenido del modal */}
                     <NiceScroll
                         className={"flex-1 max-h-[60vh] overflow-y-auto px-6"}
-                        direction={"vertical"}
-                        updateTracker={staticBackdropModalPreview}
+                        updateTracker={show}
                     >
                         <div className="py-2 text-center">
-                            <VehicleDetail />
+                            <VehicleDetail/>
                         </div>
 
                         <div className="grid grid-cols-12 gap-3 mt-2">
                             <div className="col-span-12 md:col-span-6  py-2">
-                                <DateSelector label="Fecha de Inicio" value={startDate} onChange={setStartDate} />
+                                <DateSelector label="Fecha de Inicio" value={startDate} onChange={setStartDate}/>
                             </div>
                             <div className="col-span-12 md:col-span-6 py-2">
-                                <DateSelector label="Fecha de Fin" value={endDate} onChange={setEndDate} />
+                                <DateSelector label="Fecha de Fin" value={endDate} onChange={setEndDate}/>
                             </div>
                         </div>
 
@@ -144,13 +136,14 @@ function MyTestingTable() {
                         </div>
 
                         <div className=" text-center mb-4 py-4">
-                            <VehicleExtraItem variant="counter" />
-                            <VehicleExtraItem variant="counter" />
+                            <VehicleExtraItem variant="counter"/>
+                            <VehicleExtraItem variant="counter"/>
                         </div>
                     </NiceScroll>
 
                     {/* Bloque fijo inferior */}
-                    <div className="sticky bottom-0  dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 py-2 px-4 ">
+                    <div
+                        className="sticky bottom-0  dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 py-2 px-4 ">
                         <div className="md:text-2xl text-xl text-slate-800 dark:text-slate-200 ">
 
                             <div className="flex justify-between items-center">
@@ -170,8 +163,8 @@ function MyTestingTable() {
                                 variant="secondary"
                                 className="w-24"
                                 onClick={() => {
-                                    setStaticBackdropModalPreview(false);
-                                    setWarningModalPreview(true);
+                                    setShow(false);
+                                    setShowWarning(true);
                                 }}
                             >
                                 Cancelar
@@ -182,8 +175,8 @@ function MyTestingTable() {
                                 variant="primary"
                                 className="w-40"
                                 onClick={() => {
-                                    setStaticBackdropModalPreview(false);
-                                    setSuccessModalPreview(true);
+                                    setShow(false);
+                                    setShowSuccess(true);
                                 }}
                             >
                                 Realizar Solicitud
@@ -192,80 +185,10 @@ function MyTestingTable() {
                     </div>
                 </Dialog.Panel>
             </Dialog>
-
-            {/* MODAL SUCCESS (idéntico al tuyo, solo agregado) */}
-            <Dialog
-                open={successModalPreview}
-                onClose={() => setSuccessModalPreview(false)}
-            >
-                <Dialog.Panel>
-                    <div className="p-5 text-center">
-                        <Lucide
-                            icon="CircleCheck"
-                            className="w-16 h-16 mx-auto mt-3 text-success"
-                        />
-                        <div className="mt-5 text-3xl">Solicitud enviada</div>
-                        <div className="mt-2 text-slate-500">
-                            Tu solicitud ha sido enviada correctamente.
-                        </div>
-                    </div>
-
-                    <div className="px-5 pb-8 text-center">
-                        <Button
-                            type="button"
-                            variant="primary"
-                            onClick={() => setSuccessModalPreview(false)}
-                            className="w-24"
-                        >
-                            Ok
-                        </Button>
-                    </div>
-
-                    <div className="p-5 text-center border-t border-slate-200/60 dark:border-darkmode-400">
-                        <a href="#" className="text-primary">
-                            ¿Por qué veo este mensaje?
-                        </a>
-                    </div>
-                </Dialog.Panel>
-            </Dialog>
-
-            {/* MODAL WARNING (idéntico al de ejemplo) */}
-            <Dialog
-                open={warningModalPreview}
-                onClose={() => setWarningModalPreview(false)}
-            >
-                <Dialog.Panel className="text-center">
-                    <div className="p-5 ">
-                        <Lucide
-                            icon="CircleX"
-                            className="w-16 h-16 mx-auto mt-3 text-warning"
-                        />
-                        <div className="mt-5 text-3xl">Oops...</div>
-                        <div className="mt-2 text-slate-500">
-                            Algo salió mal.
-                        </div>
-                    </div>
-
-                    <div className="px-5 pb-8 item-right">
-                        <Button
-                            type="button"
-                            variant="primary"
-                            onClick={() => setWarningModalPreview(false)}
-                            className="w-24"
-                        >
-                            Ok
-                        </Button>
-                    </div>
-
-                    <div className="p-5 text-center border-t border-slate-200/60 dark:border-darkmode-400">
-                        <a href="#" className="text-primary">
-                            Why do I have this issue?
-                        </a>
-                    </div>
-                </Dialog.Panel>
-            </Dialog>
-        </div>
+            <SuccessModal show={showSuccess} setShow={setShowSuccess}/>
+            <WarningModal show={showWarning} setShow={setShowWarning}/>
+        </>
     );
 }
 
-export default MyTestingTable;
+export default VehicleRequest;

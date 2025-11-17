@@ -6,7 +6,6 @@ type NiceScrollProps = {
     children: React.ReactNode;
     updateTracker : boolean,
     className?: string;
-
 }
 
 function NiceScroll({children, updateTracker, className} : NiceScrollProps) {

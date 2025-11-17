@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import Lucide from '@/components/Base/Lucide';
 import Button from '@/components/Base/Button';
-import NewVehicleForm from "@/pages/User/Profile/Vehicles/NewVehicleForm";
-import VehicleScheduleCalendar from "@/pages/User/Profile/Vehicles/VehicleScheduleCalendar";
+import NewVehicleForm from "@/pages/External/Profile/Vehicles/NewVehicleForm";
+import VehicleScheduleCalendar from "@/pages/External/Profile/Vehicles/VehicleScheduleCalendar";
 import Table from '@/components/Base/Table';
 import { getMyVehicles, deleteVehicle, getVehicleDocuments } from '@/services/vehicleService';
 import type { Vehicle, VehicleImage, VehicleDocument } from '@/types/entities';

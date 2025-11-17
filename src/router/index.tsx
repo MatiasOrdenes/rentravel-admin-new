@@ -27,12 +27,11 @@ import DocumentRequirementCrud from "@/pages/Administration/DocumentRequirement"
 import VehicleTypeCrud from "@/pages/Administration/VehicleType"
 import LandingPage from "@/pages/Landing"
 import Index from "@/pages/External/SearchResult";
-import VehiclesList from "@/pages/User/Profile/Vehicles";
-import Profile from "@/pages/User/Profile/layout";
-import MyRequestPage from "@/pages/User/Profile/Requests";
-import UserBackground from "@/pages/User/Profile/Background";
-import MyTestingTable from "@/pages/External/Request/VehicleRequest";
-
+import VehiclesList from "@/pages/External/Profile/Vehicles";
+import Profile from "@/pages/External/Profile/layout";
+import MyRequestPage from "@/pages/External/Request";
+import UserBackground from "@/pages/External/Profile/Background";
+import Sandbox from "@/pages/Sandbox";
 
 function Router() {
   const routes = [
@@ -43,6 +42,10 @@ function Router() {
         {
           path: "",
           element: <LandingPage />,
+        },
+        {
+          path: "sandbox",
+          element: <Sandbox />,
         },
         {
           element: <UnauthenticatedRoute is_external={true} />,
@@ -88,10 +91,6 @@ function Router() {
             {
               path: "my-requests",
               element: <MyRequestPage />
-            },
-            {
-              path: "test-view",
-              element: <MyTestingTable/>
             }
             
           ]

@@ -2,7 +2,6 @@ import { useState, Fragment } from "react";
 import { Dialog, Transition } from "@headlessui/react";
 import VehicleSlider from "@/pages/External/SearchResult/Partials/VehicleSlider";
 import VehicleDetails from "@/pages/External/SearchResult/Partials/VehicleDetail";
-import VehicleRentalHistory from "@/pages/External/SearchResult/Partials/VehicleRentalHistory";
 import VehicleRenterList from "@/pages/External/Components/VehicleExtraItem";
 
 const VehicleModal = () => {

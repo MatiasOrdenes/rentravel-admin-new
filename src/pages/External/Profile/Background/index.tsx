@@ -4,7 +4,7 @@ import { FormCheck } from "@/components/Base/Form";
 import Button from "@/components/Base/Button";
 import Lucide from "@/components/Base/Lucide";
 import { useState, useEffect } from "react";
-import { getProfile, updateProfile, getUserDocuments, getDocumentRequirements, uploadDocument, deleteDocument, type UserProfile, type UserDocument, type DocumentRequirement } from "@/services/userService";
+import { getProfile, updateProfile, getUserDocuments, getDocumentRequirements, uploadDocument, deleteDocument, type UserDocument, type DocumentRequirement } from "@/services/userService";
 import { getCountries, getRegionsByCountry, getCitiesByRegion, type Country, type Region } from "@/services/commonService";
 import type { City } from "@/types/entities";
 import LoadingIcon from "@/components/Base/LoadingIcon";

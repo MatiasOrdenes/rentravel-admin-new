@@ -45,46 +45,16 @@ const VehicleDetails = () => {
             <div className="flex items-center">
               <Lucide icon="Clipboard" className="w-4 h-4 mr-2 stroke-[1.3] text-slate-500" />
               Garantia:
-              <a
-                href={`mailto:${vehicle.price}`}
-                className="ml-1 text-primary whitespace-nowrap underline decoration-dotted decoration-primary/30 underline-offset-[3px]"
-              >
-                {vehicle.price}
-              </a>
+              <span className="ml-1 font-medium text-slate-800 dark:text-slate-200">
+                ${vehicle.price}
+              </span>
             </div>
             <div className="flex items-center mt-3">
               <Lucide icon="Calendar" className="w-4 h-4 mr-2 stroke-[1.3] text-slate-500" />
               Calificación:
-              <a
-                href={`tel:${vehicle.rating}`}
-                className="ml-1 text-primary whitespace-nowrap underline decoration-dotted decoration-primary/30 underline-offset-[3px] "
-              >
+              <span className="ml-1 font-medium text-slate-800 dark:text-slate-200">
                 {vehicle.rating}
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Estadisticas del Vehiculo */}
-        <div>
-          <div className="text-xs uppercase text-slate-500 text-left">Statistics</div>
-          <div className="mt-3.5">
-            <div className="flex items-center mt-3">
-              <Lucide icon="Clock" className="w-4 h-4 mr-2 stroke-[1.3] text-slate-500" />
-              Distance:
-              <div className="flex items-center text-xs font-medium rounded-md text-success bg-success/10 border border-success/10 px-1.5 py-px ml-1">
-                <span className="-mt-px">400km</span>
-              </div>
-            </div>
-            <div className="flex items-center mt-3">
-              <Lucide icon="Map" className="w-4 h-4 mr-2 stroke-[1.3] text-slate-500" />
-              Example del vehiculo
-              <a
-                href="#"
-                className="ml-1 underline decoration-dotted decoration-primary/30 underline-offset-[3px]"
-              >
-                {project.title}
-              </a>
+              </span>
             </div>
           </div>
         </div>

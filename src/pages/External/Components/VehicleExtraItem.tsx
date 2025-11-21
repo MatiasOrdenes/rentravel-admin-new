@@ -1,11 +1,28 @@
 import Lucide from "@/components/Lucide";
 import { FormCheck, FormInput, FormLabel } from "@/components/Base/Form";
+import { useState } from "react";
 
 type VehicleExtraItemProps = {
   variant?: "default" | "input" | "counter";
+  onQuantityChange?: (quantity: number) => void;
 };
 
-const VehicleExtraItem = ({ variant = "default" }: VehicleExtraItemProps) => {
+const VehicleExtraItem = ({ variant = "default", onQuantityChange }: VehicleExtraItemProps) => {
+  const [quantity, setQuantity] = useState(0);
+
+  const handleIncrease = () => {
+    const newQuantity = quantity + 1;
+    setQuantity(newQuantity);
+    onQuantityChange?.(newQuantity);
+  };
+
+  const handleDecrease = () => {
+    if (quantity > 0) {
+      const newQuantity = quantity - 1;
+      setQuantity(newQuantity);
+      onQuantityChange?.(newQuantity);
+    }
+  };
   return (
     <div className="">
       <div className="mb-2 md:pb-2 w-full">
@@ -60,11 +77,20 @@ const VehicleExtraItem = ({ variant = "default" }: VehicleExtraItemProps) => {
 
             {variant === "counter" && (
               <div className="flex items-center ml-4 border rounded-full bg-gray-100 px-2">
-                <button className="p-1">
+                <button 
+                  type="button"
+                  className="p-1 hover:bg-gray-200 rounded-full transition-colors"
+                  onClick={handleDecrease}
+                  disabled={quantity === 0}
+                >
                   <Lucide icon="Minus" className="w-3 h-3 text-slate-700" />
                 </button>
-                <span className="mx-2 text-sm font-medium text-slate-800">3</span>
-                <button className="p-1">
+                <span className="mx-2 text-sm font-medium text-slate-800 min-w-[20px] text-center">{quantity}</span>
+                <button 
+                  type="button"
+                  className="p-1 hover:bg-gray-200 rounded-full transition-colors"
+                  onClick={handleIncrease}
+                >
                   <Lucide icon="Plus" className="w-3 h-3 text-slate-700" />
                 </button>
               </div>

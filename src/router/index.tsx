@@ -25,6 +25,7 @@ import RegionCrud from "@/pages/Administration/Region"
 import CityCrud from "@/pages/Administration/City"
 import DocumentRequirementCrud from "@/pages/Administration/DocumentRequirement"
 import VehicleTypeCrud from "@/pages/Administration/VehicleType"
+import VehicleRequestCrud from "@/pages/Administration/VehicleRequest"
 import LandingPage from "@/pages/Landing"
 import Index from "@/pages/External/SearchResult";
 import VehiclesList from "@/pages/External/Profile/Vehicles";
@@ -141,6 +142,10 @@ function Router() {
                 {
                   path: "vehicle-type",
                   element: <VehicleTypeCrud />
+                },
+                {
+                  path: "vehicle-requests",
+                  element: <VehicleRequestCrud />
                 }
               ]
             }

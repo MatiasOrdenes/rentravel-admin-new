@@ -10,7 +10,8 @@
     "region" : "Region",
     "city" : "Ciudades",
     "document-requirement" : "Documentos Solicitables",
-    "vehicle-type" : "Tipos de vehiculo"
+    "vehicle-type" : "Tipos de vehiculo",
+    "vehicle-request" : "Solicitudes de Vehículos"
   },
   "user" : {
     "columns" : {
@@ -119,6 +120,24 @@
     "labels" : {
       "active" : "Activo",
       "inactive" : "Inactivo"
+    }
+  },
+  "vehicle-request" : {
+    "columns" : {
+      "id" : "#",
+      "user" : "Usuario",
+      "vehicle" : "Vehículo",
+      "startDate" : "Fecha Inicio",
+      "endDate" : "Fecha Fin",
+      "acceptWarranty" : "Garantía",
+      "approved" : "Estado",
+      "createdAt" : "Fecha Solicitud",
+      "approvedAt" : "Fecha Aprobación/Rechazo"
+    },
+    "labels" : {
+      "pending" : "Pendiente",
+      "approved" : "Aprobada",
+      "rejected" : "Rechazada"
     }
   }
 }

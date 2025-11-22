@@ -1,10 +1,20 @@
 import vehicleData from "@/fakers/vehicles";
-import Lucide from "@/components/Lucide"; // Corregido: import con llaves {}
-// Pequeño componente para renderizar las estrellas de puntuación
+import Lucide from "@/components/Lucide";
+import { useState } from "react";
+import VehicleRequest from "@/pages/External/Request/VehicleRequest";
 
-// Corregido: Un solo componente principal
+// Componente principal
 const VehicleTable = () => {
   const vehicles = vehicleData.fakeVehicles();
+  const [showRequestModal, setShowRequestModal] = useState(false);
+  const [selectedVehicle, setSelectedVehicle] = useState<any>(null);
+
+  const handleOpenRequestModal = (vehicle: any) => {
+    console.log('🚗 Abriendo modal para vehículo:', vehicle);
+    setSelectedVehicle(vehicle);
+    setShowRequestModal(true);
+    console.log('📋 Estado del modal:', showRequestModal);
+  };
 
   return (
     <div>
@@ -173,10 +183,14 @@ const VehicleTable = () => {
                     <td className="px-5 py-4 border-b border-dashed dark:border-darkmode-300 dark:bg-darkmode-600">
                       <div className="flex items-center justify-center gap-2">
                         <button className="p-1 text-slate-500 hover:text-primary">
-                          <Lucide icon="CalendarClock" className="w-5 h-5" />
-                        </button>
-                        <button className="p-1 text-slate-500 hover:text-primary">
                           <Lucide icon="ZoomIn" className="w-5 h-5" />
+                        </button>
+                        <button 
+                          className="p-1 text-slate-500 hover:text-primary"
+                          onClick={() => handleOpenRequestModal(vehicle)}
+                          title="Solicitar vehículo"
+                        >
+                          <Lucide icon="CalendarClock" className="w-5 h-5" />
                         </button>
                       </div>
                     </td>
@@ -197,6 +211,12 @@ const VehicleTable = () => {
           </div>
         </div>
       </div>
+
+      {/* Modal de solicitud de vehículo */}
+      <VehicleRequest 
+        show={showRequestModal}
+        setShow={setShowRequestModal}
+      />
     </div>
   );
 };

@@ -124,3 +124,21 @@ export interface VehicleDocument {
     documentRequirement?: DocumentRequirement;
 }
 
+export interface VehicleRequest {
+    id: number;
+    userId: number | null;
+    vehicleId: number;
+    startDate: string; // ISO date string
+    endDate: string; // ISO date string
+    acceptWarranty: boolean;
+    approved: boolean | null; // null = pendiente, true = aprobada, false = rechazada
+    approvedAt: string | null;
+    approvedBy: number | null;
+    createdAt: string;
+    updatedAt: string;
+    // Relations
+    user?: User | null;
+    vehicle?: Vehicle;
+    approver?: User | null;
+}
+

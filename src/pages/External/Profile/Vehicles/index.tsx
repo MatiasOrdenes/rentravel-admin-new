@@ -10,6 +10,7 @@ import LoadingIcon from '@/components/Base/LoadingIcon';
 import { FormInput } from '@/components/Base/Form';
 import { Dialog } from '@/components/Base/Headless';
 import SimpleDropdown from "@/components/SimpleDropdown";
+import VehicleModalAssociate from "@/pages/External/Vehicle/Detail/Associate";
 
 function VehiclesList() {
     const [showAddVehicleModal, setShowAddVehicleModal] = useState(false);
@@ -28,6 +29,8 @@ function VehiclesList() {
     const [showScheduleModal, setShowScheduleModal] = useState(false);
     const [selectedVehicleForSchedule, setSelectedVehicleForSchedule] = useState<Vehicle | null>(null);
     const [searchInput, setSearchInput] = useState('');
+    const [showDetailModal, setShowDetailModal] = useState(false);
+    const [selectedVehicleForDetail, setSelectedVehicleForDetail] = useState<Vehicle | null>(null);
 
     const perPage = 10;
 
@@ -121,6 +124,11 @@ function VehiclesList() {
     const handleShowSchedule = (vehicle: Vehicle) => {
         setSelectedVehicleForSchedule(vehicle);
         setShowScheduleModal(true);
+    };
+
+    const handleShowDetail = (vehicle: Vehicle) => {
+        setSelectedVehicleForDetail(vehicle);
+        setShowDetailModal(true);
     };
 
     const hasImage = (vehicle: Vehicle) => {
@@ -261,6 +269,12 @@ function VehiclesList() {
 
                                                 <Table.Td className="relative py-4 border-dashed dark:bg-darkmode-600">
                                                     <SimpleDropdown actions={[
+                                                        {
+                                                            label : "Detalles",
+                                                            onClick : () => handleShowDetail(vehicle),
+                                                            disabled : false,
+                                                            icon : "Eye"
+                                                        },
                                                         {
                                                             label : "Editar",
                                                             onClick : () => handleEdit(vehicle),
@@ -455,6 +469,13 @@ function VehiclesList() {
                 vehicle={selectedVehicleForSchedule}
                 showModal={showScheduleModal}
                 setShowModal={setShowScheduleModal}
+            />
+
+            {/* Modal de detalle del vehículo */}
+            <VehicleModalAssociate
+                show={showDetailModal}
+                setShow={setShowDetailModal}
+                vehicle={selectedVehicleForDetail}
             />
         </>
     );

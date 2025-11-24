@@ -3,28 +3,25 @@ import {Dialog} from "@/components/Base/Headless";
 import VehicleDetail from "@/pages/External/SearchResult/Partials/VehicleDetail";
 import DateSelector from "@/components/Common/Form/DateSelector";
 import VehicleExtraItem from "@/pages/External/Components/VehicleExtraItem";
-import "@/assets/css/vendors/simplebar.css";
+import "@/assets/css/vendors/simplebar.css";  // CSS de SimpleBar
 import {useState} from "react";
 import NiceScroll from "@/components/NiceScroll";
+import { FormCheck } from "@/components/Base/Form";
+import { createVehicleRequest } from "@/services/vehicleRequestService";
 import SuccessModal from "@/pages/External/Request/Partials/SuccessModal";
 import WarningModal from "@/pages/External/Request/Partials/WarningModal";
-import { Vehicle } from "@/types/entities";
-import { createRequest } from "@/services/vehicleRequestService";
-import LoadingIcon from "@/components/Base/LoadingIcon";
-import { FormCheck } from "@/components/Base/Form";
-import VehicleSlider from "@/pages/External/SearchResult/Partials/VehicleSlider";
 
 type VehicleRequestProps = {
     show : boolean,
     setShow: (newState : boolean) => void;
-    vehicle?: Vehicle | null;
+    vehicleId?: number; // ID del vehículo a solicitar
 }
 
-function VehicleRequest({show, setShow, vehicle} : VehicleRequestProps) {
+function VehicleRequest({show, setShow, vehicleId = 1} : VehicleRequestProps) {
 
     const [showSuccess, setShowSuccess] = useState(false);
     const [showWarning, setShowWarning] = useState(false);
-    const [loading, setLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
     const [acceptWarranty, setAcceptWarranty] = useState(true);
     const [extraItem1Quantity, setExtraItem1Quantity] = useState(0);
     const [extraItem2Quantity, setExtraItem2Quantity] = useState(0);
@@ -46,6 +43,12 @@ function VehicleRequest({show, setShow, vehicle} : VehicleRequestProps) {
         })
     );
 
+    // Convertir fecha DD/MM/YYYY a YYYY-MM-DD
+    const convertToISODate = (dateStr: string): string => {
+        const [day, month, year] = dateStr.split("/");
+        return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+    };
+
     const getDaysDifference = (start: string, end: string) => {
         try {
             const [dayStart, monthStart, yearStart] = start.split("/").map(Number);
@@ -64,8 +67,8 @@ function VehicleRequest({show, setShow, vehicle} : VehicleRequestProps) {
     };
 
     const [garantia] = useState<number>(300000);
-    const basePrice = vehicle?.basePrice ? Number(vehicle.basePrice) : 480000;
-
+    const precioPorNoche = 480000;
+    
     const formatCLP = (value: number) => {
         return value.toLocaleString("es-CL", {
             style: "currency",
@@ -75,7 +78,7 @@ function VehicleRequest({show, setShow, vehicle} : VehicleRequestProps) {
     };
 
     const totalNights = getDaysDifference(startDate, endDate);
-    const precioNeto = basePrice * (totalNights || 1);
+    const precioNeto = precioPorNoche * totalNights;
     const precioExtra1 = 20000;
     const precioExtra2 = 20000;
     const totalExtras = (extraItem1Quantity * precioExtra1) + (extraItem2Quantity * precioExtra2);
@@ -83,33 +86,24 @@ function VehicleRequest({show, setShow, vehicle} : VehicleRequestProps) {
     const iva = Math.round((subtotal + totalExtras) * 0.19);
     const totalConItems = subtotal + totalExtras + iva;
 
+    // Función para enviar la solicitud
     const handleSubmitRequest = async () => {
-        if (!vehicle) return;
-
+        setIsLoading(true);
         try {
-            setLoading(true);
-            
-            // Convertir fechas de DD/MM/YYYY a formato ISO
-            const [dayStart, monthStart, yearStart] = startDate.split("/").map(Number);
-            const [dayEnd, monthEnd, yearEnd] = endDate.split("/").map(Number);
-            
-            const startDateISO = new Date(yearStart, monthStart - 1, dayStart).toISOString();
-            const endDateISO = new Date(yearEnd, monthEnd - 1, dayEnd).toISOString();
-
-            await createRequest({
-                vehicleId: vehicle.id,
-                startDate: startDateISO,
-                endDate: endDateISO,
-                acceptWarranty: acceptWarranty,
+            await createVehicleRequest({
+                vehicleId,
+                startDate: convertToISODate(startDate),
+                endDate: convertToISODate(endDate),
+                acceptWarranty
             });
-
+            
             setShow(false);
             setShowSuccess(true);
         } catch (error) {
-            console.error('Error creating vehicle request:', error);
-            alert('Error al crear la solicitud. Por favor intenta de nuevo.');
+            console.error('Error al crear solicitud:', error);
+            alert('Error al crear la solicitud. Por favor, intenta nuevamente.');
         } finally {
-            setLoading(false);
+            setIsLoading(false);
         }
     };
 
@@ -185,7 +179,7 @@ function VehicleRequest({show, setShow, vehicle} : VehicleRequestProps) {
                             )}
                         </div>
 
-                        <div className="py-2 space-y-2 text-xl text-slate-800 dark:text-slate-200 border-t pt-4">
+                        <div className="py-2 space-y-2 text-2xl text-slate-800 dark:text-slate-200">
                             <div className="flex justify-between items-center">
                                 <div className="flex items-center gap-2">
                                     <FormCheck.Input
@@ -222,13 +216,13 @@ function VehicleRequest({show, setShow, vehicle} : VehicleRequestProps) {
                             ¿Desea agregar un artículo extra?
                         </div>
 
-                        <div className="text-center mb-4 py-4">
+                        <div className=" text-center mb-4 py-4">
                             <VehicleExtraItem 
-                                variant="counter"
+                                variant="counter" 
                                 onQuantityChange={setExtraItem1Quantity}
                             />
                             <VehicleExtraItem 
-                                variant="counter"
+                                variant="counter" 
                                 onQuantityChange={setExtraItem2Quantity}
                             />
                         </div>
@@ -236,16 +230,17 @@ function VehicleRequest({show, setShow, vehicle} : VehicleRequestProps) {
 
                     {/* Bloque fijo inferior */}
                     <div
-                        className="sticky bottom-0 bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 py-2 px-4">
-                        <div className="text-xl text-slate-800 dark:text-slate-200">
-                            <div className="flex justify-between border-b pb-2">
-                                <span className="text-gray-600">IVA (19%)</span>
-                                <span className="font-semibold">{formatCLP(iva)}</span>
-                            </div>
-                            <div className="flex justify-between pt-2">
-                                <span className="font-semibold">Total Final</span>
-                                <span className="font-semibold text-2xl text-primary">{formatCLP(totalConItems)}</span>
-                            </div>
+                        className="sticky bottom-0  dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 py-2 px-4 ">
+                        <div className="md:text-2xl text-xl text-slate-800 dark:text-slate-200 ">
+
+                                                                <div className="flex justify-between border-b pb-2">
+                                        <span className="text-gray-600">IVA</span>
+                                        <span className="font-semibold">{formatCLP(iva)}</span>
+                                    </div>
+                                    <div className="flex justify-between pt-2">
+                                        <span className="font-semibold">Sub Total con Items</span>
+                                        <span className="font-semibold text-lg text-blue-600">{formatCLP(totalConItems)}</span>
+                                    </div>
                         </div>
 
                         {/* Botones cancelar / realizar solicitud */}
@@ -267,16 +262,9 @@ function VehicleRequest({show, setShow, vehicle} : VehicleRequestProps) {
                                 variant="primary"
                                 className="w-40"
                                 onClick={handleSubmitRequest}
-                                disabled={loading || !vehicle}
+                                disabled={isLoading}
                             >
-                                {loading ? (
-                                    <>
-                                        <LoadingIcon icon="oval" className="w-4 h-4 mr-2" />
-                                        Enviando...
-                                    </>
-                                ) : (
-                                    'Realizar Solicitud'
-                                )}
+                                {isLoading ? 'Enviando...' : 'Realizar Solicitud'}
                             </Button>
                         </div>
                     </div>

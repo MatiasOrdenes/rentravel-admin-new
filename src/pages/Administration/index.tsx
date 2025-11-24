@@ -16,6 +16,7 @@ const links : EntityLink[] = [
     {name: "country",route : "/admin/countries", enabled : true},
     {name: "document-requirement",route : "/admin/document-requirements", enabled : true},
     {name: "vehicle-type",route : "/admin/vehicle-type", enabled : true},
+    {name: "vehicle-request",route : "/admin/vehicle-requests", enabled : true},
 ];
 
 function Administration() {

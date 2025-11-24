@@ -128,8 +128,8 @@ export interface VehicleRequest {
     id: number;
     userId: number | null;
     vehicleId: number;
-    startDate: string; // ISO date string
-    endDate: string; // ISO date string
+    startDate: string;
+    endDate: string;
     acceptWarranty: boolean;
     approved: boolean | null; // null = pendiente, true = aprobada, false = rechazada
     approvedAt: string | null;

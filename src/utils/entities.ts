@@ -6,5 +6,6 @@ export enum EntityNames {
     REGION = 'region',
     CITY = 'city',
     DOCUMENT_REQUIREMENT = 'document-requirement',
-    VEHICLE_TYPE = 'vehicle-type'
+    VEHICLE_TYPE = 'vehicle-type',
+    VEHICLE_REQUEST = 'vehicle-request'
 }

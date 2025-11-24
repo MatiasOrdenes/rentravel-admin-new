@@ -59,18 +59,16 @@ api.interceptors.response.use(
                 isRefreshing = true;
 
                 try {
-                    const refreshAxios = axios.create({
-                        ... axiosOptions,
-                        headers : {
-                            Authorization: `Bearer ${refreshToken}`
-                        }
-                    })
+                    const refreshAxios = axios.create(axiosOptions);
 
-                    const response = await refreshAxios.post('/refresh-token')
-                    const newAccessToken = response.data.access_token;
+                    const response = await refreshAxios.post('/refresh-token', {
+                        refreshToken: refreshToken
+                    });
+                    
+                    const newAccessToken = response.data.accessToken;
                     localStorage.setItem('accessToken', newAccessToken);
 
-                    api.defaults.headers.common['Authorization'] = `Bearer ${newAccessToken}`
+                    api.defaults.headers.common['Authorization'] = `Bearer ${newAccessToken}`;
                     processQueue(null, newAccessToken);
                     return api(originalRequest);
                 } catch (refreshError) {

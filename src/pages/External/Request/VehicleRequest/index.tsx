@@ -111,22 +111,49 @@ function VehicleRequest({show, setShow, vehicleId = 1} : VehicleRequestProps) {
         <>
             <Dialog
                 staticBackdrop
-                size="lg"
+                size="xl"
                 open={show}
                 onClose={() => setShow(false)}
             >
-                <Dialog.Panel className="flex flex-col  ">
+                <Dialog.Panel className="flex flex-col">
                     <Dialog.Title className="text-lg font-semibold">
-                        Solicitud de Vehículo
+                        Solicitud de Vehículo {vehicle ? `- ${vehicle.nombre}` : ''}
                     </Dialog.Title>
                     {/* Contenido del modal */}
                     <NiceScroll
-                        className={"flex-1 max-h-[60vh] overflow-y-auto px-6"}
+                        className={"flex-1 max-h-[70vh] overflow-y-auto px-6"}
                         updateTracker={show}
                     >
-                        <div className="py-2 text-center">
-                            <VehicleDetail/>
+                        {/* Imagen del vehículo */}
+                        <div className="py-4">
+                            <VehicleSlider vehicle={vehicle} />
                         </div>
+
+                        {/* Información del vehículo */}
+                        {vehicle && (
+                            <div className="py-4 grid grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-800 rounded-lg p-4">
+                                <div className="flex flex-col">
+                                    <span className="text-xs text-slate-500 dark:text-slate-400">Vehículo</span>
+                                    <span className="font-medium">{vehicle.nombre}</span>
+                                </div>
+                                <div className="flex flex-col">
+                                    <span className="text-xs text-slate-500 dark:text-slate-400">Marca</span>
+                                    <span className="font-medium">{vehicle.brand?.name || 'N/A'}</span>
+                                </div>
+                                <div className="flex flex-col">
+                                    <span className="text-xs text-slate-500 dark:text-slate-400">Tipo</span>
+                                    <span className="font-medium">{vehicle.vehicleType?.name || 'N/A'}</span>
+                                </div>
+                                <div className="flex flex-col">
+                                    <span className="text-xs text-slate-500 dark:text-slate-400">Capacidad</span>
+                                    <span className="font-medium">{vehicle.seats || 'N/A'} personas</span>
+                                </div>
+                                <div className="flex flex-col col-span-2">
+                                    <span className="text-xs text-slate-500 dark:text-slate-400">Ciudad</span>
+                                    <span className="font-medium">{vehicle.city?.name || 'N/A'}</span>
+                                </div>
+                            </div>
+                        )}
 
                         <div className="grid grid-cols-12 gap-3 mt-2">
                             <div className="col-span-12 md:col-span-6  py-2">
@@ -168,9 +195,16 @@ function VehicleRequest({show, setShow, vehicleId = 1} : VehicleRequestProps) {
                             </div>
 
                             <div className="flex justify-between">
-                                <span>Precio Neto</span>
-                                <span>{formatCLP(precioNeto)}</span>
+                                <span>Precio por noche</span>
+                                <span>{formatCLP(basePrice)}</span>
                             </div>
+
+                            {totalNights > 0 && (
+                                <div className="flex justify-between">
+                                    <span>Precio Neto ({totalNights} {totalNights === 1 ? 'noche' : 'noches'})</span>
+                                    <span>{formatCLP(precioNeto)}</span>
+                                </div>
+                            )}
 
                             <div className="flex justify-between font-semibold border-t pt-2 mt-2">
                                 <span>Sub Total</span>
@@ -179,7 +213,7 @@ function VehicleRequest({show, setShow, vehicleId = 1} : VehicleRequestProps) {
                         </div>
 
                         <div className="font-medium text-lg py-2 text-left">
-                            Desea agregar un articulo extra?
+                            ¿Desea agregar un artículo extra?
                         </div>
 
                         <div className=" text-center mb-4 py-4">
@@ -217,8 +251,8 @@ function VehicleRequest({show, setShow, vehicleId = 1} : VehicleRequestProps) {
                                 className="w-24"
                                 onClick={() => {
                                     setShow(false);
-                                    setShowWarning(true);
                                 }}
+                                disabled={loading}
                             >
                                 Cancelar
                             </Button>
@@ -237,7 +271,6 @@ function VehicleRequest({show, setShow, vehicleId = 1} : VehicleRequestProps) {
                 </Dialog.Panel>
             </Dialog>
             <SuccessModal show={showSuccess} setShow={setShowSuccess}/>
-            <WarningModal show={showWarning} setShow={setShowWarning}/>
         </>
     );
 }

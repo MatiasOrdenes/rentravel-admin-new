@@ -1,29 +1,26 @@
-import { useState, Fragment } from "react";
+import { Fragment } from "react";
 import { Dialog, Transition } from "@headlessui/react";
 import VehicleSlider from "@/pages/External/SearchResult/Partials/VehicleSlider";
 import VehicleDetails from "@/pages/External/SearchResult/Partials/VehicleDetail";
 import VehicleRentalHistory from "@/pages/External/SearchResult/Partials/VehicleRentalHistory";
 import VehicleRenterList from "@/pages/External/Components/VehicleExtraItem";
+import { Vehicle } from "@/types/entities";
 
-const VehicleModal = () => {
-  const [isOpen, setIsOpen] = useState(false);
+interface VehicleModalProps {
+  show: boolean;
+  setShow: (show: boolean) => void;
+  vehicle: Vehicle | null;
+}
 
+const VehicleModal = ({ show, setShow, vehicle }: VehicleModalProps) => {
   return (
     <>
-      {/* Botón para abrir */}
-      <button
-        className="px-4 py-2 bg-primary text-white rounded-lg"
-        onClick={() => setIsOpen(true)}
-      >
-        Ver vehículo
-      </button>
-
       {/* Modal */}
-      <Transition show={isOpen} as={Fragment}>
+      <Transition show={show} as={Fragment}>
         <Dialog
           as="div"
           className="fixed inset-0 z-50 overflow-y-auto"
-          onClose={setIsOpen}
+          onClose={setShow}
         >
           {/* Fondo oscuro */}
           <div className="fixed inset-0 bg-black/50" aria-hidden="true" />
@@ -37,11 +34,11 @@ const VehicleModal = () => {
               {/* 🔹 HEADER del modal */}
               <div className="flex items-center justify-between border-b px-6 p-3">
                 <Dialog.Title className="text-base font-medium">
-                  Detalle del Vehículo
+                  Detalle del Vehículo {vehicle ? `- ${vehicle.nombre}` : ''}
                 </Dialog.Title>
 
                 <button
-                  onClick={() => setIsOpen(false)}
+                  onClick={() => setShow(false)}
                   className="text-gray-500 hover:text-black dark:hover:text-white"
                 >
                   ✕
@@ -52,7 +49,7 @@ const VehicleModal = () => {
               <div className="grid grid-cols-12 gap-4 p-4">
                 {/* Slider (izquierda) */}
                 <div className="col-span-12 md:col-span-7">
-                  <VehicleSlider />
+                  <VehicleSlider vehicle={vehicle} />
                 </div>
 
                 {/* Detalles (derecha) */}

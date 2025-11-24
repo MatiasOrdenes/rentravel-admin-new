@@ -2,34 +2,50 @@ import Lucide from "@/components/Base/Lucide";
 import { Menu } from "@/components/Base/Headless";
 import Pagination from "@/components/Base/Pagination";
 import { FormSelect, FormCheck } from "@/components/Base/Form";
-import departments from "@/fakers/departments";
 import Table from "@/components/Base/Table";
 import Button from "@/components/Base/Button";
 import Dialog from "@/components/Base/Headless/Dialog";
 import NiceScroll from "@/components/NiceScroll";
-import _ from "lodash";
 import { useTranslation } from "react-i18next";
-import { useState, useMemo } from "react";
+import { useState, useEffect } from "react";
+import { useVehicleRequests } from "@/hooks/useVehicleRequests";
+import type { VehicleRequest } from "@/types/entities";
 
 type RequestAction = "approve" | "reject";
 
 const MyRequestTable = () => {
   const { t } = useTranslation();
+  const { 
+    requests, 
+    loading,
+    page,
+    perPage,
+    total,
+    totalPages,
+    setPage,
+    setPerPage,
+    handleApprove, 
+    handleReject, 
+    handleBulkApprove, 
+    handleBulkReject 
+  } = useVehicleRequests();
+  
   const [selectedRequests, setSelectedRequests] = useState<number[]>([]);
   const [showActionModal, setShowActionModal] = useState(false);
   const [currentAction, setCurrentAction] = useState<RequestAction | null>(null);
   const [currentRequestId, setCurrentRequestId] = useState<number | null>(null);
   const [selectAll, setSelectAll] = useState(false);
 
-  // Usar useMemo para que las solicitudes no cambien en cada render
-  const requests = useMemo(() => 
-    _.take(departments.fakeDepartments(), 10).map((dept, index) => ({
-      ...dept,
-      id: index,
-      rating: _.random(3, 4) + _.random(1, 9) / 10
-    })),
-    []
-  );
+  // Debug: ver los valores de paginación
+  useEffect(() => {
+    console.log('Pagination state:', { page, perPage, total, totalPages, requestsCount: requests.length });
+  }, [page, perPage, total, totalPages, requests]);
+
+  // Resetear la selección cuando cambian las solicitudes
+  useEffect(() => {
+    setSelectedRequests([]);
+    setSelectAll(false);
+  }, [requests]);
 
   // Manejar selección individual
   const handleCheckboxChange = (requestId: number) => {
@@ -45,7 +61,7 @@ const MyRequestTable = () => {
     if (selectAll) {
       setSelectedRequests([]);
     } else {
-      setSelectedRequests(requests.map((_, index) => index));
+      setSelectedRequests(requests.map((req) => req.id));
     }
     setSelectAll(!selectAll);
   };
@@ -64,10 +80,65 @@ const MyRequestTable = () => {
     setShowActionModal(true);
   };
 
+  // Confirmar acción
+  const handleConfirmAction = async () => {
+    if (!currentAction) return;
+
+    let success = false;
+
+    if (currentRequestId !== null) {
+      // Acción individual
+      if (currentAction === "approve") {
+        success = await handleApprove(currentRequestId);
+      } else {
+        success = await handleReject(currentRequestId);
+      }
+    } else {
+      // Acción masiva
+      if (currentAction === "approve") {
+        success = await handleBulkApprove(selectedRequests);
+      } else {
+        success = await handleBulkReject(selectedRequests);
+      }
+    }
+
+    if (success) {
+      setShowActionModal(false);
+      setCurrentAction(null);
+      setCurrentRequestId(null);
+      setSelectedRequests([]);
+      setSelectAll(false);
+    }
+  };
+
+  // Formatear fecha
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('es-CL', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric'
+    });
+  };
+
+  // Obtener estado de la solicitud
+  const getRequestStatus = (approved: boolean | null) => {
+    if (approved === null) return { text: "Pendiente", color: "text-warning" };
+    if (approved === true) return { text: "Aprobada", color: "text-success" };
+    return { text: "Rechazada", color: "text-danger" };
+  };
+
   return (
     <div className="w-full box rounded-0 border-t border-slate-200/60 dark:border-darkmode-400 mb-10 relative">
       <div className="flex items-center justify-between px-4 py-2">
-        <h1 className="text-2xl font-bold">{t("requests.title")}</h1>
+        <div>
+          <h1 className="text-2xl font-bold">{t("requests.title")}</h1>
+          {!loading && total > 0 && (
+            <p className="text-sm text-slate-500 mt-1">
+              Mostrando {((page - 1) * perPage) + 1} - {Math.min(page * perPage, total)} de {total} solicitudes
+            </p>
+          )}
+        </div>
         
         {/* Botones para acciones masivas */}
         {selectedRequests.length >= 2 && (
@@ -90,166 +161,222 @@ const MyRequestTable = () => {
         )}
       </div>
 
-      <NiceScroll updateTracker={false} className="overflow-x-auto border-t">
-        <Table>
-          <Table.Thead className="rounded-full">
-            <Table.Tr>
-              <Table.Td className="w-12 py-4 font-medium bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">
-                <FormCheck.Input
-                  type="checkbox"
-                  checked={selectAll}
-                  onChange={handleSelectAll}
-                />
-              </Table.Td>
-              <Table.Td className="w-64 py-4 font-medium border-t bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">
-                Nombre
-              </Table.Td>
-              <Table.Td className="w-48 py-4 font-medium border-t bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">
-                Vehiculo
-              </Table.Td>
-              <Table.Td className="w-40 py-4 font-medium border-t bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">
-                Fecha
-              </Table.Td>
-              <Table.Td className="w-32 py-4 font-medium border-t bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">
-                Garantia
-              </Table.Td>
-              <Table.Td className="w-40 py-4 font-medium border-t bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">
-                Puntuacion
-              </Table.Td>
-              <Table.Td className="w-24 py-4 font-medium bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">
-                Acciones
-              </Table.Td>
-            </Table.Tr>
-          </Table.Thead>
-          <Table.Tbody>
-            {requests.map((faker) => (
-              <Table.Tr key={faker.id} className="[&_td]:last:border-b-0">
-                <Table.Td className="w-12 py-4 border-dashed dark:bg-darkmode-600">
-                  <FormCheck.Input
-                    type="checkbox"
-                    checked={selectedRequests.includes(faker.id)}
-                    onChange={() => handleCheckboxChange(faker.id)}
-                  />
-                </Table.Td>
-                <Table.Td className="w-64 py-4 border-dashed dark:bg-darkmode-600">
-                  <a href="" className="font-medium whitespace-nowrap">
-                    {faker.name}
-                  </a>
-                  <div className="text-slate-500 text-xs whitespace-nowrap mt-0.5">
-                    {faker.head}
-                  </div>
-                </Table.Td>
-                <Table.Td className="w-48 py-4 border-dashed dark:bg-darkmode-600">
-                  <div className="whitespace-nowrap">
-                    <div className="flex items-center gap-2.5">
-                      <a href="">{faker.location.name}</a>
-                    </div>
-                  </div>
-                </Table.Td>
-                <Table.Td className="w-40 py-4 border-dashed dark:bg-darkmode-600">
-                  <div className="whitespace-nowrap">{faker.employees}</div>
-                </Table.Td>
-                <Table.Td className="w-32 py-4 border-dashed dark:bg-darkmode-600">
-                  <div className="text-center">Si</div>
-                </Table.Td>
-                <Table.Td className="w-40 py-4 border-dashed dark:bg-darkmode-600">
-                  <div className="flex items-center">
-                    <div className="flex items-center">
-                      <Lucide
-                        icon="Star"
-                        className="w-3.5 h-3.5 mr-1 text-pending fill-pending/30"
-                      />
-                      <Lucide
-                        icon="Star"
-                        className="w-3.5 h-3.5 mr-1 text-pending fill-pending/30"
-                      />
-                      <Lucide
-                        icon="Star"
-                        className="w-3.5 h-3.5 mr-1 text-pending fill-pending/30"
-                      />
-                      <Lucide
-                        icon="Star"
-                        className="w-3.5 h-3.5 mr-1 text-pending fill-pending/30"
-                      />
-                      <Lucide
-                        icon="Star"
-                        className="w-3.5 h-3.5 mr-1 text-slate-400 fill-slate/30"
-                      />
-                    </div>
-                    <div className="ml-1 text-xs text-slate-500">
-                      ({faker.rating.toFixed(1)}+)
-                    </div>
-                  </div>
-                </Table.Td>
-                <Table.Td className="w-24 relative py-4 border-dashed dark:bg-darkmode-600">
-                  <div className="flex items-center justify-center">
-                    <Menu className="h-5">
-                      <Menu.Button className="w-5 h-5 text-slate-500">
-                        <Lucide
-                          icon="EllipsisVertical"
-                          className="w-5 h-5 stroke-slate-400/70 fill-slate-400/70"
+      {loading ? (
+        <div className="flex items-center justify-center py-20">
+          <div className="text-center">
+            <Lucide icon="Loader" className="w-10 h-10 animate-spin mx-auto mb-3 text-primary" />
+            <p className="text-slate-500">Cargando solicitudes...</p>
+          </div>
+        </div>
+      ) : requests.length === 0 ? (
+        <div className="flex items-center justify-center py-20">
+          <div className="text-center">
+            <Lucide icon="Inbox" className="w-16 h-16 mx-auto mb-3 text-slate-400" />
+            <p className="text-slate-500 text-lg">No tienes solicitudes</p>
+          </div>
+        </div>
+      ) : (
+        <>
+          <NiceScroll updateTracker={false} className="overflow-x-auto border-t">
+            <Table>
+              <Table.Thead className="rounded-full">
+                <Table.Tr>
+                  <Table.Td className="w-12 py-4 font-medium bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">
+                    <FormCheck.Input
+                      type="checkbox"
+                      checked={selectAll}
+                      onChange={handleSelectAll}
+                    />
+                  </Table.Td>
+                  <Table.Td className="w-64 py-4 font-medium border-t bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">
+                    Vehículo
+                  </Table.Td>
+                  <Table.Td className="w-48 py-4 font-medium border-t bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">
+                    Ciudad
+                  </Table.Td>
+                  <Table.Td className="w-40 py-4 font-medium border-t bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">
+                    Fecha Inicio
+                  </Table.Td>
+                  <Table.Td className="w-40 py-4 font-medium border-t bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">
+                    Fecha Fin
+                  </Table.Td>
+                  <Table.Td className="w-32 py-4 font-medium border-t bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">
+                    Garantía
+                  </Table.Td>
+                  <Table.Td className="w-40 py-4 font-medium border-t bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">
+                    Estado
+                  </Table.Td>
+                  <Table.Td className="w-24 py-4 font-medium bg-slate-50 border-slate-200/60 text-slate-500 dark:bg-darkmode-400">
+                    Acciones
+                  </Table.Td>
+                </Table.Tr>
+              </Table.Thead>
+              <Table.Tbody>
+                {requests.map((request) => {
+                  const status = getRequestStatus(request.approved);
+                  const isPending = request.approved === null;
+                  
+                  return (
+                    <Table.Tr key={request.id} className="[&_td]:last:border-b-0">
+                      <Table.Td className="w-12 py-4 border-dashed dark:bg-darkmode-600">
+                        <FormCheck.Input
+                          type="checkbox"
+                          checked={selectedRequests.includes(request.id)}
+                          onChange={() => handleCheckboxChange(request.id)}
+                          disabled={!isPending}
                         />
-                      </Menu.Button>
-                      <Menu.Items className="w-40">
-                        <Menu.Item
-                          onClick={() =>
-                            handleOpenActionModal("approve", faker.id)
-                          }
-                        >
-                          <Lucide
-                            icon="Check"
-                            className="w-4 h-4 mr-2 text-success"
-                          />
-                          Aprobar
-                        </Menu.Item>
-                        <Menu.Item
-                          className="text-danger"
-                          onClick={() =>
-                            handleOpenActionModal("reject", faker.id)
-                          }
-                        >
-                          <Lucide icon="X" className="w-4 h-4 mr-2" />
-                          Rechazar
-                        </Menu.Item>
-                      </Menu.Items>
-                    </Menu>
-                  </div>
-                </Table.Td>
-              </Table.Tr>
-            ))}
-          </Table.Tbody>
-        </Table>
-      </NiceScroll>
+                      </Table.Td>
+                      <Table.Td className="w-64 py-4 border-dashed dark:bg-darkmode-600">
+                        <div className="font-medium whitespace-nowrap">
+                          {request.vehicle?.nombre || 'N/A'}
+                        </div>
+                        <div className="text-slate-500 text-xs whitespace-nowrap mt-0.5">
+                          {request.vehicle?.vehicleType?.name || 'Sin tipo'}
+                        </div>
+                      </Table.Td>
+                      <Table.Td className="w-48 py-4 border-dashed dark:bg-darkmode-600">
+                        <div className="whitespace-nowrap">
+                          {request.vehicle?.city?.name || 'Sin ciudad'}
+                        </div>
+                      </Table.Td>
+                      <Table.Td className="w-40 py-4 border-dashed dark:bg-darkmode-600">
+                        <div className="whitespace-nowrap">{formatDate(request.startDate)}</div>
+                      </Table.Td>
+                      <Table.Td className="w-40 py-4 border-dashed dark:bg-darkmode-600">
+                        <div className="whitespace-nowrap">{formatDate(request.endDate)}</div>
+                      </Table.Td>
+                      <Table.Td className="w-32 py-4 border-dashed dark:bg-darkmode-600">
+                        <div className="text-center">
+                          {request.acceptWarranty ? "Sí" : "No"}
+                        </div>
+                      </Table.Td>
+                      <Table.Td className="w-40 py-4 border-dashed dark:bg-darkmode-600">
+                        <div className={`font-medium ${status.color}`}>
+                          {status.text}
+                        </div>
+                        {request.approvedAt && (
+                          <div className="text-slate-500 text-xs mt-0.5">
+                            {formatDate(request.approvedAt)}
+                          </div>
+                        )}
+                      </Table.Td>
+                      <Table.Td className="w-24 relative py-4 border-dashed dark:bg-darkmode-600">
+                        {isPending ? (
+                          <div className="flex items-center justify-center">
+                            <Menu className="h-5">
+                              <Menu.Button className="w-5 h-5 text-slate-500">
+                                <Lucide
+                                  icon="EllipsisVertical"
+                                  className="w-5 h-5 stroke-slate-400/70 fill-slate-400/70"
+                                />
+                              </Menu.Button>
+                              <Menu.Items className="w-40">
+                                <Menu.Item
+                                  onClick={() =>
+                                    handleOpenActionModal("approve", request.id)
+                                  }
+                                >
+                                  <Lucide
+                                    icon="Check"
+                                    className="w-4 h-4 mr-2 text-success"
+                                  />
+                                  Aprobar
+                                </Menu.Item>
+                                <Menu.Item
+                                  className="text-danger"
+                                  onClick={() =>
+                                    handleOpenActionModal("reject", request.id)
+                                  }
+                                >
+                                  <Lucide icon="X" className="w-4 h-4 mr-2" />
+                                  Rechazar
+                                </Menu.Item>
+                              </Menu.Items>
+                            </Menu>
+                          </div>
+                        ) : (
+                          <div className="flex items-center justify-center">
+                            <span className="text-slate-400 text-xs">-</span>
+                          </div>
+                        )}
+                      </Table.Td>
+                    </Table.Tr>
+                  );
+                })}
+              </Table.Tbody>
+            </Table>
+          </NiceScroll>
 
-      <div className="flex flex-col-reverse flex-wrap items-center p-2 flex-reverse gap-y-2 sm:flex-row">
-        <Pagination className="flex-1 w-full mr-auto sm:w-auto">
-          <Pagination.Link>
-            <Lucide icon="ChevronsLeft" className="w-4 h-4" />
-          </Pagination.Link>
-          <Pagination.Link>
-            <Lucide icon="ChevronLeft" className="w-4 h-4" />
-          </Pagination.Link>
-          <Pagination.Link>...</Pagination.Link>
-          <Pagination.Link>1</Pagination.Link>
-          <Pagination.Link active>2</Pagination.Link>
-          <Pagination.Link>3</Pagination.Link>
-          <Pagination.Link>...</Pagination.Link>
-          <Pagination.Link>
-            <Lucide icon="ChevronRight" className="w-4 h-4" />
-          </Pagination.Link>
-          <Pagination.Link>
-            <Lucide icon="ChevronsRight" className="w-4 h-4" />
-          </Pagination.Link>
-        </Pagination>
-        <FormSelect className="sm:w-20 rounded-[0.5rem]">
-          <option>10</option>
-          <option>25</option>
-          <option>35</option>
-          <option>50</option>
-        </FormSelect>
-      </div>
+          <div className="flex flex-col-reverse flex-wrap items-center p-2 flex-reverse gap-y-2 sm:flex-row">
+            <Pagination className="flex-1 w-full mr-auto sm:w-auto">
+              <Pagination.Link 
+                onClick={() => setPage(1)}
+                disabled={page === 1}
+              >
+                <Lucide icon="ChevronsLeft" className="w-4 h-4" />
+              </Pagination.Link>
+              <Pagination.Link 
+                onClick={() => setPage(Math.max(1, page - 1))}
+                disabled={page === 1}
+              >
+                <Lucide icon="ChevronLeft" className="w-4 h-4" />
+              </Pagination.Link>
+              
+              {/* Páginas */}
+              {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                let pageNum;
+                if (totalPages <= 5) {
+                  pageNum = i + 1;
+                } else if (page <= 3) {
+                  pageNum = i + 1;
+                } else if (page >= totalPages - 2) {
+                  pageNum = totalPages - 4 + i;
+                } else {
+                  pageNum = page - 2 + i;
+                }
+                
+                return (
+                  <Pagination.Link
+                    key={pageNum}
+                    active={page === pageNum}
+                    onClick={() => setPage(pageNum)}
+                  >
+                    {pageNum}
+                  </Pagination.Link>
+                );
+              })}
+              
+              <Pagination.Link 
+                onClick={() => setPage(Math.min(totalPages, page + 1))}
+                disabled={page === totalPages}
+              >
+                <Lucide icon="ChevronRight" className="w-4 h-4" />
+              </Pagination.Link>
+              <Pagination.Link 
+                onClick={() => setPage(totalPages)}
+                disabled={page === totalPages}
+              >
+                <Lucide icon="ChevronsRight" className="w-4 h-4" />
+              </Pagination.Link>
+            </Pagination>
+            <FormSelect 
+              className="sm:w-20 rounded-[0.5rem]"
+              value={perPage}
+              onChange={(e) => {
+                setPerPage(Number(e.target.value));
+                setPage(1);
+              }}
+            >
+              <option value={10}>10</option>
+              <option value={25}>25</option>
+              <option value={35}>35</option>
+              <option value={50}>50</option>
+            </FormSelect>
+          </div>
+        </>
+      )}
 
-      {/* Modal de acción (en blanco para implementación futura) */}
+      {/* Modal de confirmación */}
       <Dialog
         open={showActionModal}
         onClose={() => {
@@ -259,18 +386,25 @@ const MyRequestTable = () => {
         }}
       >
         <Dialog.Panel>
-          <div className="p-10 text-center">
-            {currentRequestId !== null ? (
-              <div className="text-6xl font-bold text-primary">
-                {currentRequestId}
-              </div>
-            ) : (
-              <div className="text-4xl font-bold text-primary">
-                {selectedRequests.join(", ")}
-              </div>
-            )}
+          <div className="p-5 text-center">
+            <Lucide
+              icon={currentAction === "approve" ? "CheckCircle" : "XCircle"}
+              className={`w-16 h-16 mx-auto mt-3 ${
+                currentAction === "approve" ? "text-success" : "text-danger"
+              }`}
+            />
+            <div className="mt-5 text-3xl">
+              {currentAction === "approve" ? "¿Aprobar" : "¿Rechazar"} solicitud{currentRequestId === null ? "es" : ""}?
+            </div>
+            <div className="mt-2 text-slate-500">
+              {currentRequestId !== null ? (
+                <>Estás por {currentAction === "approve" ? "aprobar" : "rechazar"} esta solicitud. ¿Deseas continuar?</>
+              ) : (
+                <>Estás por {currentAction === "approve" ? "aprobar" : "rechazar"} {selectedRequests.length} solicitudes. ¿Deseas continuar?</>
+              )}
+            </div>
           </div>
-          <div className="px-5 pb-8 text-center">
+          <div className="px-5 pb-8 text-center flex gap-2 justify-center">
             <Button
               type="button"
               variant="outline-secondary"
@@ -281,7 +415,15 @@ const MyRequestTable = () => {
               }}
               className="w-24"
             >
-              Cerrar
+              Cancelar
+            </Button>
+            <Button
+              type="button"
+              variant={currentAction === "approve" ? "primary" : "danger"}
+              onClick={handleConfirmAction}
+              className="w-24"
+            >
+              Confirmar
             </Button>
           </div>
         </Dialog.Panel>

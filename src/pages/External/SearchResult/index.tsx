@@ -11,15 +11,8 @@ import Table from "@/components/Base/Table";
 import LoadingIcon from '@/components/Base/LoadingIcon';
 import type { Vehicle } from '@/types/entities';
 import _ from "lodash";
-
-
-// INTERFAZ AÑADIDA PARA CORREGIR EL ERROR DE TYPESCRIPT
-interface Vehicle {
-    image: string;
-    name: string;
-    price: number;
-    passengers: number;
-}
+import VehicleRequest from '@/pages/External/Request/VehicleRequest';
+import VehicleModalClient from '@/pages/External/Vehicle/Detail/Client';
 
 export interface FilterState {
     priceRanges: string[];
@@ -34,6 +27,12 @@ function Index() {
     const [currentPage, setCurrentPage] = useState(1);
     const [perPage, setPerPage] = useState(10);
     const [total, setTotal] = useState(0);
+
+    const [showDetailModal, setShowDetailModal] = useState(false);
+    const [selectedVehicleForDetail, setSelectedVehicleForDetail] = useState<Vehicle | null>(null);
+
+    const [showRequestModal, setShowRequestModal] = useState(false);
+    const [selectedVehicleForRequest, setSelectedVehicleForRequest] = useState<Vehicle | null>(null);
 
     const [activeFilters, setActiveFilters] = useState<FilterState>({
         priceRanges: [],
@@ -126,6 +125,16 @@ function Index() {
     const handlePageChange = (page: number) => {
         setCurrentPage(page);
         window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const handleShowDetail = (vehicle: Vehicle) => {
+        setSelectedVehicleForDetail(vehicle);
+        setShowDetailModal(true);
+    };
+
+    const handleShowRequestModal = (vehicle: Vehicle) => {
+        setSelectedVehicleForRequest(vehicle);
+        setShowRequestModal(true);
     };
 
     return (
@@ -229,12 +238,20 @@ function Index() {
                                                 </Table.Td>
                                                 <Table.Td className="py-4 text-center border-dashed dark:bg-darkmode-600">
                                                     <div className="flex items-center justify-center gap-x-4">
-                                                        <a className="text-slate-500 hover:text-primary" href="#">
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => handleShowDetail(vehicle)}
+                                                            className="text-slate-500 hover:text-primary"
+                                                        >
                                                             <Lucide icon="ZoomIn" className="w-5 h-5" />
-                                                        </a>
-                                                        <a className="text-slate-500 hover:text-primary" href="#">
+                                                        </button>
+                                                        <button 
+                                                            type="button"
+                                                            onClick={() => handleShowRequestModal(vehicle)}
+                                                            className="text-slate-500 hover:text-primary"
+                                                        >
                                                             <Lucide icon="CalendarClock" className="w-5 h-5" />
-                                                        </a>
+                                                        </button>
                                                     </div>
                                                 </Table.Td>
                                                 <Table.Td className="py-4 text-right border-dashed dark:bg-darkmode-600">
@@ -331,6 +348,20 @@ function Index() {
                     )}
                 </div>
             </div>
+
+            {/* Modal de detalle del vehículo */}
+            <VehicleModalClient
+                show={showDetailModal}
+                setShow={setShowDetailModal}
+                vehicle={selectedVehicleForDetail}
+            />
+
+            {/* Modal para crear solicitud de vehículo */}
+            <VehicleRequest 
+                show={showRequestModal}
+                setShow={setShowRequestModal}
+                vehicle={selectedVehicleForRequest}
+            />
         </div>
     );
 }

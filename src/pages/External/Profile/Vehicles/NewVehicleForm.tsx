@@ -51,6 +51,7 @@ function NewVehicleForm({showModal, setShowModal, vehicle} : NewVehicleFormProps
                     registerNumber: vehicle.registerNumber,
                     cityId: vehicle.cityId || undefined,
                     basePrice: vehicle.basePrice || undefined,
+                    warranty: vehicle.warranty || undefined,
                     seats: vehicle.seats || undefined,
                     isActive: vehicle.isActive,
                 });
@@ -62,6 +63,7 @@ function NewVehicleForm({showModal, setShowModal, vehicle} : NewVehicleFormProps
                     registerNumber: '',
                     cityId: undefined,
                     basePrice: undefined,
+                    warranty: undefined,
                     seats: undefined,
                     isActive: true,
                 });
@@ -299,6 +301,23 @@ function NewVehicleForm({showModal, setShowModal, vehicle} : NewVehicleFormProps
                                 )}
                                 <FormHelp>
                                     Precio diario de arriendo en pesos chilenos
+                                </FormHelp>
+                            </div>
+
+                            <div className="mt-3">
+                                <FormLabel htmlFor="vehicle-warranty">Garantía (CLP)</FormLabel>
+                                <FormInput 
+                                    {...register('warranty', { valueAsNumber: true })}
+                                    id="vehicle-warranty" 
+                                    type="number" 
+                                    placeholder="300000"
+                                    className={errors.warranty ? 'border-red-500' : ''}
+                                />
+                                {errors.warranty && (
+                                    <div className="text-red-500 text-sm mt-1">{errors.warranty.message}</div>
+                                )}
+                                <FormHelp>
+                                    Monto de garantía requerido para arrendar el vehículo
                                 </FormHelp>
                             </div>
 

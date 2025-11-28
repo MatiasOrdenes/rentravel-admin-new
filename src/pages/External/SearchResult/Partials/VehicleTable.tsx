@@ -196,12 +196,12 @@ const VehicleTable = () => {
                     </td>
                     <td className="px-5 py-4 border-b border-dashed dark:border-darkmode-300 dark:bg-darkmode-600">
                       <div className="whitespace-nowrap font-semibold">
-                        {`$${vehicle.price.toLocaleString("es-CL")}`}
+                        {`$${Math.round(vehicle.price).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`}
                       </div>
                     </td>
                     <td className="px-5 py-4 border-b border-dashed dark:border-darkmode-300 dark:bg-darkmode-600">
                       <div className="whitespace-nowrap font-semibold">
-                        {`$${vehicle.price.toLocaleString("es-CL")}`}
+                        {`$${Math.round(vehicle.price).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}`}
                       </div>
                     </td>
                   </tr>

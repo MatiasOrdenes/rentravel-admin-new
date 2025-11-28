@@ -38,7 +38,7 @@ function RejectedRequestModal({ show, setShow, request }: Props) {
                                         Patente: {request.vehicle?.registerNumber}
                                     </p>
                                     <p className="text-sm text-slate-500">
-                                        Precio base: ${request.vehicle?.basePrice?.toLocaleString()} / día
+                                        Precio base: ${request.vehicle?.basePrice ? Math.round(request.vehicle.basePrice).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") : '0'} / día
                                     </p>
                                 </div>
                             </div>

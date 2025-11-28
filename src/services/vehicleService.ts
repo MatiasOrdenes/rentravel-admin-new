@@ -76,6 +76,7 @@ export const createVehicle = async (data: {
     registerNumber: string;
     cityId?: number;
     basePrice?: number;
+    warranty?: number;
     seats?: number;
     isActive?: boolean;
 }): Promise<Vehicle> => {
@@ -89,6 +90,7 @@ export const updateVehicle = async (id: number, data: {
     registerNumber?: string;
     cityId?: number;
     basePrice?: number;
+    warranty?: number;
     seats?: number;
     isActive?: boolean;
 }): Promise<Vehicle> => {

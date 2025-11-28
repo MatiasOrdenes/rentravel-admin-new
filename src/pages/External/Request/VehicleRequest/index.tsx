@@ -1,23 +1,26 @@
 import Button from "@/components/Base/Button";
 import {Dialog} from "@/components/Base/Headless";
 import VehicleDetail from "@/pages/External/SearchResult/Partials/VehicleDetail";
+import VehicleSlider from "@/pages/External/SearchResult/Partials/VehicleSlider";
 import DateSelector from "@/components/Common/Form/DateSelector";
 import VehicleExtraItem from "@/pages/External/Components/VehicleExtraItem";
 import "@/assets/css/vendors/simplebar.css";  // CSS de SimpleBar
-import {useState} from "react";
+import {useState, useEffect} from "react";
 import NiceScroll from "@/components/NiceScroll";
 import { FormCheck } from "@/components/Base/Form";
 import { createVehicleRequest } from "@/services/vehicleRequestService";
 import SuccessModal from "@/pages/External/Request/Partials/SuccessModal";
 import WarningModal from "@/pages/External/Request/Partials/WarningModal";
+import { Vehicle } from "@/types/entities";
 
 type VehicleRequestProps = {
     show : boolean,
     setShow: (newState : boolean) => void;
-    vehicleId?: number; // ID del vehículo a solicitar
+    vehicle?: Vehicle | null; // Vehículo completo
 }
 
-function VehicleRequest({show, setShow, vehicleId = 1} : VehicleRequestProps) {
+function VehicleRequest({show, setShow, vehicle} : VehicleRequestProps) {
+    const vehicleId = vehicle?.id || 0;
 
     const [showSuccess, setShowSuccess] = useState(false);
     const [showWarning, setShowWarning] = useState(false);
@@ -66,24 +69,24 @@ function VehicleRequest({show, setShow, vehicleId = 1} : VehicleRequestProps) {
         }
     };
 
-    const [garantia] = useState<number>(300000);
-    const precioPorNoche = 480000;
+    const basePrice = Number(vehicle?.basePrice) || 0;
+    const warranty = Number(vehicle?.warranty) || 30000;
     
     const formatCLP = (value: number) => {
-        return value.toLocaleString("es-CL", {
-            style: "currency",
-            currency: "CLP",
-            minimumFractionDigits: 0,
-        });
+        // Formatear con separador de miles usando punto
+        const formatted = Math.round(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        return '$' + formatted;
     };
 
+    // Calcular directamente sin useMemo
     const totalNights = getDaysDifference(startDate, endDate);
-    const precioNeto = precioPorNoche * totalNights;
+    const precioNeto = basePrice * totalNights;
     const precioExtra1 = 20000;
     const precioExtra2 = 20000;
     const totalExtras = (extraItem1Quantity * precioExtra1) + (extraItem2Quantity * precioExtra2);
-    const subtotal = (acceptWarranty ? garantia : 0) + precioNeto;
-    const iva = Math.round((subtotal + totalExtras) * 0.19);
+    const warrantyAmount = acceptWarranty ? warranty : 0;
+    const subtotal = warrantyAmount + precioNeto;
+    const iva = Math.round((precioNeto + totalExtras) * 0.19);
     const totalConItems = subtotal + totalExtras + iva;
 
     // Función para enviar la solicitud
@@ -137,10 +140,6 @@ function VehicleRequest({show, setShow, vehicleId = 1} : VehicleRequestProps) {
                                     <span className="font-medium">{vehicle.nombre}</span>
                                 </div>
                                 <div className="flex flex-col">
-                                    <span className="text-xs text-slate-500 dark:text-slate-400">Marca</span>
-                                    <span className="font-medium">{vehicle.brand?.name || 'N/A'}</span>
-                                </div>
-                                <div className="flex flex-col">
                                     <span className="text-xs text-slate-500 dark:text-slate-400">Tipo</span>
                                     <span className="font-medium">{vehicle.vehicleType?.name || 'N/A'}</span>
                                 </div>
@@ -148,7 +147,7 @@ function VehicleRequest({show, setShow, vehicleId = 1} : VehicleRequestProps) {
                                     <span className="text-xs text-slate-500 dark:text-slate-400">Capacidad</span>
                                     <span className="font-medium">{vehicle.seats || 'N/A'} personas</span>
                                 </div>
-                                <div className="flex flex-col col-span-2">
+                                <div className="flex flex-col">
                                     <span className="text-xs text-slate-500 dark:text-slate-400">Ciudad</span>
                                     <span className="font-medium">{vehicle.city?.name || 'N/A'}</span>
                                 </div>
@@ -190,7 +189,7 @@ function VehicleRequest({show, setShow, vehicleId = 1} : VehicleRequestProps) {
                                     <span>Garantía</span>
                                 </div>
                                 <span className={!acceptWarranty ? 'line-through text-slate-400' : ''}>
-                                    {formatCLP(garantia)}
+                                    {formatCLP(warranty)}
                                 </span>
                             </div>
 
@@ -229,18 +228,16 @@ function VehicleRequest({show, setShow, vehicleId = 1} : VehicleRequestProps) {
                     </NiceScroll>
 
                     {/* Bloque fijo inferior */}
-                    <div
-                        className="sticky bottom-0  dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 py-2 px-4 ">
-                        <div className="md:text-2xl text-xl text-slate-800 dark:text-slate-200 ">
-
-                                                                <div className="flex justify-between border-b pb-2">
-                                        <span className="text-gray-600">IVA</span>
-                                        <span className="font-semibold">{formatCLP(iva)}</span>
-                                    </div>
-                                    <div className="flex justify-between pt-2">
-                                        <span className="font-semibold">Sub Total con Items</span>
-                                        <span className="font-semibold text-lg text-blue-600">{formatCLP(totalConItems)}</span>
-                                    </div>
+                    <div className="sticky bottom-0 bg-white dark:bg-slate-900 border-t border-slate-300 dark:border-slate-700 py-2 px-4">
+                        <div className="md:text-2xl text-xl text-slate-800 dark:text-slate-200">
+                            <div className="flex justify-between border-b pb-2">
+                                <span className="text-gray-600">IVA</span>
+                                <span className="font-semibold">{formatCLP(iva)}</span>
+                            </div>
+                            <div className="flex justify-between pt-2">
+                                <span className="font-semibold">Sub Total con Items</span>
+                                <span className="font-semibold text-lg text-blue-600">{formatCLP(totalConItems)}</span>
+                            </div>
                         </div>
 
                         {/* Botones cancelar / realizar solicitud */}
@@ -252,7 +249,7 @@ function VehicleRequest({show, setShow, vehicleId = 1} : VehicleRequestProps) {
                                 onClick={() => {
                                     setShow(false);
                                 }}
-                                disabled={loading}
+                                disabled={isLoading}
                             >
                                 Cancelar
                             </Button>

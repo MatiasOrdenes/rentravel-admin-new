@@ -77,6 +77,7 @@ export interface Vehicle {
     nombre: string;
     registerNumber: string;
     basePrice?: number;
+    warranty?: number;
     seats?: number;
     isActive: boolean;
     createdAt: string;
@@ -85,6 +86,7 @@ export interface Vehicle {
     user?: User;
     vehicleType?: VehicleType;
     city?: City;
+    brand?: Brand;
     images?: VehicleImage[];
     schedules?: VehicleSchedule[];
     documents?: VehicleDocument[];

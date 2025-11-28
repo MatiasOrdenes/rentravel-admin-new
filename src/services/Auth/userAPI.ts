@@ -6,7 +6,7 @@ type UserData = {
 
 export const fetchUserData = async () => {
     try {
-        const response = await api.get<UserData>("/admin/me")
+        const response = await api.get<UserData>("/me")
         return response.data
     } catch (err) {
         return Promise.reject(err);
@@ -15,7 +15,7 @@ export const fetchUserData = async () => {
 
 export const loginAPI = async (credentials : UserCredentials) => {
     try {
-        const response = await api.post<LoginResponse>("/admin/login", credentials)
+        const response = await api.post<LoginResponse>("/login", credentials)
         return response.data;
     } catch (err) {
         return Promise.reject(err);
@@ -24,7 +24,7 @@ export const loginAPI = async (credentials : UserCredentials) => {
 
 export const registerAPI = async (data : RegisterUser) => {
     try {
-        const response = await api.post<User>("/admin/register", data)
+        const response = await api.post<User>("/register", data)
         return response.data;
     } catch (err) {
         return Promise.reject(err);
@@ -37,7 +37,7 @@ class CommonResponse {
 
 export const logoutAPI = async (refreshToken :string) => {
     try {
-        const response = await api.post<CommonResponse>("/admin/logout", {refreshToken})
+        const response = await api.post<CommonResponse>("/logout", {refreshToken})
         return response.data;
     } catch (err) {
         return Promise.reject(err);

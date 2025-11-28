@@ -53,7 +53,7 @@ const VehicleModal = ({ show, setShow, vehicle }: VehicleModalProps) => {
 
                 {/* Detalles (derecha) */}
                 <div className="col-span-12 md:col-span-5 flex flex-col min-w-0 mt-0 md:mt-10">
-                  <VehicleDetails />
+                  <VehicleDetails vehicle={vehicle} />
                 </div>
 
                 {/* Historial de arriendo */}

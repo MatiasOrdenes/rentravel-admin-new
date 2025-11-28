@@ -1,6 +1,7 @@
 import api from '@/utils/axios';
 
 const API_BASE = '/admin/vehicle-requests';
+const API_USER_BASE = '/vehicle-requests';
 
 export interface CreateVehicleRequestData {
     vehicleId: number;
@@ -32,9 +33,11 @@ export const createVehicleRequest = async (data: CreateVehicleRequestData): Prom
     return response.data;
 };
 
-// Obtener mis solicitudes
-export const getMyRequests = async (): Promise<VehicleRequest[]> => {
-    const response = await api.get(`${API_BASE}/my-requests`);
+// Obtener mis solicitudes (usuario autenticado)
+export const getMyRequests = async (page: number = 1, perPage: number = 10): Promise<{ items: VehicleRequest[], total: number, totalPages: number }> => {
+    const response = await api.get(`${API_USER_BASE}/my-requests`, {
+        params: { page, perPage }
+    });
     return response.data;
 };
 
@@ -51,25 +54,25 @@ export const getRequestById = async (id: number): Promise<VehicleRequest> => {
 };
 
 // Aprobar una solicitud
-export const approveRequest = async (id: number): Promise<VehicleRequest> => {
-    const response = await api.post(`${API_BASE}/${id}/approve`);
+export const approveRequest = async (id: number, message: string): Promise<VehicleRequest> => {
+    const response = await api.post(`${API_USER_BASE}/${id}/approve`, { message });
     return response.data;
 };
 
 // Rechazar una solicitud
-export const rejectRequest = async (id: number): Promise<VehicleRequest> => {
-    const response = await api.post(`${API_BASE}/${id}/reject`);
+export const rejectRequest = async (id: number, message: string): Promise<VehicleRequest> => {
+    const response = await api.post(`${API_USER_BASE}/${id}/reject`, { message });
     return response.data;
 };
 
 // Aprobar múltiples solicitudes
-export const bulkApproveRequests = async (ids: number[]): Promise<VehicleRequest[]> => {
-    const response = await api.post(`${API_BASE}/bulk/approve`, { ids });
+export const bulkApproveRequests = async (ids: number[], message: string): Promise<VehicleRequest[]> => {
+    const response = await api.post(`${API_USER_BASE}/bulk/approve`, { ids, message });
     return response.data;
 };
 
 // Rechazar múltiples solicitudes
-export const bulkRejectRequests = async (ids: number[]): Promise<VehicleRequest[]> => {
-    const response = await api.post(`${API_BASE}/bulk/reject`, { ids });
+export const bulkRejectRequests = async (ids: number[], message: string): Promise<VehicleRequest[]> => {
+    const response = await api.post(`${API_USER_BASE}/bulk/reject`, { ids, message });
     return response.data;
 };

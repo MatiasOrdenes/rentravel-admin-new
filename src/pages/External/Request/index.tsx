@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import { useState, useEffect } from "react";
 import { useVehicleRequests } from "@/hooks/useVehicleRequests";
 import type { VehicleRequest } from "@/types/entities";
+import RequestDetailModal from "@/pages/External/Request/Partials/RequestDetailModal";
 
 type RequestAction = "approve" | "reject";
 
@@ -35,6 +36,9 @@ const MyRequestTable = () => {
   const [currentAction, setCurrentAction] = useState<RequestAction | null>(null);
   const [currentRequestId, setCurrentRequestId] = useState<number | null>(null);
   const [selectAll, setSelectAll] = useState(false);
+  const [message, setMessage] = useState("");
+  const [showDetailModal, setShowDetailModal] = useState(false);
+  const [selectedRequest, setSelectedRequest] = useState<VehicleRequest | null>(null);
 
   // Debug: ver los valores de paginación
   useEffect(() => {
@@ -83,22 +87,37 @@ const MyRequestTable = () => {
   // Confirmar acción
   const handleConfirmAction = async () => {
     if (!currentAction) return;
+    
+    if (!message || message.trim() === '') {
+      alert('El mensaje es requerido');
+      return;
+    }
 
     let success = false;
 
     if (currentRequestId !== null) {
       // Acción individual
       if (currentAction === "approve") {
-        success = await handleApprove(currentRequestId);
+        success = await handleApprove(currentRequestId, message);
       } else {
-        success = await handleReject(currentRequestId);
+        success = await handleReject(currentRequestId, message);
       }
     } else {
-      // Acción masiva
+      // Acción masiva - filtrar IDs válidos
+      const validIds = selectedRequests.filter(id => typeof id === 'number' && !isNaN(id) && id > 0);
+      
+      console.log('Selected requests:', selectedRequests);
+      console.log('Valid IDs:', validIds);
+      
+      if (validIds.length === 0) {
+        alert('No hay solicitudes válidas seleccionadas');
+        return;
+      }
+      
       if (currentAction === "approve") {
-        success = await handleBulkApprove(selectedRequests);
+        success = await handleBulkApprove(validIds, message);
       } else {
-        success = await handleBulkReject(selectedRequests);
+        success = await handleBulkReject(validIds, message);
       }
     }
 
@@ -108,6 +127,7 @@ const MyRequestTable = () => {
       setCurrentRequestId(null);
       setSelectedRequests([]);
       setSelectAll(false);
+      setMessage('');
     }
   };
 
@@ -126,6 +146,12 @@ const MyRequestTable = () => {
     if (approved === null) return { text: "Pendiente", color: "text-warning" };
     if (approved === true) return { text: "Aprobada", color: "text-success" };
     return { text: "Rechazada", color: "text-danger" };
+  };
+
+  // Abrir modal de detalles
+  const handleOpenDetail = (request: VehicleRequest) => {
+    setSelectedRequest(request);
+    setShowDetailModal(true);
   };
 
   return (
@@ -261,8 +287,8 @@ const MyRequestTable = () => {
                         )}
                       </Table.Td>
                       <Table.Td className="w-24 relative py-4 border-dashed dark:bg-darkmode-600">
-                        {isPending ? (
-                          <div className="flex items-center justify-center">
+                        <div className="flex items-center justify-center gap-1">
+                          {isPending && (
                             <Menu className="h-5">
                               <Menu.Button className="w-5 h-5 text-slate-500">
                                 <Lucide
@@ -293,12 +319,16 @@ const MyRequestTable = () => {
                                 </Menu.Item>
                               </Menu.Items>
                             </Menu>
-                          </div>
-                        ) : (
-                          <div className="flex items-center justify-center">
-                            <span className="text-slate-400 text-xs">-</span>
-                          </div>
-                        )}
+                          )}
+                          <Button
+                            variant="outline-secondary"
+                            size="sm"
+                            onClick={() => handleOpenDetail(request)}
+                            className="px-2 py-1"
+                          >
+                            <Lucide icon="Eye" className="w-4 h-4" />
+                          </Button>
+                        </div>
                       </Table.Td>
                     </Table.Tr>
                   );
@@ -383,28 +413,44 @@ const MyRequestTable = () => {
           setShowActionModal(false);
           setCurrentAction(null);
           setCurrentRequestId(null);
+          setMessage('');
         }}
       >
         <Dialog.Panel>
-          <div className="p-5 text-center">
-            <Lucide
-              icon={currentAction === "approve" ? "CheckCircle" : "XCircle"}
-              className={`w-16 h-16 mx-auto mt-3 ${
-                currentAction === "approve" ? "text-success" : "text-danger"
-              }`}
-            />
-            <div className="mt-5 text-3xl">
-              {currentAction === "approve" ? "¿Aprobar" : "¿Rechazar"} solicitud{currentRequestId === null ? "es" : ""}?
+          <div className="p-5">
+            <div className="text-center">
+              <Lucide
+                icon={currentAction === "approve" ? "Check" : "X"}
+                className={`w-16 h-16 mx-auto mt-3 ${
+                  currentAction === "approve" ? "text-success" : "text-danger"
+                }`}
+              />
+              <div className="mt-5 text-3xl">
+                {currentAction === "approve" ? "Aprobar" : "Rechazar"} solicitud{currentRequestId === null ? "es" : ""}
+              </div>
+              <div className="mt-2 text-slate-500 mb-4">
+                {currentRequestId !== null ? (
+                  <>Escribe un mensaje para {currentAction === "approve" ? "aprobar" : "rechazar"} esta solicitud</>
+                ) : (
+                  <>Escribe un mensaje para {currentAction === "approve" ? "aprobar" : "rechazar"} {selectedRequests.length} solicitudes</>
+                )}
+              </div>
             </div>
-            <div className="mt-2 text-slate-500">
-              {currentRequestId !== null ? (
-                <>Estás por {currentAction === "approve" ? "aprobar" : "rechazar"} esta solicitud. ¿Deseas continuar?</>
-              ) : (
-                <>Estás por {currentAction === "approve" ? "aprobar" : "rechazar"} {selectedRequests.length} solicitudes. ¿Deseas continuar?</>
-              )}
+            
+            <div className="mt-4 text-left">
+              <label className="block text-sm font-medium text-slate-700 mb-2">
+                Mensaje *
+              </label>
+              <textarea
+                className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                rows={4}
+                placeholder={`Escribe un mensaje para ${currentAction === "approve" ? "aprobar" : "rechazar"} la(s) solicitud(es)...`}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+              />
             </div>
           </div>
-          <div className="px-5 pb-8 text-center flex gap-2 justify-center">
+          <div className="px-5 pb-8 flex gap-2 justify-end">
             <Button
               type="button"
               variant="outline-secondary"
@@ -412,8 +458,8 @@ const MyRequestTable = () => {
                 setShowActionModal(false);
                 setCurrentAction(null);
                 setCurrentRequestId(null);
+                setMessage('');
               }}
-              className="w-24"
             >
               Cancelar
             </Button>
@@ -421,13 +467,19 @@ const MyRequestTable = () => {
               type="button"
               variant={currentAction === "approve" ? "primary" : "danger"}
               onClick={handleConfirmAction}
-              className="w-24"
             >
-              Confirmar
+              {currentAction === "approve" ? "Aprobar" : "Rechazar"}
             </Button>
           </div>
         </Dialog.Panel>
       </Dialog>
+
+      {/* Modal de detalles */}
+      <RequestDetailModal 
+        show={showDetailModal}
+        setShow={setShowDetailModal}
+        request={selectedRequest}
+      />
     </div>
   );
 };

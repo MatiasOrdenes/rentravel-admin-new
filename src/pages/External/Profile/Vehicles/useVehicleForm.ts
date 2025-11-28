@@ -9,6 +9,7 @@ export type VehicleFormData = {
     registerNumber: string;
     cityId?: number | null;
     basePrice?: number | null;
+    warranty?: number | null;
     seats?: number | null;
     isActive: boolean;
 };
@@ -49,6 +50,14 @@ const vehicleSchema = yup.object({
         .transform((value) => (isNaN(value) ? undefined : value))
         .nullable(),
     
+    warranty: yup
+        .number()
+        .optional()
+        .min(0, 'La garantía no puede ser negativa')
+        .max(10000000, 'La garantía no puede exceder $10.000.000')
+        .transform((value) => (isNaN(value) ? undefined : value))
+        .nullable(),
+    
     seats: yup
         .number()
         .optional()
@@ -69,6 +78,7 @@ export const useVehicleForm = (vehicle?: Vehicle | null) => {
         registerNumber: vehicle?.registerNumber || '',
         cityId: vehicle?.cityId || undefined,
         basePrice: vehicle?.basePrice || undefined,
+        warranty: vehicle?.warranty || undefined,
         seats: vehicle?.seats || undefined,
         isActive: vehicle?.isActive ?? true,
     };

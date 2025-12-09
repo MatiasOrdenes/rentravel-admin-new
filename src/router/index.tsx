@@ -30,8 +30,11 @@ import LandingPage from "@/pages/Landing"
 import Index from "@/pages/External/SearchResult";
 import VehiclesList from "@/pages/External/Profile/Vehicles";
 import Profile from "@/pages/External/Profile/layout";
-import MyRequestPage from "@/pages/External/Request";
+import ReceivedRequests from "@/pages/External/Request";
+import SentRequests from "@/pages/External/SentRequests";
 import UserBackground from "@/pages/External/Profile/Background";
+import Payment from "@/pages/External/Payment";
+import Chat from "@/pages/External/Chat";
 import Sandbox from "@/pages/Sandbox";
 
 function Router() {
@@ -78,6 +81,14 @@ function Router() {
           element: <Index />,
         },
         {
+          path: "payment/:requestId",
+          element: <Payment />,
+        },
+        {
+          path: "chat/:requestId",
+          element: <Chat />,
+        },
+        {
           path: "profile",
           element: <Profile />,
           children: [
@@ -90,8 +101,12 @@ function Router() {
               element: <VehiclesList />
             },
             {
-              path: "my-requests",
-              element: <MyRequestPage />
+              path: "received-requests",
+              element: <ReceivedRequests />
+            },
+            {
+              path: "sent-requests",
+              element: <SentRequests />
             }
           ]
         }

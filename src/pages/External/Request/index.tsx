@@ -8,7 +8,7 @@ import Dialog from "@/components/Base/Headless/Dialog";
 import NiceScroll from "@/components/NiceScroll";
 import { useTranslation } from "react-i18next";
 import { useState, useEffect } from "react";
-import { useVehicleRequests } from "@/hooks/useVehicleRequests";
+import { useReceivedRequests } from "@/hooks/useReceivedRequests";
 import type { VehicleRequest } from "@/types/entities";
 import RequestDetailModal from "@/pages/External/Request/Partials/RequestDetailModal";
 
@@ -29,7 +29,7 @@ const MyRequestTable = () => {
     handleReject, 
     handleBulkApprove, 
     handleBulkReject 
-  } = useVehicleRequests();
+  } = useReceivedRequests();
   
   const [selectedRequests, setSelectedRequests] = useState<number[]>([]);
   const [showActionModal, setShowActionModal] = useState(false);

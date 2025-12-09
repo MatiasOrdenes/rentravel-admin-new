@@ -56,6 +56,15 @@ function RequestDetailModal({ show, setShow, request }: RequestDetailModalProps)
     const iva = Math.round(precioNeto * 0.19);
     const total = (request.acceptWarranty ? warranty : 0) + precioNeto + iva;
 
+    // Información de comisión (si está disponible)
+    const hasCommission = request.commission && request.commission.totalAmount > 0;
+    const commission = request.commission || {
+        totalAmount: total,
+        commissionPercentage: 0,
+        commissionAmount: 0,
+        netEarnings: total
+    };
+
     return (
         <Dialog
             staticBackdrop
@@ -176,10 +185,77 @@ function RequestDetailModal({ show, setShow, request }: RequestDetailModalProps)
                             <span className="font-semibold">{formatCLP(iva)}</span>
                         </div>
 
+                        {/* Artículos Extras */}
+                        {request.extraItems && request.extraItems.length > 0 && (
+                            <div className="mt-4 pt-4 border-t">
+                                <h3 className="text-base font-semibold mb-3 text-slate-700 dark:text-slate-300">
+                                    🎒 Artículos Extras Incluidos
+                                </h3>
+                                <div className="space-y-2 bg-slate-50 dark:bg-slate-800 p-3 rounded-lg">
+                                    {request.extraItems.map((item) => (
+                                        <div key={item.id} className="flex justify-between items-center text-sm">
+                                            <div className="flex-1">
+                                                <span className="font-medium">{item.extraItem?.name}</span>
+                                                <span className="text-slate-500 dark:text-slate-400 ml-2">
+                                                    x{item.amount}
+                                                </span>
+                                            </div>
+                                            <div className="text-right">
+                                                <div className="text-xs text-slate-500 dark:text-slate-400">
+                                                    {formatCLP(item.value)} c/u
+                                                </div>
+                                                <div className="font-semibold">
+                                                    {formatCLP(item.total)}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                    <div className="flex justify-between pt-2 border-t border-slate-200 dark:border-slate-700 font-semibold">
+                                        <span>Subtotal Extras</span>
+                                        <span className="text-primary">
+                                            {formatCLP(request.extraItems.reduce((sum, item) => sum + Number(item.total), 0))}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
                         <div className="flex justify-between pt-2 font-semibold">
                             <span>Total</span>
                             <span className="text-lg text-blue-600">{formatCLP(total)}</span>
                         </div>
+
+                        {/* Información de Comisión y Ganancia (solo para propietarios) */}
+                        {hasCommission && (
+                            <div className="mt-6 pt-4 border-t-2 border-slate-300 dark:border-slate-600">
+                                <h3 className="text-lg font-semibold mb-3 text-primary">💰 Tu Ganancia</h3>
+                                
+                                <div className="space-y-2 bg-gradient-to-br from-primary/10 to-primary/5 p-4 rounded-lg">
+                                    <div className="flex justify-between">
+                                        <span className="text-base">Monto Total</span>
+                                        <span className="font-medium">{formatCLP(commission.totalAmount)}</span>
+                                    </div>
+                                    
+                                    <div className="flex justify-between text-warning">
+                                        <span className="text-base">
+                                            Comisión Plataforma ({commission.commissionPercentage}%)
+                                        </span>
+                                        <span className="font-medium">- {formatCLP(commission.commissionAmount)}</span>
+                                    </div>
+                                    
+                                    <div className="flex justify-between pt-3 border-t-2 border-primary/20">
+                                        <span className="text-xl font-bold">Ganancia Neta</span>
+                                        <span className="text-2xl font-bold text-success">
+                                            {formatCLP(commission.netEarnings)}
+                                        </span>
+                                    </div>
+                                </div>
+                                
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 text-center">
+                                    Esta es la cantidad que recibirás después de la comisión de la plataforma
+                                </p>
+                            </div>
+                        )}
                     </div>
 
                     {/* Información de aprobación */}

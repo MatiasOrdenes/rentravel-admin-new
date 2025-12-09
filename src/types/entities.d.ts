@@ -78,7 +78,7 @@ export interface Vehicle {
     registerNumber: string;
     basePrice?: number;
     warranty?: number;
-    seats?: number;
+    seats?: number; // Pasajeros
     isActive: boolean;
     createdAt: string;
     updatedAt: string;
@@ -138,9 +138,68 @@ export interface VehicleRequest {
     approvedBy: number | null;
     createdAt: string;
     updatedAt: string;
+    rentalDays?: number;
+    commission?: {
+        totalAmount: number;
+        commissionPercentage: number;
+        commissionAmount: number;
+        netEarnings: number;
+    };
     // Relations
     user?: User | null;
     vehicle?: Vehicle;
     approver?: User | null;
+    extraItems?: RequestExtraItem[];
 }
 
+export enum ExtraItemType {
+    GPS = 'GPS',
+    CHILD_SEAT = 'CHILD_SEAT',
+    SNOW_CHAINS = 'SNOW_CHAINS',
+    COOLER = 'COOLER',
+    BIKE_RACK = 'BIKE_RACK',
+    ROOF_BOX = 'ROOF_BOX',
+    SKI_RACK = 'SKI_RACK',
+    PHONE_HOLDER = 'PHONE_HOLDER',
+    DASHCAM = 'DASHCAM',
+    MINICAMPER = 'MINICAMPER',
+    OTHER = 'OTHER'
+}
+
+export interface ExtraItem {
+    id: number;
+    vehicleId: number;
+    name: string;
+    description?: string;
+    type: ExtraItemType;
+    value: number;
+    amount: number;
+    isActive: boolean;
+    createdAt: string;
+    updatedAt: string;
+    vehicle?: Vehicle;
+}
+
+export interface RequestExtraItem {
+    id: number;
+    requestId: number;
+    extraItemId: number;
+    amount: number;
+    value: number;
+    total: number;
+    createdAt: string;
+    updatedAt: string;
+    // Relations
+    request?: VehicleRequest;
+    extraItem?: ExtraItem;
+}
+
+export interface CommissionRate {
+    id: number;
+    minAmount: number;
+    maxAmount: number | null;
+    commissionPercentage: number;
+    isActive: boolean;
+    createdAt: string;
+    updatedAt: string;
+}

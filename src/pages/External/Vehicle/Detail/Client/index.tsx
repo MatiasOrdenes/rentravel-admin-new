@@ -1,9 +1,10 @@
-import { Fragment } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Dialog, Transition } from "@headlessui/react";
 import VehicleSlider from "@/pages/External/SearchResult/Partials/VehicleSlider";
 import VehicleDetails from "@/pages/External/SearchResult/Partials/VehicleDetail";
-import VehicleRenterList from "@/pages/External/Components/VehicleExtraItem";
-import { Vehicle } from "@/types/entities";
+import ExtraItemSelector from "@/components/ExtraItemSelector";
+import { Vehicle, ExtraItem } from "@/types/entities";
+import { getExtraItemsByVehicle } from "@/services/extraItemService";
 
 interface VehicleModalProps {
   show: boolean;
@@ -12,6 +13,37 @@ interface VehicleModalProps {
 }
 
 const VehicleModal = ({ show, setShow, vehicle }: VehicleModalProps) => {
+  const [availableExtras, setAvailableExtras] = useState<ExtraItem[]>([]);
+  const [selectedExtras, setSelectedExtras] = useState<Record<number, number>>({});
+
+  useEffect(() => {
+    if (vehicle?.id && show) {
+      console.log('🔍 [VehicleModal Client] Cargando extras para vehículo:', vehicle.id);
+      getExtraItemsByVehicle(vehicle.id)
+        .then(items => {
+          console.log('✅ [VehicleModal Client] Extras recibidos:', items);
+          const activeItems = items.filter(item => item.isActive && item.amount > 0);
+          console.log('✅ [VehicleModal Client] Extras activos:', activeItems);
+          setAvailableExtras(activeItems);
+        })
+        .catch(error => {
+          console.error('❌ [VehicleModal Client] Error loading extra items:', error);
+          setAvailableExtras([]);
+        });
+    }
+  }, [vehicle?.id, show]);
+
+  const handleExtraAmountChange = (extraItemId: number, amount: number) => {
+    setSelectedExtras(prev => {
+      if (amount === 0) {
+        const newState = { ...prev };
+        delete newState[extraItemId];
+        return newState;
+      }
+      return { ...prev, [extraItemId]: amount };
+    });
+  };
+
   return (
     <>
       {/* Modal */}
@@ -56,31 +88,22 @@ const VehicleModal = ({ show, setShow, vehicle }: VehicleModalProps) => {
                   <VehicleDetails vehicle={vehicle} />
                 </div>
 
-                {/* Historial de arriendo */}
-                <div className="col-span-12 w-full min-w-0  col-span-12 md:col-span-3">
-                  <VehicleRenterList />
-                </div>
-                <div className="col-span-12 w-full min-w-0  col-span-12 md:col-span-3">
-                  <VehicleRenterList />
-                </div>
-                <div className="col-span-12 w-full min-w-0  col-span-12 md:col-span-3">
-                  <VehicleRenterList />
-                </div>
-                <div className="col-span-12 w-full min-w-0  col-span-12 md:col-span-3">
-                  <VehicleRenterList />
-                </div>
-                <div className="col-span-12 w-full min-w-0  col-span-12 md:col-span-3">
-                  <VehicleRenterList />
-                </div>
-                <div className="col-span-12 w-full min-w-0  col-span-12 md:col-span-3">
-                  <VehicleRenterList />
-                </div>
-                <div className="col-span-12 w-full min-w-0  col-span-12 md:col-span-3">
-                  <VehicleRenterList />
-                </div>
-                <div className="col-span-12 w-full min-w-0  col-span-12 md:col-span-3">
-                  <VehicleRenterList />
-                </div>
+                {/* Artículos Extras Disponibles */}
+                {availableExtras.length > 0 && (
+                  <div className="col-span-12">
+                    <h3 className="text-lg font-semibold mb-4">Artículos Extras Disponibles</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                      {availableExtras.map(extraItem => (
+                        <ExtraItemSelector
+                          key={extraItem.id}
+                          extraItem={extraItem}
+                          selectedAmount={selectedExtras[extraItem.id] || 0}
+                          onAmountChange={(amount) => handleExtraAmountChange(extraItem.id, amount)}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </Dialog.Panel>
           </div>

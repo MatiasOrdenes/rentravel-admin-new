@@ -7,7 +7,8 @@ function Main() {
 
   const location = useLocation();
   const isMyVehicles = location.pathname.includes('/my-vehicles');
-  const isMyRequests = location.pathname.includes('/my-requests');
+  const isReceivedRequests = location.pathname.includes('/received-requests');
+  const isSentRequests = location.pathname.includes('/sent-requests');
 
   return (
     <>
@@ -19,7 +20,7 @@ function Main() {
                 to="/profile"
                 className={clsx([
                   "flex items-center py-3 first:-mt-3 last:-mb-3 [&.active]:text-primary [&.active]:font-medium hover:text-primary",
-                  { active: !isMyVehicles && !isMyRequests },
+                  { active: !isMyVehicles && !isReceivedRequests && !isSentRequests },
                 ])}
               >
                 <Lucide
@@ -42,17 +43,30 @@ function Main() {
                 Mis Vehículos
               </Link>
               <Link
-                to="/profile/my-requests"
+                to="/profile/received-requests"
                 className={clsx([
                   "flex items-center py-3 first:-mt-3 last:-mb-3 [&.active]:text-primary [&.active]:font-medium hover:text-primary",
-                  { active: isMyRequests },
+                  { active: isReceivedRequests },
                 ])}
               >
                 <Lucide
-                  icon="Mail"
+                  icon="Inbox"
                   className="stroke-[1.3] w-4 h-4 mr-3"
                 />{" "}
-                Mis Solicitudes
+                Solicitudes Recibidas
+              </Link>
+              <Link
+                to="/profile/sent-requests"
+                className={clsx([
+                  "flex items-center py-3 first:-mt-3 last:-mb-3 [&.active]:text-primary [&.active]:font-medium hover:text-primary",
+                  { active: isSentRequests },
+                ])}
+              >
+                <Lucide
+                  icon="Send"
+                  className="stroke-[1.3] w-4 h-4 mr-3"
+                />{" "}
+                Solicitudes Enviadas
               </Link>
             </div>
           </div>

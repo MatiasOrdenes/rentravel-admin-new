@@ -3,7 +3,7 @@ import {Dialog} from "@/components/Base/Headless";
 import VehicleDetail from "@/pages/External/SearchResult/Partials/VehicleDetail";
 import VehicleSlider from "@/pages/External/SearchResult/Partials/VehicleSlider";
 import DateSelector from "@/components/Common/Form/DateSelector";
-import VehicleExtraItem from "@/pages/External/Components/VehicleExtraItem";
+import ExtraItemSelector from "@/components/ExtraItemSelector";
 import "@/assets/css/vendors/simplebar.css";  // CSS de SimpleBar
 import {useState, useEffect} from "react";
 import NiceScroll from "@/components/NiceScroll";
@@ -11,7 +11,9 @@ import { FormCheck } from "@/components/Base/Form";
 import { createVehicleRequest } from "@/services/vehicleRequestService";
 import SuccessModal from "@/pages/External/Request/Partials/SuccessModal";
 import WarningModal from "@/pages/External/Request/Partials/WarningModal";
-import { Vehicle } from "@/types/entities";
+import { Vehicle, ExtraItem } from "@/types/entities";
+import { getExtraItemsByVehicle } from "@/services/extraItemService";
+import { useAuth } from "@/contexts/AuthContext";
 
 type VehicleRequestProps = {
     show : boolean,
@@ -20,14 +22,15 @@ type VehicleRequestProps = {
 }
 
 function VehicleRequest({show, setShow, vehicle} : VehicleRequestProps) {
+    const { user } = useAuth();
     const vehicleId = vehicle?.id || 0;
 
     const [showSuccess, setShowSuccess] = useState(false);
     const [showWarning, setShowWarning] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [acceptWarranty, setAcceptWarranty] = useState(true);
-    const [extraItem1Quantity, setExtraItem1Quantity] = useState(0);
-    const [extraItem2Quantity, setExtraItem2Quantity] = useState(0);
+    const [availableExtras, setAvailableExtras] = useState<ExtraItem[]>([]);
+    const [selectedExtras, setSelectedExtras] = useState<Record<number, number>>({});
 
     // Fechas
     const [startDate, setStartDate] = useState<string>(
@@ -45,6 +48,37 @@ function VehicleRequest({show, setShow, vehicle} : VehicleRequestProps) {
             year: "numeric",
         })
     );
+
+    // Load extra items when vehicle changes
+    useEffect(() => {
+        if (vehicleId && vehicleId > 0 && show) {
+            console.log('🔍 Cargando extras para vehículo:', vehicleId);
+            getExtraItemsByVehicle(vehicleId)
+                .then(items => {
+                    console.log('✅ Extras recibidos:', items);
+                    const activeExtras = items.filter(item => item.isActive && item.amount > 0);
+                    console.log('✅ Extras activos y disponibles:', activeExtras);
+                    setAvailableExtras(activeExtras);
+                })
+                .catch(error => {
+                    console.error('❌ Error loading extra items:', error);
+                    setAvailableExtras([]);
+                });
+        } else {
+            console.log('⚠️ No se cargaron extras. vehicleId:', vehicleId, 'show:', show);
+        }
+    }, [vehicleId, show]);
+
+    const handleExtraAmountChange = (extraItemId: number, amount: number) => {
+        setSelectedExtras(prev => {
+            if (amount === 0) {
+                const newState = { ...prev };
+                delete newState[extraItemId];
+                return newState;
+            }
+            return { ...prev, [extraItemId]: amount };
+        });
+    };
 
     // Convertir fecha DD/MM/YYYY a YYYY-MM-DD
     const convertToISODate = (dateStr: string): string => {
@@ -81,9 +115,13 @@ function VehicleRequest({show, setShow, vehicle} : VehicleRequestProps) {
     // Calcular directamente sin useMemo
     const totalNights = getDaysDifference(startDate, endDate);
     const precioNeto = basePrice * totalNights;
-    const precioExtra1 = 20000;
-    const precioExtra2 = 20000;
-    const totalExtras = (extraItem1Quantity * precioExtra1) + (extraItem2Quantity * precioExtra2);
+    
+    // Calculate total extras from selected items
+    const totalExtras = Object.entries(selectedExtras).reduce((sum, [extraItemId, amount]) => {
+        const extraItem = availableExtras.find(item => item.id === Number(extraItemId));
+        return sum + (extraItem ? extraItem.value * amount : 0);
+    }, 0);
+    
     const warrantyAmount = acceptWarranty ? warranty : 0;
     const subtotal = warrantyAmount + precioNeto;
     const iva = Math.round((precioNeto + totalExtras) * 0.19);
@@ -91,20 +129,35 @@ function VehicleRequest({show, setShow, vehicle} : VehicleRequestProps) {
 
     // Función para enviar la solicitud
     const handleSubmitRequest = async () => {
+        // Validar que hay un vehículo válido
+        if (!vehicleId || vehicleId === 0) {
+            alert('No se ha seleccionado un vehículo válido');
+            return;
+        }
+
         setIsLoading(true);
         try {
+            // Prepare extra items array for backend
+            const extraItems = Object.entries(selectedExtras).map(([extraItemId, amount]) => ({
+                extraItemId: Number(extraItemId),
+                amount
+            }));
+
             await createVehicleRequest({
                 vehicleId,
                 startDate: convertToISODate(startDate),
                 endDate: convertToISODate(endDate),
-                acceptWarranty
+                acceptWarranty,
+                userId: user?.id, // Incluir userId del usuario autenticado
+                extraItems: extraItems.length > 0 ? extraItems : undefined
             });
             
             setShow(false);
             setShowSuccess(true);
-        } catch (error) {
+        } catch (error: any) {
             console.error('Error al crear solicitud:', error);
-            alert('Error al crear la solicitud. Por favor, intenta nuevamente.');
+            const errorMessage = error.response?.data?.message || error.message || 'Error al crear la solicitud. Por favor, intenta nuevamente.';
+            alert(errorMessage);
         } finally {
             setIsLoading(false);
         }
@@ -211,20 +264,24 @@ function VehicleRequest({show, setShow, vehicle} : VehicleRequestProps) {
                             </div>
                         </div>
 
-                        <div className="font-medium text-lg py-2 text-left">
-                            ¿Desea agregar un artículo extra?
-                        </div>
+                        {availableExtras.length > 0 && (
+                            <>
+                                <div className="font-medium text-lg py-2 text-left">
+                                    ¿Desea agregar un artículo extra?
+                                </div>
 
-                        <div className=" text-center mb-4 py-4">
-                            <VehicleExtraItem 
-                                variant="counter" 
-                                onQuantityChange={setExtraItem1Quantity}
-                            />
-                            <VehicleExtraItem 
-                                variant="counter" 
-                                onQuantityChange={setExtraItem2Quantity}
-                            />
-                        </div>
+                                <div className="mb-4 py-4 space-y-3">
+                                    {availableExtras.map(extraItem => (
+                                        <ExtraItemSelector
+                                            key={extraItem.id}
+                                            extraItem={extraItem}
+                                            selectedAmount={selectedExtras[extraItem.id] || 0}
+                                            onAmountChange={(amount) => handleExtraAmountChange(extraItem.id, amount)}
+                                        />
+                                    ))}
+                                </div>
+                            </>
+                        )}
                     </NiceScroll>
 
                     {/* Bloque fijo inferior */}
@@ -259,7 +316,7 @@ function VehicleRequest({show, setShow, vehicle} : VehicleRequestProps) {
                                 variant="primary"
                                 className="w-40"
                                 onClick={handleSubmitRequest}
-                                disabled={isLoading}
+                                disabled={isLoading || !vehicleId || vehicleId === 0 || !startDate || !endDate}
                             >
                                 {isLoading ? 'Enviando...' : 'Realizar Solicitud'}
                             </Button>

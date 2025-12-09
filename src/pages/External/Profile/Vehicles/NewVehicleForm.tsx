@@ -2,7 +2,7 @@ import {Dialog} from "@/components/Base/Headless";
 import React, {useEffect, useRef, useState} from "react";
 import Dropzone, { DropzoneElement } from "@/components/Base/Dropzone";
 import api from "@/utils/axios";
-import type {DocumentRequirement, Vehicle, VehicleType, City} from "@/types/entities"
+import type {DocumentRequirement, Vehicle, VehicleType, City, ExtraItem} from "@/types/entities"
 import FormLabel from "@/components/Base/Form/FormLabel";
 import FormInput from "@/components/Base/Form/FormInput";
 import FormHelp from "@/components/Base/Form/FormHelp";
@@ -13,6 +13,8 @@ import { useVehicleForm } from "./useVehicleForm";
 import { createVehicle, updateVehicle, createVehicleImage, createVehicleDocument } from "@/services/vehicleService";
 import { getVehicleTypes, getCities } from "@/services/commonService";
 import LoadingIcon from "@/components/Base/LoadingIcon";
+import ExtraItemForm from "@/components/ExtraItemForm";
+import { getExtraItemsByVehicle, createManyExtraItems } from "@/services/extraItemService";
 
 type DocumentFile = {
     documentRequirementId: number;
@@ -34,6 +36,7 @@ function NewVehicleForm({showModal, setShowModal, vehicle} : NewVehicleFormProps
     const [submitting, setSubmitting] = useState(false);
     const [imagesReady, setImagesReady] = useState(false);
     const [documentFiles, setDocumentFiles] = useState<DocumentFile[]>([]);
+    const [extraItems, setExtraItems] = useState<Omit<ExtraItem, 'id' | 'vehicleId' | 'createdAt' | 'updatedAt'>[]>([]);
     const dropzoneRef = useRef<DropzoneElement>();
 
     const { register, handleSubmit, formState: { errors }, reset } = useVehicleForm();
@@ -55,6 +58,24 @@ function NewVehicleForm({showModal, setShowModal, vehicle} : NewVehicleFormProps
                     seats: vehicle.seats || undefined,
                     isActive: vehicle.isActive,
                 });
+                
+                // Load existing extra items
+                getExtraItemsByVehicle(vehicle.id)
+                    .then(items => {
+                        const formattedItems = items.map(item => ({
+                            name: item.name,
+                            type: item.type,
+                            value: item.value,
+                            amount: item.amount,
+                            description: item.description,
+                            isActive: item.isActive
+                        }));
+                        setExtraItems(formattedItems);
+                    })
+                    .catch(error => {
+                        console.error('Error loading extra items:', error);
+                        setExtraItems([]);
+                    });
             } else {
                 // Reset para crear nuevo
                 reset({
@@ -67,6 +88,7 @@ function NewVehicleForm({showModal, setShowModal, vehicle} : NewVehicleFormProps
                     seats: undefined,
                     isActive: true,
                 });
+                setExtraItems([]);
             }
         }
     }, [showModal, vehicle, reset]);
@@ -142,6 +164,16 @@ function NewVehicleForm({showModal, setShowModal, vehicle} : NewVehicleFormProps
                         documentRequirementId: docFile.documentRequirementId,
                         image: base64 as string
                     });
+                }
+            }
+            
+            // Save extra items
+            if (extraItems && extraItems.length > 0) {
+                try {
+                    await createManyExtraItems(savedVehicle.id, extraItems);
+                } catch (error) {
+                    console.error('Error saving extra items:', error);
+                    // Continue even if extras fail - vehicle is already saved
                 }
             }
             
@@ -322,7 +354,7 @@ function NewVehicleForm({showModal, setShowModal, vehicle} : NewVehicleFormProps
                             </div>
 
                             <div className="mt-3">
-                                <FormLabel htmlFor="vehicle-seats">Cantidad de Asientos</FormLabel>
+                                <FormLabel htmlFor="vehicle-seats">Cantidad de Pasajeros</FormLabel>
                                 <FormInput 
                                     {...register('seats', { valueAsNumber: true })}
                                     id="vehicle-seats" 
@@ -351,6 +383,15 @@ function NewVehicleForm({showModal, setShowModal, vehicle} : NewVehicleFormProps
                                         Vehículo activo (visible para arrendar)
                                     </FormCheck.Label>
                                 </FormCheck>
+                            </div>
+
+                            {/* Extra Items Section */}
+                            <div className="mt-6 pt-6 border-t">
+                                <h3 className="text-lg font-semibold mb-4">Artículos Extras</h3>
+                                <ExtraItemForm 
+                                    extraItems={extraItems}
+                                    onChange={setExtraItems}
+                                />
                             </div>
                         </div>
                         

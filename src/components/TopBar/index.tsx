@@ -2,6 +2,8 @@ import Lucide from "@/components/Base/Lucide";
 import Breadcrumb from "@/components/TopBar/Breadcrumb";
 import QuickSearch from "@/components/TopBar/QuickSearch";
 import UserMenu from "@/components/TopBar/UserMenu"
+import NotificationBell from "@/components/NotificationBell";
+import { useAuth } from "@/contexts/AuthContext";
 import React, {useState} from "react";
 
 type TopBarProps = {
@@ -14,6 +16,7 @@ function Main({
     requestFullscreen
 } : TopBarProps) {
     const [quickSearch, setQuickSearch] = useState(false);
+    const { isAuthenticated } = useAuth();
 
 
     return (
@@ -46,6 +49,8 @@ function Main({
                             >
                                 <Lucide icon="Expand" className="w-[18px] h-[18px]" />
                             </a>
+                            {/* Campanita de notificaciones */}
+                            {isAuthenticated && <NotificationBell />}
                             <UserMenu/>
                         </div>
                     </div>

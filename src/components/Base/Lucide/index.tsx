@@ -11,6 +11,19 @@ interface LucideProps extends React.ComponentPropsWithoutRef<"svg"> {
 function Lucide(props: LucideProps) {
   const { icon, className, ...computedProps } = props;
   const Component = icons[props.icon];
+  
+  // Fallback to Bell icon if the specified icon doesn't exist
+  if (!Component) {
+    console.warn(`Icon "${props.icon}" not found in lucide-react, using Bell as fallback`);
+    const FallbackComponent = icons.Bell;
+    return (
+      <FallbackComponent
+        {...computedProps}
+        className={twMerge(["stroke-[1] w-5 h-5", props.className])}
+      />
+    );
+  }
+  
   return (
     <Component
       {...computedProps}

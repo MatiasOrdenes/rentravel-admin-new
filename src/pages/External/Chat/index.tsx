@@ -64,6 +64,13 @@ function Chat() {
         const sendInitialMessage = async () => {
             if (!requestId || initialMessageSent || !currentUserId || !request) return;
 
+            // Solo enviar mensaje inicial si el usuario actual es quien hizo la solicitud (el que pagó)
+            // NO si es el dueño del vehículo (quien recibe el pago)
+            if (currentUserId !== request.requestedBy) {
+                setInitialMessageSent(true);
+                return;
+            }
+
             // Verificar si ya existe algún mensaje del usuario actual (que no sea del sistema)
             const hasUserMessages = messages.some(msg => msg.senderId === currentUserId && msg.senderId !== 0);
             

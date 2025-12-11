@@ -37,7 +37,7 @@ function ExtraItemSelector({ extraItem, selectedAmount, onAmountChange }: ExtraI
                 )}
                 <div className="flex items-center gap-4 mt-2">
                     <span className="text-sm text-slate-600 dark:text-slate-400">
-                        Precio: <span className="font-semibold text-primary">${extraItem.value.toLocaleString('es-CL')}</span>
+                        Precio: <span className="font-semibold text-primary">${extraItem.value.toLocaleString('es-CL', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}</span>
                     </span>
                     <span className="text-sm text-slate-600 dark:text-slate-400">
                         Disponibles: {extraItem.amount}
@@ -76,7 +76,7 @@ function ExtraItemSelector({ extraItem, selectedAmount, onAmountChange }: ExtraI
                             Subtotal
                         </div>
                         <div className="text-lg font-bold text-primary">
-                            ${subtotal.toLocaleString('es-CL')}
+                            ${subtotal.toLocaleString('es-CL', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
                         </div>
                     </div>
                 )}

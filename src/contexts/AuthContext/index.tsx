@@ -79,8 +79,18 @@ const AuthProvider = ({children} : {children : ReactNode}) => {
   }
 
   const logout = async () => {
-
-      await logoutAPI(localStorage.getItem('refreshToken') ?? '').then(() => {
+      const refreshToken = localStorage.getItem('refreshToken');
+      
+      try {
+          // Solo llamar al API si tenemos un refreshToken válido
+          if (refreshToken) {
+              await logoutAPI(refreshToken);
+          }
+      } catch (error) {
+          // Si falla el logout en el backend, igual limpiamos el local
+          console.error('Error en logout:', error);
+      } finally {
+          // Siempre limpiar el estado local
           localStorage.removeItem('accessToken');
           localStorage.removeItem('refreshToken');
           setAuthState({
@@ -89,9 +99,8 @@ const AuthProvider = ({children} : {children : ReactNode}) => {
               accessToken: null,
               refreshToken: null,
               loading: false
-          })
-      });
-
+          });
+      }
   }
 
   return (

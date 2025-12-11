@@ -42,9 +42,9 @@ export const useReceivedRequests = () => {
     }, [page, perPage, showToast]);
 
     // Aprobar solicitud individual
-    const handleApprove = useCallback(async (id: number, message: string) => {
+    const handleApprove = useCallback(async (id: number) => {
         try {
-            await approveRequest(id, message);
+            await approveRequest(id);
             showToast({
                 type: 'success',
                 title: 'Éxito',
@@ -64,9 +64,9 @@ export const useReceivedRequests = () => {
     }, [fetchRequests, showToast]);
 
     // Rechazar solicitud individual
-    const handleReject = useCallback(async (id: number, message: string) => {
+    const handleReject = useCallback(async (id: number) => {
         try {
-            await rejectRequest(id, message);
+            await rejectRequest(id);
             showToast({
                 type: 'success',
                 title: 'Éxito',
@@ -86,9 +86,9 @@ export const useReceivedRequests = () => {
     }, [fetchRequests, showToast]);
 
     // Aprobar múltiples solicitudes
-    const handleBulkApprove = useCallback(async (ids: number[], message: string) => {
+    const handleBulkApprove = useCallback(async (ids: number[]) => {
         try {
-            await bulkApproveRequests(ids, message);
+            await bulkApproveRequests(ids);
             showToast({
                 type: 'success',
                 title: 'Éxito',
@@ -108,9 +108,9 @@ export const useReceivedRequests = () => {
     }, [fetchRequests, showToast]);
 
     // Rechazar múltiples solicitudes
-    const handleBulkReject = useCallback(async (ids: number[], message: string) => {
+    const handleBulkReject = useCallback(async (ids: number[]) => {
         try {
-            await bulkRejectRequests(ids, message);
+            await bulkRejectRequests(ids);
             showToast({
                 type: 'success',
                 title: 'Éxito',

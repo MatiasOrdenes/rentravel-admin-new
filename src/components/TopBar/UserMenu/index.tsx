@@ -32,8 +32,8 @@ export default function UserMenu() {
     <>
       {/* Menu de usuario */}
       <Menu className="ml-5">
-        <Menu.Button className="overflow-hidden rounded-full w-[36px] h-[36px] border-[3px] border-primary/70 flex items-center justify-center">
-          <Lucide icon="User" className="w-4 h-4 text-primary font-bold" />
+        <Menu.Button className="overflow-hidden rounded-full w-[36px] h-[36px] border-[3px] border-white/70 flex items-center justify-center">
+          <Lucide icon="User" className="w-4 h-4 text-white font-bold" />
         </Menu.Button>
 
         <Menu.Items className="w-56 mt-1">

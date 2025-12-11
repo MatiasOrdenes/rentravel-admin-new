@@ -203,7 +203,7 @@ function ExtraItemForm({ extraItems, onChange }: ExtraItemFormProps) {
                                 )}
                                 <div className="flex items-center gap-4 mt-2 text-sm">
                                     <span className="text-primary font-semibold">
-                                        ${item.value?.toLocaleString('es-CL')}
+                                        ${item.value?.toLocaleString('es-CL', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
                                     </span>
                                     <span className="text-slate-600 dark:text-slate-400">
                                         Disponibles: {item.amount}

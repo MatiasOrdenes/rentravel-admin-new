@@ -6,6 +6,7 @@ import Button from "@/components/Base/Button";
 import Lucide from "@/components/Base/Lucide";
 import {useAuth} from "@/contexts/AuthContext";
 import UserMenu from "@/components/TopBar/UserMenu";
+import NotificationBell from "@/components/NotificationBell";
 
 function TopBar() {
     const {t} = useTranslation("external");
@@ -81,17 +82,6 @@ function TopBar() {
                                    className="cursor-pointer">{t("navigation.services")}</a>
                                 <a onClick={scrollTo} data-link="#pricing"
                                    className="cursor-pointer">{t("navigation.pricing")}</a>
-                                {
-                                        !isAuthenticated ? (
-                                            <>
-                                                <a onClick={() => navigate("/login")} className="cursor-pointer">{t("navigation.login")}</a>
-                                            </>
-                                        ) : (
-                                            <>
-                                                <UserMenu/>
-                                            </>
-                                        )
-                                }
                             </>
                         ) : (
                             <>
@@ -113,7 +103,10 @@ function TopBar() {
                                 <Lucide icon="LogIn" className="w-4 h-4 lg:hidden"/>
                             </Button>
                         ) : (
-                            <UserMenu/>
+                            <>
+                                <NotificationBell />
+                                <UserMenu/>
+                            </>
                         )}
 
                         <Button

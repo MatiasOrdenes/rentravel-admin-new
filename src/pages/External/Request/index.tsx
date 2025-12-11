@@ -87,20 +87,15 @@ const MyRequestTable = () => {
   // Confirmar acción
   const handleConfirmAction = async () => {
     if (!currentAction) return;
-    
-    if (!message || message.trim() === '') {
-      alert('El mensaje es requerido');
-      return;
-    }
 
     let success = false;
 
     if (currentRequestId !== null) {
       // Acción individual
       if (currentAction === "approve") {
-        success = await handleApprove(currentRequestId, message);
+        success = await handleApprove(currentRequestId);
       } else {
-        success = await handleReject(currentRequestId, message);
+        success = await handleReject(currentRequestId);
       }
     } else {
       // Acción masiva - filtrar IDs válidos
@@ -115,9 +110,9 @@ const MyRequestTable = () => {
       }
       
       if (currentAction === "approve") {
-        success = await handleBulkApprove(validIds, message);
+        success = await handleBulkApprove(validIds);
       } else {
-        success = await handleBulkReject(validIds, message);
+        success = await handleBulkReject(validIds);
       }
     }
 
@@ -429,25 +424,20 @@ const MyRequestTable = () => {
                 {currentAction === "approve" ? "Aprobar" : "Rechazar"} solicitud{currentRequestId === null ? "es" : ""}
               </div>
               <div className="mt-2 text-slate-500 mb-4">
-                {currentRequestId !== null ? (
-                  <>Escribe un mensaje para {currentAction === "approve" ? "aprobar" : "rechazar"} esta solicitud</>
+                {currentAction === "approve" ? (
+                  currentRequestId !== null ? (
+                    <>¿Estás seguro de aprobar esta solicitud? El usuario recibirá una notificación.</>
+                  ) : (
+                    <>¿Estás seguro de aprobar {selectedRequests.length} solicitudes? Los usuarios recibirán una notificación.</>
+                  )
                 ) : (
-                  <>Escribe un mensaje para {currentAction === "approve" ? "aprobar" : "rechazar"} {selectedRequests.length} solicitudes</>
+                  currentRequestId !== null ? (
+                    <>¿Estás seguro de rechazar esta solicitud? El usuario recibirá una notificación.</>
+                  ) : (
+                    <>¿Estás seguro de rechazar {selectedRequests.length} solicitudes? Los usuarios recibirán una notificación.</>
+                  )
                 )}
               </div>
-            </div>
-            
-            <div className="mt-4 text-left">
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                Mensaje *
-              </label>
-              <textarea
-                className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                rows={4}
-                placeholder={`Escribe un mensaje para ${currentAction === "approve" ? "aprobar" : "rechazar"} la(s) solicitud(es)...`}
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-              />
             </div>
           </div>
           <div className="px-5 pb-8 flex gap-2 justify-end">
